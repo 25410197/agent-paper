@@ -1,0 +1,14 @@
+{
+  "dataset_release": "CrossCheck-v1.0",
+  "dataset_root": "cross-check",
+  "total_images": 762,
+  "class_counts": {
+    "anthracnose": 166,
+    "leaf_spot": 160,
+    "yellow_leaf": 156,
+    "leaf_curl": 155,
+    "healthy": 125
+  },
+  "duplicate_hash_rows": 91,
+  "manifest_sha256": "21bdf42f122cfcf444d9209a26daa544cf29f0f21b7883a91380d03205f7d2e6"
+}

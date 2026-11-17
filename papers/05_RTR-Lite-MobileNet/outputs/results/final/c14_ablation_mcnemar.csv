@@ -1,0 +1,7 @@
+so_sanh,set,gap_pp,b,c,p_mcnemar
+baseline vs bo_tf_block,clean,0.2680965147453085,2,1,1.0
+baseline vs bo_tf_block,blur2,0.8042895442359255,15,12,0.7011080384254456
+baseline vs bo_tf_block,dark,1.608579088471851,7,1,0.0703125
+baseline vs bo_res1,clean,-0.2680965147453085,0,1,1.0
+baseline vs bo_res1,blur2,0.2680965147453085,6,5,1.0
+baseline vs bo_res1,dark,0.0,0,0,1.0

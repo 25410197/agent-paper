@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "n_images": 370,
+  "n_gemini_ok": 370,
+  "model_accuracy": 0.9945945945945946,
+  "gemini_accuracy": 0.7837837837837838,
+  "gemini_latency_ms_mean": 2496.1171578364197,
+  "iou_attn_rollout_mean": 0.21193268956962086,
+  "containment_attn_rollout_mean": 0.32669071038615194
+}

@@ -1,0 +1,3 @@
+run_id,configuration,training_seed,query_image_count,correct_count,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,checkpoint_sha256,source_info_file,confusion_matrix_file
+base_seed42_current,"Checkpoint goc, khong few-shot",42,1463,453,0.30963773,0.43366084,0.28426152,0.17658789,0.17966997,9dee091394ac8e888ab683a6fde3c251df34b8e952c9e693a4ffc6f35dadcea3,results/base/info.txt,results/base/confusion_matrix.png
+fewshot_seed42_current_misnamed_file,Checkpoint sau few-shot,42,1463,1313,0.89747095,0.88369546,0.86830020,0.87442687,0.89559851,c31f643e601fd39d6f2e9f910a7fdd2cbeb889e0bd5b2adb2db8ec694766f9c9,results/fewshot/info.txt,results/fewshot/confusion_matrix.png

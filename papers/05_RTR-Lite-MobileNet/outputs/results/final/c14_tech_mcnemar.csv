@@ -1,0 +1,10 @@
+so_sanh,set,gap_pp,b,c,p_mcnemar
+de_xuat vs mha,clean,0.0,1,1,1.0
+de_xuat vs mha,blur2,2.144772117962468,16,8,0.15158963203430176
+de_xuat vs mha,dark,0.8042895442359255,3,0,0.25
+de_xuat vs layernorm,clean,-0.536193029490617,0,2,0.5
+de_xuat vs layernorm,blur2,-2.9490616621983823,4,15,0.0192108154296875
+de_xuat vs layernorm,dark,0.2680965147453085,1,0,1.0
+de_xuat vs learned_pe,clean,-0.2680965147453085,0,1,1.0
+de_xuat vs learned_pe,blur2,1.072386058981234,13,9,0.5234670639038086
+de_xuat vs learned_pe,dark,1.072386058981234,4,0,0.125

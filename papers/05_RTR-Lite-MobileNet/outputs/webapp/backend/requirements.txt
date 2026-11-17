@@ -1,0 +1,14 @@
+# Cài chung với deps của model
+-r ../model/requirements.txt
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+
+# LLM giải thích kết quả (Gemini)
+google-genai
+
+# Demo Gradio (tuỳ chọn — chỉ cần nếu chạy app_gradio.py)
+gradio

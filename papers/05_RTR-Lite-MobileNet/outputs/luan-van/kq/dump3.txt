@@ -1,0 +1,900 @@
+===== cay-ot-3.ipynb | cells=27 =====
+--- CELL 0 [markdown] ---
+# ChiliEdgeNet-C14 — (3/3) Ablation & Compression
+
+Nap model de xuat tu NB1 (`c14_s2.pth`) roi:
+- **Ablation** (bo tung khoi / tung ky thuat LLM) — train lai cac bien the nho.
+- **Nen mo hinh** — pruning sweep + Dynamic INT8 + FP16.
+
+**Input can attach:** (1) dataset anh goc, (2) output NB1 chua `c14_s2.pth`.
+_Ablation train lai nhieu bien the nen notebook nay hoi nang._
+--- CELL 1 [code] exec_count=1 ---
+SOURCE:
+!pip install -q torchinfo
+
+--- CELL 2 [code] exec_count=2 ---
+SOURCE:
+import os, gc, warnings
+import numpy as np
+import torch
+import torch.nn as nn
+import torchvision
+import torchvision.transforms as T
+from torchvision.datasets import ImageFolder
+from torch.utils.data import DataLoader
+from torchinfo import summary as torchinfo_summary
+from sklearn.metrics import classification_report, confusion_matrix, f1_score, recall_score
+from sklearn.utils.class_weight import compute_class_weight
+import matplotlib.pyplot as plt
+import seaborn as sns
+warnings.filterwarnings('ignore')
+
+torch.manual_seed(42); torch.cuda.manual_seed_all(42)
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+
+DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+print(f'Device: {DEVICE} | seed=42')
+[OUT 0 stream:stdout]
+Device: cuda | seed=42
+
+
+--- CELL 3 [code] exec_count=3 ---
+SOURCE:
+# Config
+DATASET_PATH = '/kaggle/input/datasets/tminhhi/ot-21-06/dataset_smartcrop_plit_300'
+TRAIN_DIR = os.path.join(DATASET_PATH, 'train')
+VAL_DIR   = os.path.join(DATASET_PATH, 'val')
+TEST_DIR  = os.path.join(DATASET_PATH, 'test')
+
+IMG_SIZE, BATCH_SIZE = 224, 32
+EPOCHS = 30
+LR_BACKBONE, LR_NEW = 1e-4, 1e-3
+PRETRAINED = True
+MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+
+LABEL_SMOOTHING = 0.05
+WARMUP_FRAC     = 0.1
+
+# Tiny-LLM Transformer: reduce 96 -> 128, 1 khoi, 196 token
+TF_EMBED_DIM, TF_DEPTH = 128, 1
+TF_HEADS, TF_KV_HEADS = 4, 2
+TF_MLP_RATIO, TF_DROP, TF_ROPE_BASE = 2.0, 0.1, 100.0
+
+# Điểm cắt backbone (features[1:BACKBONE_CUT]):
+#   8..14 -> lưới 14x14 = 196 token   (14 -> 96ch, 672K)
+#   15    -> lưới 7x7   =  49 token   (160ch, 835K) — features[14] là tầng stride-32
+BACKBONE_CUT = 14
+
+# Muc nhieu ap o test-time (khong co mat luc train)
+EVAL_SETS_CFG = ['clean', 'blur2', 'dark']   # them 'noise'/'jpeg' neu muon
+BLUR_K, DARK_SCALE = 7, 0.4
+ISO_SHIFT, ISO_INT = 0.02, 0.1
+JPEG_Q = 30
+
+--- CELL 4 [code] exec_count=4 ---
+SOURCE:
+# Dataset: class names + distribution + class weights
+_ds = ImageFolder(TRAIN_DIR)
+class_names = _ds.classes
+NUM_CLASSES = len(class_names)
+counts = np.bincount([l for _, l in _ds.samples], minlength=NUM_CLASSES)
+
+import pandas as pd
+_dist = {}
+for _split, _d in [('train', TRAIN_DIR), ('val', VAL_DIR), ('test', TEST_DIR)]:
+    _n = np.bincount([l for _, l in ImageFolder(_d).samples], minlength=NUM_CLASSES)
+    _dist[_split] = _n
+dist_df = pd.DataFrame(_dist, index=class_names)
+dist_df['total'] = dist_df.sum(axis=1)
+dist_df.loc['TONG'] = dist_df.sum()
+print(dist_df.to_string())
+dist_df.to_csv('c14_class_distribution.csv')
+
+fig, ax = plt.subplots(figsize=(max(8, NUM_CLASSES * 0.9), 4))
+dist_df.drop(index='TONG')[['train', 'val', 'test']].plot(kind='bar', stacked=True, ax=ax)
+ax.set_ylabel('So anh'); plt.xticks(rotation=45, ha='right')
+plt.tight_layout(); plt.savefig('c14_class_distribution.png', dpi=300, bbox_inches='tight')
+plt.show()
+
+print(f'NUM_CLASSES={NUM_CLASSES} | {class_names}')
+ratio = counts.max() / counts.min()
+if ratio >= 1.5:
+    cw = compute_class_weight('balanced', classes=np.arange(NUM_CLASSES),
+                              y=np.array([l for _, l in _ds.samples]))
+    CLASS_WEIGHTS = torch.tensor(cw, dtype=torch.float32)
+    print(f'Imbalanced (ratio={ratio:.2f}) -> class weights ON')
+else:
+    CLASS_WEIGHTS = None
+    print(f'Balanced (ratio={ratio:.2f}) -> no weighting')
+del _ds
+[OUT 0 stream:stdout]
+             train  val  test  total
+anthracnose    264   81    62    407
+healthy        334  102    78    514
+leaf_curl      328  104    82    514
+leaf_spot      326  101    76    503
+yellow_leaf    345  103    75    523
+TONG          1597  491   373   2461
+
+[OUT 1 display_data text/plain]
+<Figure size 800x400 with 1 Axes>
+[OUT 1 display_data: image/png present]
+[OUT 2 stream:stdout]
+NUM_CLASSES=5 | ['anthracnose', 'healthy', 'leaf_curl', 'leaf_spot', 'yellow_leaf']
+Balanced (ratio=1.31) -> no weighting
+
+
+--- CELL 5 [code] exec_count=5 ---
+SOURCE:
+# ===== TINY-LLM TRANSFORMER (RMSNorm + RoPE-2D + GQA) — dong gop chinh cua model =====
+class RMSNorm(nn.Module):
+    """Chuan hoa theo RMS (khong tru mean nhu LayerNorm) — nhe hon, dung trong LLM (LLaMA)."""
+    def __init__(self, dim, eps=1e-6):
+        super().__init__(); self.eps, self.weight = eps, nn.Parameter(torch.ones(dim))
+    def forward(self, x):
+        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps) * self.weight
+
+def build_axial_rope(gh, gw, head_dim, base=100.0):
+    """RoPE-2D: sinh cos/sin ma hoa vi tri (hang, cot) cua luoi token bang phep xoay.
+    Nua dau head_dim cho toa do y (hang), nua sau cho x (cot). 0 tham so hoc.
+    Tra (cos_y, sin_y, cos_x, sin_x)."""
+    d = head_dim // 2
+    assert d % 2 == 0, 'head_dim phai chia het 4'
+    inv = 1.0 / (base ** (torch.arange(0, d, 2).float() / d))
+    gy = torch.arange(gh).float().view(gh, 1).expand(gh, gw).reshape(-1)
+    gx = torch.arange(gw).float().view(1, gw).expand(gh, gw).reshape(-1)
+    ey = torch.cat([torch.outer(gy, inv)] * 2, dim=-1)
+    ex = torch.cat([torch.outer(gx, inv)] * 2, dim=-1)
+    return ey.cos()[None,None], ey.sin()[None,None], ex.cos()[None,None], ex.sin()[None,None]
+
+def _rot_half(x):
+    """Phep xoay cua RoPE trong khong gian embedding: [x1, x2] -> [-x2, x1]."""
+    x1, x2 = x[..., :x.shape[-1]//2], x[..., x.shape[-1]//2:]
+    return torch.cat((-x2, x1), dim=-1)
+
+def apply_rope2d(t, cy, sy, cx, sx):
+    """Ap RoPE-2D: nua dau embedding xoay theo y, nua sau xoay theo x
+[OUT 0 stream:stdout]
+ChiliEdgeNet loaded.
+
+
+--- CELL 6 [code] exec_count=6 ---
+SOURCE:
+# ===== Helpers: seed, loss/optimizer/scheduler, vong train & eval, bao cao =====
+import math, random
+
+SEED = 42
+
+def set_seed(seed=SEED):
+    """Co dinh moi nguon ngau nhien (Python / NumPy / PyTorch CPU + CUDA) de tai lap."""
+    random.seed(seed); np.random.seed(seed)
+    torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+
+def make_criterion():
+    """CrossEntropy + label smoothing; tu gan class_weights neu dataset lech lop."""
+    weight = CLASS_WEIGHTS.to(DEVICE) if CLASS_WEIGHTS is not None else None
+    return nn.CrossEntropyLoss(weight=weight, label_smoothing=LABEL_SMOOTHING)
+
+def make_optimizer(model):
+    """Adam 2 nhom learning-rate: backbone (pretrained) hoc cham, phan moi hoc nhanh."""
+    backbone_prefix = ('first_conv', 'backbone')
+    backbone_params = [p for name, p in model.named_parameters()
+                       if p.requires_grad and name.startswith(backbone_prefix)]
+    new_params      = [p for name, p in model.named_parameters()
+                       if p.requires_grad and not name.startswith(backbone_prefix)]
+    return torch.optim.Adam(
+        [{'params': backbone_params, 'lr': LR_BACKBONE},
+         {'params': new_params,      'lr': LR_NEW}], lr=LR_NEW)
+
+def make_scheduler(optimizer, epochs):
+    """Linear warmup (WARMUP_FRAC epoch dau) roi cosine decay ve 0."""
+    warmup = max(1, int(WARMUP_FRAC * epochs))
+    def lr_scale(epoch):                              # epoch: 0-indexed
+        if epoch < warmup:
+            return (epoch + 1) / w
+[OUT 0 stream:stdout]
+Helpers loaded (label smoothing + cosine warmup).
+
+
+--- CELL 7 [code] exec_count=7 ---
+SOURCE:
+# ===== Loaders (KHONG train) =====
+tf_plain = T.Compose([T.Resize((IMG_SIZE, IMG_SIZE)), T.ToTensor(), T.Normalize(MEAN, STD)])
+train_loader1 = DataLoader(ImageFolder(TRAIN_DIR, tf_plain), BATCH_SIZE, shuffle=True,  num_workers=4, pin_memory=True)
+val_loader1   = DataLoader(ImageFolder(VAL_DIR,   tf_plain), BATCH_SIZE, shuffle=False, num_workers=4, pin_memory=True)
+test_loader1  = DataLoader(ImageFolder(TEST_DIR,  tf_plain), BATCH_SIZE, shuffle=False, num_workers=4, pin_memory=True)
+
+tf_aug = T.Compose([T.Resize((IMG_SIZE, IMG_SIZE)), T.RandomRotation(30),
+                    T.ColorJitter(0.3, 0.3, 0.2, 0.1), T.RandomHorizontalFlip(),
+                    T.RandomAffine(degrees=0, translate=(0.1, 0.1), scale=(0.85, 1.15), shear=10),
+                    T.ToTensor(), T.Normalize(MEAN, STD)])
+train_loader2 = DataLoader(ImageFolder(TRAIN_DIR, tf_aug), BATCH_SIZE, shuffle=True, num_workers=4, pin_memory=True)
+val_loader2, test_loader2 = val_loader1, test_loader1
+print('Loaders san sang (khong train).')
+[OUT 0 stream:stdout]
+Loaders san sang (khong train).
+
+
+--- CELL 8 [code] exec_count=8 ---
+SOURCE:
+# ===== Nap model da train tu NB1 (C14_1_Train) qua checkpoint =====
+import glob
+
+def _find_ckpt(fname):
+    cands = [fname, './' + fname] + sorted(glob.glob('/kaggle/input/**/' + fname, recursive=True))
+    return next((p for p in cands if os.path.exists(p)), None)
+
+CKPT_S2 = _find_ckpt('c14_s2.pth')
+CKPT_S1 = _find_ckpt('c14_s1.pth')
+print('S2 ckpt:', CKPT_S2)
+print('S1 ckpt:', CKPT_S1)
+assert CKPT_S2, 'Khong thay c14_s2.pth -> hay Add Input output cua NB1 (C14_1_Train)'
+
+set_seed()
+model_s2 = build_main()
+model_s2.load_state_dict(torch.load(CKPT_S2, map_location=DEVICE))
+model_s2.eval()
+xai_model = model_s2
+
+model_s1 = None
+if CKPT_S1:
+    set_seed()
+    model_s1 = build_main()
+    model_s1.load_state_dict(torch.load(CKPT_S1, map_location=DEVICE))
+    model_s1.eval()
+print('Da nap model_s2 (de xuat)' + (' + model_s1 (baseline)' if model_s1 is not None else ' | khong co S1'))
+[OUT 0 stream:stdout]
+S2 ckpt: /kaggle/input/datasets/tminhhi/model-ot/c14_s2.pth
+S1 ckpt: /kaggle/input/datasets/tminhhi/model-ot/c14_s1.pth
+Downloading: "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth" to /root/.cache/torch/hub/checkpoints/mobilenet_v2-b0353104.pth
+
+[OUT 1 stream:stderr]
+100%|██████████| 13.6M/13.6M [00:00<00:00, 216MB/s]
+
+[OUT 2 stream:stdout]
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+Da nap model_s2 (de xuat) + model_s1 (baseline)
+
+
+--- CELL 9 [markdown] ---
+### Dung bo nhieu cho ablation
+Cell duoi dung lai code muc benchmark nhieu de tao `ARRS` / `EVAL_SETS` / `predict_arr`
+(ablation cham diem tren clean + cac dieu kien nhieu).
+--- CELL 10 [code] exec_count=9 ---
+SOURCE:
+# ===== Bo test nhieu: clean + blur/dark/noise/jpeg =====
+import io, random
+import numpy as np
+import pandas as pd
+from PIL import Image
+from torch.utils.data import Dataset
+
+try:
+    import albumentations as A
+except ImportError:
+    import subprocess; subprocess.run(['pip', 'install', '-q', 'albumentations'], check=True)
+    import albumentations as A
+
+_test_raw = ImageFolder(TEST_DIR)
+assert _test_raw.classes == class_names
+N_TEST = len(_test_raw.samples)
+clean_arr = np.zeros((N_TEST, IMG_SIZE, IMG_SIZE, 3), dtype=np.uint8)
+labels_arr = np.zeros(N_TEST, dtype=np.int64)
+for i, (p, l) in enumerate(_test_raw.samples):
+    clean_arr[i] = np.array(Image.open(p).convert('RGB').resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR))
+    labels_arr[i] = l
+
+_blur_t = A.GaussianBlur(blur_limit=(BLUR_K, BLUR_K), p=1.0)
+_iso_t = A.ISONoise(color_shift=(ISO_SHIFT, ISO_SHIFT), intensity=(ISO_INT, ISO_INT), p=1.0)
+
+def _jpeg_one(img, q=JPEG_Q):
+    buf = io.BytesIO()
+    Image.fromarray(img).save(buf, format='JPEG', quality=q)
+    return np.array(Image.open(buf).convert('RGB'))
+
+ARRS = {'clean': clean_arr}
+if 'blur2' in EVAL_SETS_CFG:
+    ARRS['blur2'] = np.empty_like(clean_arr)
+if 'dark' in EVAL_SETS_CFG:
+    ARRS['dark'] = np.clip(clean_arr.astype(np.float32) * DARK_SCALE, 0, 255).astype(np.uint8)
+if 'noise' in EVAL_SETS_CFG:
+    ARRS['noise'] = np.empty_like(clean_arr)
+if 'jpeg' in EVAL_SETS_CFG:
+    ARRS['jpeg'] = np.empty_like(clean_arr)
+
+for i in range(N_TEST):
+    # Seed truoc moi phep bien
+[OUT 0 stream:stdout]
+373 anh x 3 bo: ['clean', 'blur2', 'dark']
+
+
+--- CELL 11 [markdown] ---
+---
+## Ablation — bỏ khối đề xuất rồi train lại
+
+Triplet Attention và RES_Block **không còn nằm trong kiến trúc đề xuất** (đã bị loại
+bỏ hoàn toàn khỏi `class ChiliEdgeNet` kể từ NB1 — không phải Identity, mà không hề
+tồn tại trong code), nên hai khối này không thể ablate ở đây nữa. Phần dưới chỉ ablate
+khối duy nhất còn lại trong kiến trúc: Tiny-LLM Transformer.
+
+Biến thể được thay bằng ánh xạ đồng nhất rồi **train lại từ đầu** với cùng seed,
+cùng recipe và cùng số epoch như Scenario 2, sau đó 
+--- CELL 12 [code] exec_count=10 ---
+SOURCE:
+# ===== Cac bien the ablation =====
+# Triplet Attention & RES_Block da bi loai hoan toan khoi kien truc de xuat tu NB1
+# (khong con la thuoc tinh cua model), nen chi con dung 1 khoi de ablate: tf_block.
+ABLATION_LAYERS = ['tf_block']
+ABL_EPOCHS = EPOCHS
+
+def make_ablated(key):
+    """Bo dung mot khoi khoi kien truc de xuat, tra ve model chua train."""
+    m = build_main()
+    if key == 'tf_block':
+        m.encoder = nn.ModuleList([])
+    else:
+        raise ValueError(f'khong biet khoi: {key}')
+    return m.to(DEVICE)
+
+_full = count_params(model_s2)
+print(f'baseline (model_s2): {_full:,} params')
+for _k in ABLATION_LAYERS:
+    _m = make_ablated(_k)
+    _p = count_params(_m)
+    with torch.no_grad():
+        _o = _m(torch.zeros(2, 3, IMG_SIZE, IMG_SIZE).to(DEVICE))
+    print(f'  bo {_k:9s} -> {_p:>8,} params  (-{_full - _p:>7,})  | forward {tuple(_o.shape)} OK')
+    del _m
+gc.collect(); torch.cuda.empty_cache()
+[OUT 0 stream:stdout]
+baseline (model_s2): 671,173 params
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+  bo tf_block  ->  555,845 params  (-115,328)  | forward (2, 5) OK
+
+
+--- CELL 13 [code] exec_count=11 ---
+SOURCE:
+# ===== Train lai tung bien the roi cham tren clean + 4 nhieu =====
+abl_rows, abl_pred = [], {}
+
+def _log_abl(key, m):
+    for s in EVAL_SETS:
+        pr = predict_arr(m, ARRS[s])
+        abl_pred[f'{key}__{s}'] = pr
+        abl_rows.append({'variant': key, 'set': s, 'params': count_params(m),
+                         'acc': float((pr == labels_arr).mean()),
+                         'f1_macro': f1_score(labels_arr, pr, average='macro')})
+    print('  -> ' + ' | '.join(f'{s} {(abl_pred[f"{key}__{s}"] == labels_arr).mean()*100:5.2f}'
+                               for s in EVAL_SETS))
+
+print('[baseline] dung model_s2 da train o tren')
+_log_abl('baseline', model_s2)
+
+for _i, _key in enumerate(ABLATION_LAYERS, 1):
+    _ck = f'c14_abl_{_key}.pth'
+    set_seed()
+    _m = make_ablated(_key)
+    if os.path.exists(_ck):
+        _m.load_state_dict(torch.load(_ck, map_location=DEVICE))
+        print(f'\n[{_i}/{len(ABLATION_LAYERS)}] {_key}: co ckpt {_ck} -> cham lai diem')
+    else:
+        print(f'\n[{_i}/{len(ABLATION_LAYERS)}] bo {_key} | {count_params(_m):,} params '
+              f'| train lai {ABL_EPOCHS} epoch')
+        set_seed()
+        train_model(_m, train_loader2, val_loader2, make_criterion(), _ck, epochs=ABL_EPOCHS)
+    _m.eval()
+    _log_abl(_key, _m)
+    del _m; gc.collect(); torch.cuda.empty_cache()
+
+abl = pd.DataFrame(abl_rows)
+abl.to_csv('c14_ablation_results.csv', index=False)
+np.savez_compressed('c14_ablation_preds.npz', __labels__=labels_arr, **abl_pred)
+
+abl_piv =
+[OUT 0 stream:stdout]
+[baseline] dung model_s2 da train o tren
+  -> clean 98.93 | blur2 91.69 | dark 98.66
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+
+[1/1] bo tf_block | 555,845 params | train lai 30 epoch
+Epoch  1/30 | train 0.3607 | val 0.5743
+Epoch  2/30 | train 0.6644 | val 0.7882
+Epoch  3/30 | train 0.8347 | val 0.8737
+Epoch  4/30 | train 0.9067 | val 0.9430
+Epoch  5/30 | train 0.9355 | val 0.9695
+Epoch  6/30 | train 0.9455 | val 0.9776
+Epoch  7/30 | train 0.9568 | val 0.9796
+Epoch  8/30 | train 0.9593 | val 0.9776
+Epoch  9/30 | train 0.9712 | val 0.9857
+Epoch 10/30 | train 0.9768 | val 0.9837
+Epoch 11/30 | train 0.9756 | val 0.9857
+Epoch 12/30 | train 0.9775 | val 0.9817
+Epoch 13/30 | train 0.9750 | val 0.9837
+Epoch 14/30 | train 0.9806 | val 0.9857
+Epoch 15/30 | train 0.9762 | val 0.9776
+Epoch 16/30 | train 0.9800 | val 0.9857
+Epoch 17/30 | train 0.9831 | val 0.9939
+Epoch 18/30 | train 0.9850 | val 0.9898
+Epoch 19/30 | train 0.9900 | val 0.9857
+Epoch 20/30 | train 0.9806 | val 0.9857
+Epoch 21/30 | train 0.9900 | val 0.9919
+Epoch 22/30 | train 0.9887 | val 0.9919
+Epoch 23/30 | train 0.9900 | val 0.9857
+Epoch 24/30 | train 0.9869 | val 0.9878
+Epoch 25/30 | train 0.9856 | val 0.9898
+Epoch 26/30 | train 0.9875 | val 0.9919
+Epoch 27/30 | train 0.9887 | val 0.9919
+Epoch 28/30 | train 0.9875 | val 0.9898
+Epoch 29/30 | train 0.9869 | val 0.9898
+Epoch 30/30 | train 0.9881 | val 0.9919
+  -> clean 99.20 | blur2 90.08 | dark 98.12
+
+set       clean  blur2   dark  params
+variant                              
+baseline  98.93  91.69  98.66  671173
+tf_block  99.20  90.08  98.12  555845
+
+
+--- CELL 14 [code] exec_count=12 ---
+SOURCE:
+# ===== McNemar ghep cap tung anh: baseline vs tung bien the =====
+from scipy.stats import binomtest
+
+_mrows = []
+for _key in ABLATION_LAYERS:
+    for _s in EVAL_SETS:
+        _ca = abl_pred[f'baseline__{_s}'] == labels_arr
+        _cb = abl_pred[f'{_key}__{_s}'] == labels_arr
+        _b = int((_ca & ~_cb).sum())      # baseline dung, bien the sai
+        _c = int((~_ca & _cb).sum())      # baseline sai, bien the dung
+        _p = binomtest(_b, _b + _c, 0.5).pvalue if (_b + _c) > 0 else 1.0
+        _mrows.append({'so_sanh': f'baseline vs bo_{_key}', 'set': _s,
+                       'gap_pp': (_ca.mean() - _cb.mean()) * 100,
+                       'b': _b, 'c': _c, 'p_mcnemar': _p})
+abl_mc = pd.DataFrame(_mrows)
+abl_mc.to_csv('c14_ablation_mcnemar.csv', index=False)
+print(abl_mc.round(4).to_string(index=False))
+print()
+print('gap_pp > 0 = baseline tot hon => khoi do CO dong gop.')
+print('p < 0.05 = chenh lech co y nghia thong ke.')
+[OUT 0 stream:stdout]
+                so_sanh   set  gap_pp  b  c  p_mcnemar
+baseline vs bo_tf_block clean -0.2681  0  1     1.0000
+baseline vs bo_tf_block blur2  1.6086 18 12     0.3616
+baseline vs bo_tf_block  dark  0.5362  3  1     0.6250
+
+gap_pp > 0 = baseline tot hon => khoi do CO dong gop.
+p < 0.05 = chenh lech co y nghia thong ke.
+
+
+--- CELL 15 [code] exec_count=13 ---
+SOURCE:
+# ===== Bieu do ablation =====
+_drop = abl_piv[EVAL_SETS].loc[ABLATION_LAYERS].rsub(abl_piv[EVAL_SETS].loc['baseline'], axis=1)
+fig, ax = plt.subplots(figsize=(10, max(3, 1.1 * len(ABLATION_LAYERS))))
+_y = np.arange(len(ABLATION_LAYERS)); _w = 0.16
+for _j, _s in enumerate(EVAL_SETS):
+    ax.barh(_y + (_j - 2) * _w, _drop[_s], height=_w, label=_s)
+ax.axvline(0, color='black', lw=1)
+ax.set_yticks(_y); ax.set_yticklabels([f'bỏ {k}' for k in ABLATION_LAYERS])
+ax.set_xlabel('Mức tụt so với baseline (pp) — dương = khối CÓ đóng góp')
+ax.legend(fontsize=8, ncol=5); ax.grid(alpha=0.3, axis='x')
+plt.tight_layout(); plt.savefig('c14_ablation.png', dpi=300, bbox_inches='tight'); plt.show()
+torch.cuda.empty_cache(); gc.collect()
+[OUT 0 display_data text/plain]
+<Figure size 1000x300 with 1 Axes>
+[OUT 0 display_data: image/png present]
+[OUT 1 execute_result text/plain]
+3928
+
+--- CELL 16 [markdown] ---
+---
+## Ablation từng kỹ thuật LLM — 2D-RoPE · GQA · RMSNorm
+
+Ablation ở trên cắt **cả khối** Transformer. Phần này tách riêng **từng kỹ thuật**:
+mỗi biến thể thay đúng một kỹ thuật bằng phương án tiêu chuẩn tương ứng, giữ nguyên
+mọi thứ còn lại, rồi train lại từ đầu cùng seed / recipe / epoch.
+
+| biến thể | thay gì | bằng gì |
+|---|---|---|
+| `mha` | Grouped-Query Attention (4 query / 2 KV head) | Multi-Head Attention chuẩn (4/4) |
+| `layernorm` | RMSNorm | `nn.LayerNorm` |
+| `learned_pe` | 2D-R
+--- CELL 17 [code] exec_count=14 ---
+SOURCE:
+# ===== Bien the tung ky thuat =====
+TECH_VARIANTS = ['mha', 'layernorm', 'learned_pe']
+
+class _AddPE(nn.Module):
+    """Positional embedding hoc duoc, cong vao token truoc khi qua Transformer."""
+    def __init__(self, n_tok, dim):
+        super().__init__()
+        self.pe = nn.Parameter(torch.zeros(1, n_tok, dim))
+        nn.init.trunc_normal_(self.pe, std=0.02)
+    def forward(self, x):
+        return x + self.pe
+
+def make_tech(key):
+    """Thay dung mot ky thuat bang phuong an tieu chuan, giu nguyen phan con lai."""
+    assert key in ('mha', 'layernorm', 'learned_pe'), f'khong biet: {key}'
+
+    # GQA -> MHA: kv_heads = heads -> groups=1 -> khong chia se key/value
+    _kv = TF_HEADS if key == 'mha' else TF_KV_HEADS
+    m = ChiliEdgeNet(NUM_CLASSES, pretrained=PRETRAINED, kv_heads=_kv)
+
+    if key == 'layernorm':
+        for _blk in m.encoder:
+            _blk.n1 = nn.LayerNorm(TF_EMBED_DIM)
+            _blk.n2 = nn.LayerNorm(TF_EMBED_DIM)
+        m.norm = nn.LayerNorm(TF_EMBED_DIM)
+
+    if key == 'learned_pe':
+        # cos=1, sin=0 -> apply_rope2d thanh anh xa dong nhat = tat RoPE
+        _n = m.rcy.shape[2]
+        for _b, _val in [('rcy', 1.0), ('rsy', 0.0), ('rcx', 1.0), ('rsx', 0.0)]:
+            m.register_buffer(_b, torch.full_like(getattr(m, _b), _val), persistent=False)
+        m.emb_drop = nn.Sequential(_AddPE(_n, TF_EMBED_DIM), nn.Dropout(TF_DROP))
+
+    return m.to(DEVICE)
+
+print(f'de xuat (RoPE + GQA + RMSNorm): {_full:,} params')
+for _k in TECH_VARIANTS:
+    
+[OUT 0 stream:stdout]
+de xuat (RoPE + GQA + RMSNorm): 671,173 params
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+  mha         ->  687,557 params  ( +16,384)  | forward (2, 5) OK
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+  layernorm   ->  671,557 params  (    +384)  | forward (2, 5) OK
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+  learned_pe  ->  696,261 params  ( +25,088)  | forward (2, 5) OK
+
+
+--- CELL 18 [code] exec_count=15 ---
+SOURCE:
+# ===== Train lai tung bien the ky thuat roi cham =====
+tech_rows = []
+
+if 'baseline__clean' not in abl_pred:
+    _log_abl('baseline', model_s2)
+
+for _i, _key in enumerate(TECH_VARIANTS, 1):
+    _ck = f'c14_tech_{_key}.pth'
+    set_seed()
+    _m = make_tech(_key)
+    if os.path.exists(_ck):
+        _m.load_state_dict(torch.load(_ck, map_location=DEVICE))
+        print(f'\n[{_i}/{len(TECH_VARIANTS)}] {_key}: co ckpt {_ck} -> cham lai diem')
+    else:
+        print(f'\n[{_i}/{len(TECH_VARIANTS)}] {_key} | {count_params(_m):,} params '
+              f'| train lai {ABL_EPOCHS} epoch')
+        set_seed()
+        train_model(_m, train_loader2, val_loader2, make_criterion(), _ck, epochs=ABL_EPOCHS)
+    _m.eval()
+    for _s in EVAL_SETS:
+        _pr = predict_arr(_m, ARRS[_s])
+        abl_pred[f'{_key}__{_s}'] = _pr
+        tech_rows.append({'variant': _key, 'set': _s, 'params': count_params(_m),
+                          'acc': float((_pr == labels_arr).mean()),
+                          'f1_macro': f1_score(labels_arr, _pr, average='macro')})
+    print('  -> ' + ' | '.join(f'{_s} {(abl_pred[f"{_key}__{_s}"] == labels_arr).mean()*100:5.2f}'
+                               for _s in EVAL_SETS))
+    del _m; gc.collect(); torch.cuda.empty_cache()
+
+tech = pd.DataFrame(tech_rows)
+tech.to_csv('c14_tech_results.csv', index=False)
+np.savez_compressed('c14_ablation_preds.npz', __labels__=labels_arr, **abl_pred)
+
+_base_row = abl[abl.variant == 'baseline'][['set', 'acc', 'params']].assign(varia
+[OUT 0 stream:stdout]
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+
+[1/3] mha | 687,557 params | train lai 30 epoch
+Epoch  1/30 | train 0.4321 | val 0.7576
+Epoch  2/30 | train 0.8153 | val 0.9613
+Epoch  3/30 | train 0.9249 | val 0.9267
+Epoch  4/30 | train 0.9568 | val 0.9735
+Epoch  5/30 | train 0.9643 | val 0.9695
+Epoch  6/30 | train 0.9662 | val 0.9857
+Epoch  7/30 | train 0.9643 | val 0.9878
+Epoch  8/30 | train 0.9756 | val 0.9878
+Epoch  9/30 | train 0.9806 | val 0.9857
+Epoch 10/30 | train 0.9812 | val 0.9837
+Epoch 11/30 | train 0.9793 | val 0.9776
+Epoch 12/30 | train 0.9843 | val 0.9898
+Epoch 13/30 | train 0.9825 | val 0.9857
+Epoch 14/30 | train 0.9875 | val 0.9837
+Epoch 15/30 | train 0.9843 | val 0.9878
+Epoch 16/30 | train 0.9931 | val 0.9919
+Epoch 17/30 | train 0.9919 | val 0.9919
+Epoch 18/30 | train 0.9925 | val 0.9878
+Epoch 19/30 | train 0.9950 | val 0.9939
+Epoch 20/30 | train 0.9887 | val 0.9837
+Epoch 21/30 | train 0.9937 | val 0.9898
+Epoch 22/30 | train 0.9962 | val 0.9939
+Epoch 23/30 | train 0.9956 | val 0.9959
+Epoch 24/30 | train 0.9937 | val 0.9959
+Epoch 25/30 | train 0.9931 | val 0.9939
+Epoch 26/30 | train 0.9950 | val 0.9939
+Epoch 27/30 | train 0.9944 | val 0.9939
+Epoch 28/30 | train 0.9956 | val 0.9939
+Epoch 29/30 | train 0.9925 | val 0.9959
+Epoch 30/30 | train 0.9962 | val 0.9939
+  -> clean 98.93 | blur2 92.23 | dark 98.93
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+
+[2/3] layernorm | 671,557 params | train lai 30 epoch
+Epoch  1/30 | train 0.5404 | val 0.6375
+Epoch  2/30 | train 0.8334 | val 0.9450
+Epoch  3/30 | train 0.9155 | val 0.9470
+Epoch  4/30 | train 0.9618 | val 0.9593
+Epoch  5/30 | train 0.9643 | val 0.9715
+Epoch  6/30 | train 0.9631 | val 0.9776
+Epoch  7/30 | train 0.9637 | val 0.9898
+Epoch  8/30 | train 0.9737 | val 0.9837
+Epoch  9/30 | train 0.9781 | val 0.9878
+Epoch 10/30 | train 0.9775 | val 0.9898
+Epoch 11/30 | train 0.9856 | val 0.9878
+Epoch 12/30 | train 0.9850 | val 0.9857
+Epoch 13/30 | train 0.9812 | val 0.9735
+Epoch 14/30 | train 0.9869 | val 0.9878
+Epoch 15/30 | train 0.9900 | val 0.9817
+Epoch 16/30 | train 0.9919 | val 0.9735
+Epoch 17/30 | train 0.9912 | val 0.9939
+Epoch 18/30 | train 0.9900 | val 0.9919
+Epoch 19/30 | train 0.9931 | val 0.9959
+Epoch 20/30 | train 0.9887 | val 0.9878
+Epoch 21/30 | train 0.9931 | val 0.9878
+Epoch 22/30 | train 0.9956 | val 0.9939
+Epoch 23/30 | train 0.9956 | val 0.9939
+Epoch 24/30 | train 0.9950 | val 0.9878
+Epoch 25/30 | train 0.9925 | val 0.9959
+Epoch 26/30 | train 0.9950 | val 0.9939
+Epoch 27/30 | train 0.9937 | val 0.9959
+Epoch 28/30 | train 0.9950 | val 0.9959
+Epoch 29/30 | train 0.9950 | val 0.9959
+Epoch 30/30 | train 0.9975 | val 0.9959
+  -> clean 98.39 | blur2 94.37 | dark 98.93
+[ChiliEdgeNet] backbone out: 96ch @ 14x14 -> 196 token
+
+[3/3] learned_pe | 696,261 params | train lai 30 epoch
+Epoch  1/30 | train 0.4546 | val 0.7413
+Epoch  2/30 | train 0.8253 | val 0.9532
+Epoch  3/30 | train 0.9173 | val 0.9022
+Epoch  4/30 | train 0.9624 | val 0.9695
+Epoch  5/30 | train 0.9631 
+
+--- CELL 19 [code] exec_count=16 ---
+SOURCE:
+# ===== McNemar: de xuat vs tung bien the ky thuat =====
+_trows = []
+for _key in TECH_VARIANTS:
+    for _s in EVAL_SETS:
+        _ca = abl_pred[f'baseline__{_s}'] == labels_arr
+        _cb = abl_pred[f'{_key}__{_s}'] == labels_arr
+        _b = int((_ca & ~_cb).sum())
+        _c = int((~_ca & _cb).sum())
+        _p = binomtest(_b, _b + _c, 0.5).pvalue if (_b + _c) > 0 else 1.0
+        _trows.append({'so_sanh': f'de_xuat vs {_key}', 'set': _s,
+                       'gap_pp': (_ca.mean() - _cb.mean()) * 100,
+                       'b': _b, 'c': _c, 'p_mcnemar': _p})
+tech_mc = pd.DataFrame(_trows)
+tech_mc.to_csv('c14_tech_mcnemar.csv', index=False)
+print(tech_mc.round(4).to_string(index=False))
+print()
+print('gap_pp > 0 = ban de xuat tot hon | p > 0.05 = khong khac biet co y nghia.')
+print('Ky thuat "thang" khi: accuracy ngang (p > 0.05) NHUNG dung it tham so hon (d_params > 0).')
+[OUT 0 stream:stdout]
+              so_sanh   set  gap_pp  b  c  p_mcnemar
+       de_xuat vs mha clean  0.0000  0  0     1.0000
+       de_xuat vs mha blur2 -0.5362  7  9     0.8036
+       de_xuat vs mha  dark -0.2681  0  1     1.0000
+ de_xuat vs layernorm clean  0.5362  2  0     0.5000
+ de_xuat vs layernorm blur2 -2.6810  2 12     0.0129
+ de_xuat vs layernorm  dark -0.2681  1  2     1.0000
+de_xuat vs learned_pe clean  0.0000  0  0     1.0000
+de_xuat vs learned_pe blur2 -1.6086  3  9     0.1460
+de_xuat vs learned_pe  dark -0.2681  0  1     1.0000
+
+gap_pp > 0 = ban de xuat tot hon | p > 0.05 = khong khac biet co y nghia.
+Ky thuat "thang" khi: accuracy ngang (p > 0.05) NHUNG dung it tham so hon (d_params > 0).
+
+
+--- CELL 20 [markdown] ---
+---
+--- CELL 21 [code] exec_count=17 ---
+SOURCE:
+# ===== Nén mô hình: helpers đo params / size / sparsity / accuracy / latency =====
+import copy, time, os, tempfile
+import torch.nn.utils.prune as prune
+from sklearn.metrics import f1_score
+
+cpu = torch.device('cpu')
+gpu = torch.device('cuda') if torch.cuda.is_available() else None
+
+def count_nonzero_params(model):        # (nonzero, total) tren toan bo parameters
+    nz = tot = 0
+    for p in model.parameters():
+        tot += p.numel(); nz += int((p != 0).sum().item())
+    return nz, tot
+
+def is_quantized(model):                # model co module INT8 dynamic khong
+    return any('quantized' in type(m).__module__ for m in model.modules())
+
+def model_size_mb(model):
+    p = os.path.join(tempfile.gettempdir(), '_tmp_state.pth')
+    torch.save(model.state_dict(), p)
+    mb = os.path.getsize(p) / 1e6
+    os.remove(p)
+    return mb
+
+def global_sparsity(model):            # % trong so = 0 tren cac lop Linear/Conv2d FP32
+    z = t = 0
+    for m in model.modules():
+        if isinstance(m, (nn.Linear, nn.Conv2d)):
+            w = m.weight.detach()
+            z += (w == 0).sum().item(); t += w.numel()
+    return 100.0 * z / t if t else 0.0
+
+@torch.no_grad()
+def eval_variant(model, loader, device, dtype=torch.float32):
+    model.eval().to(device)
+    cor = n = 0; preds = []; labs = []
+    for x, y in loader:
+        x = x.to(device)
+        if dtype == torch.float16:
+            x = x.half()
+        out = model(x)
+        p = out.argmax(1).cpu()
+        cor += (p == y).sum().item(); 
+[OUT 0 stream:stdout]
+Helpers nen mo hinh da san sang. GPU: cuda
+
+
+--- CELL 22 [code] exec_count=18 ---
+SOURCE:
+# ===== 1/3 — Pruning sweep (unstructured global L1) + fine-tune tung muc =====
+PRUNE_AMOUNTS   = [0.20, 0.40, 0.60]   # cac muc prune thu
+PRUNE_FT_EPOCHS = 5                     # so epoch fine-tune phuc hoi accuracy moi muc
+ACC_TOL         = 0.01                  # nguong tut accuracy chap nhan de chon "model nen de xuat"
+
+base_dev = gpu if gpu is not None else cpu
+fp32_acc, fp32_f1 = eval_variant(copy.deepcopy(model_s2), test_loader1, base_dev)
+_nz0, _tot0 = count_nonzero_params(copy.deepcopy(model_s2))
+print(f'FP32 goc: total_params={_tot0:,} | nonzero={_nz0:,} | acc={fp32_acc:.4f} f1={fp32_f1:.4f}\n')
+
+prune_sweep, pruned_models = [], {}
+for amt in PRUNE_AMOUNTS:
+    set_seed()
+    m = copy.deepcopy(model_s2)
+    tp = [(mod, 'weight') for mod in m.modules() if isinstance(mod, (nn.Linear, nn.Conv2d))]
+    prune.global_unstructured(tp, pruning_method=prune.L1Unstructured, amount=amt)
+    set_seed()
+    train_model(m, train_loader2, val_loader1, make_criterion(),
+                f'c14_pruned_{int(amt*100)}.pth', epochs=PRUNE_FT_EPOCHS)
+    for mod, _ in tp:
+        prune.remove(mod, 'weight')
+    acc, f1 = eval_variant(m, test_loader1, base_dev)
+    sp = global_sparsity(m)
+    nz, tot = count_nonzero_params(m)
+    prune_sweep.append({'amount': amt, 'total_params': tot, 'nonzero_params': nz,
+                        'sparsity_%': round(sp, 1), 'accuracy': round(acc, 4),
+                        'f1_macro': round(f1, 4), 'd_acc': round(acc - fp32_acc, 4)})
+    pruned_models[amt
+[OUT 0 stream:stdout]
+FP32 goc: total_params=671,173 | nonzero=671,173 | acc=0.9893 f1=0.9897
+
+Epoch  1/5 | train 0.9881 | val 0.9878
+Epoch  2/5 | train 0.9919 | val 0.9878
+Epoch  3/5 | train 0.9894 | val 0.9837
+Epoch  4/5 | train 0.9931 | val 0.9857
+Epoch  5/5 | train 0.9981 | val 0.9857
+[prune 20%] total=671,173 | nonzero=540,370 | sparsity=20.0% | acc=0.9866 (d=-0.0027)
+Epoch  1/5 | train 0.9806 | val 0.9857
+Epoch  2/5 | train 0.9862 | val 0.9919
+Epoch  3/5 | train 0.9894 | val 0.9857
+Epoch  4/5 | train 0.9894 | val 0.9857
+Epoch  5/5 | train 0.9962 | val 0.9919
+[prune 40%] total=671,173 | nonzero=409,567 | sparsity=40.0% | acc=0.9893 (d=+0.0000)
+Epoch  1/5 | train 0.9687 | val 0.9654
+Epoch  2/5 | train 0.9793 | val 0.9776
+Epoch  3/5 | train 0.9781 | val 0.9715
+Epoch  4/5 | train 0.9837 | val 0.9776
+Epoch  5/5 | train 0.9919 | val 0.9796
+[prune 60%] total=671,173 | nonzero=278,763 | sparsity=60.0% | acc=0.9705 (d=-0.0188)
+
+ amount  total_params  nonzero_params  sparsity_%  accuracy  f1_macro   d_acc
+    0.2        671173          540370        20.0    0.9866    0.9871 -0.0027
+    0.4        671173          409567        40.0    0.9893    0.9897  0.0000
+    0.6        671173          278763        60.0    0.9705    0.9720 -0.0188
+
+=> Chon prune 40% lam model nen de xuat (nonzero=409,567, sparsity=40.0%, acc=0.9893)
+
+
+--- CELL 23 [code] exec_count=19 ---
+SOURCE:
+# ===== Duong cong sparsity - accuracy =====
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.axhline(fp32_acc, ls='--', c='gray', label=f'FP32 goc ({fp32_acc:.4f})')
+ax.plot(sweep_df['sparsity_%'], sweep_df['accuracy'], 'o-', c='#C44E52', lw=2, ms=8, label='Pruned + FT')
+for _, r in sweep_df.iterrows():
+    ax.annotate(f"{int(r['amount']*100)}%\\n{int(r['nonzero_params']/1000)}K", (r['sparsity_%'], r['accuracy']),
+                textcoords='offset points', xytext=(6, 6), fontsize=9)
+_p = sweep_df[sweep_df['amount'] == PRUNE_PICK].iloc[0]
+ax.scatter([_p['sparsity_%']], [_p['accuracy']], s=220, facecolors='none',
+           edgecolors='green', lw=2.5, label=f'Chon ({int(PRUNE_PICK*100)}%)')
+ax.set_xlabel('Sparsity (%)'); ax.set_ylabel('Accuracy (test clean)')
+ax.set_title('Pruning sweep: sparsity vs accuracy'); ax.grid(alpha=0.3); ax.legend()
+plt.tight_layout(); plt.savefig('c14_prune_curve.png', dpi=300, bbox_inches='tight'); plt.show()
+[OUT 0 display_data text/plain]
+<Figure size 800x500 with 1 Axes>
+[OUT 0 display_data: image/png present]
+
+--- CELL 24 [code] exec_count=20 ---
+SOURCE:
+# ===== 2/3 — Dynamic PTQ (INT8): luong tu cac lop Linear (chay tren CPU) =====
+int8_fp = torch.ao.quantization.quantize_dynamic(
+    copy.deepcopy(model_s2).cpu().eval(), {nn.Linear}, dtype=torch.qint8)
+int8_pr = torch.ao.quantization.quantize_dynamic(
+    copy.deepcopy(pruned).cpu().eval(),   {nn.Linear}, dtype=torch.qint8)
+print('INT8 dynamic xong (Linear -> qint8). Conv2d cua MobileNetV2 giu FP32.')
+[OUT 0 stream:stdout]
+INT8 dynamic xong (Linear -> qint8). Conv2d cua MobileNetV2 giu FP32.
+
+
+--- CELL 25 [code] exec_count=21 ---
+SOURCE:
+# ===== 3/3 — FP16 (model.half(), chay tren GPU) =====
+if gpu is not None:
+    fp16 = copy.deepcopy(model_s2).half().to(gpu).eval()
+    print('FP16 xong (toan model half-precision).')
+else:
+    fp16 = None
+    print('[!] Khong co GPU -> bo qua FP16.')
+[OUT 0 stream:stdout]
+FP16 xong (toan model half-precision).
+
+
+--- CELL 26 [code] exec_count=22 ---
+SOURCE:
+# ===== Cham diem tat ca bien the + bang tong hop =====
+compress_rows = []
+add_row('FP32 (de xuat)',                       copy.deepcopy(model_s2), base_dev, torch.float32, lat_cpu=True,  lat_gpu_dtype=torch.float32)
+add_row(f'Pruned {int(PRUNE_PICK*100)}% + FT',  pruned,                  base_dev, torch.float32, lat_cpu=True,  lat_gpu_dtype=torch.float32)
+add_row('INT8 dynamic',                         int8_fp,                 cpu,      torch.float32, lat_cpu=True)
+add_row('Pruned + INT8',                        int8_pr,                 cpu,      torch.float32, lat_cpu=True)
+if fp16 is not None:
+    add_row('FP16',                             fp16,                    gpu,      torch.float16, lat_gpu_dtype=torch.float16)
+
+comp_df = pd.DataFrame(compress_rows)
+print('\n' + comp_df.to_string(index=False))
+comp_df.to_csv('c14_compression_summary.csv', index=False)
+
+fig, ax = plt.subplots(1, 2, figsize=(14, 5))
+ax[0].bar(comp_df['variant'], comp_df['size_MB'], color='#4C72B0')
+ax[0].set_ylabel('Size (MB)'); ax[0].set_title('Kich thuoc state_dict'); ax[0].tick_params(axis='x', rotation=30)
+ax[1].bar(comp_df['variant'], comp_df['accuracy'], color='#55A868')
+ax[1].set_ylabel('Accuracy'); ax[1].set_title('Accuracy tren test (clean)')
+ax[1].set_ylim(max(0, comp_df['accuracy'].min() - 0.05), 1.0); ax[1].tick_params(axis='x', rotation=30)
+for a in ax:
+    for lb in a.get_xticklabels(): lb.set_ha('right')
+plt.tight_layout(); plt.savefig('c14_compression_summary.png', dpi=300, bbox_inches
+[OUT 0 stream:stdout]
+[FP32 (de xuat)    ] total=  671,173 | nonzero=  671,173 |  2.838 MB | sparsity  0.0% | acc 0.9893 | f1 0.9897 | cpu 21.37 ms | gpu 5.23 ms
+[Pruned 40% + FT   ] total=  671,173 | nonzero=  409,567 |  2.838 MB | sparsity 40.0% | acc 0.9893 | f1 0.9897 | cpu 20.91 ms | gpu 5.51 ms
+[INT8 dynamic      ] total=        - | nonzero=        - |  2.494 MB | sparsity  0.0% | acc 0.9893 | f1 0.9897 | cpu 22.13 ms | gpu None ms
+[Pruned + INT8     ] total=        - | nonzero=        - |  2.494 MB | sparsity 40.2% | acc 0.9893 | f1 0.9897 | cpu 21.52 ms | gpu None ms
+[FP16              ] total=  671,173 | nonzero=  671,173 |  1.462 MB | sparsity  0.0% | acc 0.9893 | f1 0.9897 | cpu None ms | gpu 6.27 ms
+
+        variant  total_params  nonzero_params  size_MB  sparsity_%  accuracy  f1_macro  lat_cpu_ms  lat_gpu_ms
+ FP32 (de xuat)      671173.0        671173.0    2.838         0.0    0.9893    0.9897       21.37        5.23
+Pruned 40% + FT      671173.0        409567.0    2.838        40.0    0.9893    0.9897       20.91        5.51
+   INT8 dynamic           NaN             NaN    2.494         0.0    0.9893    0.9897       22.13         NaN
+  Pruned + INT8           NaN             NaN    2.494        40.2    0.9893    0.9897       21.52         NaN
+           FP16      671173.0        671173.0    1.462         0.0    0.9893    0.9897         NaN        6.27
+
+[OUT 1 display_data text/plain]
+<Figure size 1400x500 with 2 Axes>
+[OUT 1 display_data: image/png present]

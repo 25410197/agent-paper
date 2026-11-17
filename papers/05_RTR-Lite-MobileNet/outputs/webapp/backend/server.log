@@ -1,0 +1,7 @@
+INFO:     Started server process [39760]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[API] model loaded on cpu | ckpt=E:\UIT\study\claude\learn-claude\papers\05_RTR-Lite-MobileNet\outputs\webapp\model\best_model.pth | classes=['anthracnose', 'healthy', 'leaf_curl', 'leaf_spot', 'yellow_leaf']
+INFO:     127.0.0.1:60999 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61851 - "GET /health HTTP/1.1" 200 OK

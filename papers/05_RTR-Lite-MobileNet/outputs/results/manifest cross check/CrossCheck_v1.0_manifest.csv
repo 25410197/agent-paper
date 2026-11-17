@@ -1,0 +1,763 @@
+dataset_release,relative_path,role,label,filename,extension,size_bytes,sha256
+CrossCheck-v1.0,anthracnose/DC (1).jpeg,independent_cross_check_evaluation,anthracnose,DC (1).jpeg,.jpeg,34048,33ce42cb0def9f98b37fc512b602e9bd31434f98922a085e64d3b86e03fb92db
+CrossCheck-v1.0,anthracnose/DC (10).jpeg,independent_cross_check_evaluation,anthracnose,DC (10).jpeg,.jpeg,16007,badd3a87eccbe25e656c5e3aa199807fb545944220f26a23924eff58fd5850fc
+CrossCheck-v1.0,anthracnose/DC (100).jpeg,independent_cross_check_evaluation,anthracnose,DC (100).jpeg,.jpeg,42115,744020e981153f908531dacd898b81b4349de77459696cf50db49a85e1f6a7dc
+CrossCheck-v1.0,anthracnose/DC (101).jpeg,independent_cross_check_evaluation,anthracnose,DC (101).jpeg,.jpeg,39430,b26d88dcb68e49dddb59aab04d25805505b857a9c19ad5598c35cd1860c59e1d
+CrossCheck-v1.0,anthracnose/DC (102).jpeg,independent_cross_check_evaluation,anthracnose,DC (102).jpeg,.jpeg,33877,121e95a90e6b3f690b07f50c51c304656c1673f35d124bca7372a5e8e0010a98
+CrossCheck-v1.0,anthracnose/DC (103).jpeg,independent_cross_check_evaluation,anthracnose,DC (103).jpeg,.jpeg,35577,10a296d16ed35180a26605c611b91b3adda9f4258e4fbe88e89e40898e52aaf3
+CrossCheck-v1.0,anthracnose/DC (104).jpeg,independent_cross_check_evaluation,anthracnose,DC (104).jpeg,.jpeg,27385,6ccc98a9729de68ae09dad47bac2c35d7e4db1082bdb0dc0ff1c68174b8ac881
+CrossCheck-v1.0,anthracnose/DC (105).jpeg,independent_cross_check_evaluation,anthracnose,DC (105).jpeg,.jpeg,35598,0998f37c9b0e5edc4af115bc091b2e77be3dc7cd374287b66c1214e3f3d968de
+CrossCheck-v1.0,anthracnose/DC (106).jpeg,independent_cross_check_evaluation,anthracnose,DC (106).jpeg,.jpeg,36456,c33ab211e5316a7c0e884755e6bc4af23a510bf94468a66c793a9edc0d766ccb
+CrossCheck-v1.0,anthracnose/DC (107).jpeg,independent_cross_check_evaluation,anthracnose,DC (107).jpeg,.jpeg,34795,f80d0c257e8c2937e62c20550b151d3efca95109d857819496be96d1cb84f440
+CrossCheck-v1.0,anthracnose/DC (108).jpeg,independent_cross_check_evaluation,anthracnose,DC (108).jpeg,.jpeg,30827,42e709f682859e824048cf1e043877c97d63c3b12bddae2f2268c7bf83d7cbd9
+CrossCheck-v1.0,anthracnose/DC (109).jpeg,independent_cross_check_evaluation,anthracnose,DC (109).jpeg,.jpeg,35315,802a03fc3f9bfe395b720098df42e654a2a99c4e3d0eb45f542559472a17ee6f
+CrossCheck-v1.0,anthracnose/DC (11).jpeg,independent_cross_check_evaluation,anthracnose,DC (11).jpeg,.jpeg,34632,466c75150bd9034dc5d6be223e911f82c0ed81b364c47108d95083cca2300726
+CrossCheck-v1.0,anthracnose/DC (110).jpeg,independent_cross_check_evaluation,anthracnose,DC (110).jpeg,.jpeg,55135,232fdd31b8e9967667040ab02f8836590d4cc29d114bbf39377e7fe3c528fc1f
+CrossCheck-v1.0,anthracnose/DC (111).jpeg,independent_cross_check_evaluation,anthracnose,DC (111).jpeg,.jpeg,30986,65cf1d93c030efabe1eb5bad4acd29594163b4cba1815b0c8c7fdddc1a45e707
+CrossCheck-v1.0,anthracnose/DC (112).jpeg,independent_cross_check_evaluation,anthracnose,DC (112).jpeg,.jpeg,35348,9f986db24bc22a173486196acef58ad4879891409369653d6d5c680152f9c1c2
+CrossCheck-v1.0,anthracnose/DC (114).jpeg,independent_cross_check_evaluation,anthracnose,DC (114).jpeg,.jpeg,28193,929a64892ecb1e84bb15df6b51bde007a273e095922b494019d700124bdf0870
+CrossCheck-v1.0,anthracnose/DC (116).jpeg,independent_cross_check_evaluation,anthracnose,DC (116).jpeg,.jpeg,37033,56ac3df75b3b2fb2ce6a5094cd190af89d52801a65bf90e9f609e6eae97c684b
+CrossCheck-v1.0,anthracnose/DC (117).jpeg,independent_cross_check_evaluation,anthracnose,DC (117).jpeg,.jpeg,27701,bab9427b8f11f268226f811746cb5b64461edcc0ed4c069858cae671f121ce3f
+CrossCheck-v1.0,anthracnose/DC (118).jpeg,independent_cross_check_evaluation,anthracnose,DC (118).jpeg,.jpeg,36638,840544ec30af2027d1c322eadc73005b0f44d493e5162e61d13721fdb5275c51
+CrossCheck-v1.0,anthracnose/DC (119).jpeg,independent_cross_check_evaluation,anthracnose,DC (119).jpeg,.jpeg,37913,7b39019cf7de85e676ecd112705c69bbea98e2f6bcc1c295cbe81ce1f991c491
+CrossCheck-v1.0,anthracnose/DC (12).jpeg,independent_cross_check_evaluation,anthracnose,DC (12).jpeg,.jpeg,29048,9210a2eb443f1ab321495f9737786ce017fec76fbc6c0c6c4dbbcfee56205eb3
+CrossCheck-v1.0,anthracnose/DC (120).jpeg,independent_cross_check_evaluation,anthracnose,DC (120).jpeg,.jpeg,42964,27fc599f6161109f8df829150b2d0a9e9a257b346e9dcaff729a2f6209845457
+CrossCheck-v1.0,anthracnose/DC (121).jpeg,independent_cross_check_evaluation,anthracnose,DC (121).jpeg,.jpeg,29491,b878ee97741205501c6c689352d94309129a8a11494f687246507e288aa53659
+CrossCheck-v1.0,anthracnose/DC (122).jpeg,independent_cross_check_evaluation,anthracnose,DC (122).jpeg,.jpeg,41579,7536a932883b4b054fb5999fc1764af6a4ecd9574fe3ad008bab83946196a4a1
+CrossCheck-v1.0,anthracnose/DC (123).jpeg,independent_cross_check_evaluation,anthracnose,DC (123).jpeg,.jpeg,51593,492d42183e53afba354434580e4f5816e395960931e2e6e841d9377472c046d9
+CrossCheck-v1.0,anthracnose/DC (124).jpeg,independent_cross_check_evaluation,anthracnose,DC (124).jpeg,.jpeg,46413,30a727be619da5effbd3811eedbeaab85f0308c0530f4cf19eecb2940a5f4cdb
+CrossCheck-v1.0,anthracnose/DC (126).jpeg,independent_cross_check_evaluation,anthracnose,DC (126).jpeg,.jpeg,51494,ad1d83187671bec6f6f2d28193b9b3a835803784d2e0b745128a26f26acb4f8f
+CrossCheck-v1.0,anthracnose/DC (127).jpeg,independent_cross_check_evaluation,anthracnose,DC (127).jpeg,.jpeg,29055,c9a8b34974d8fa4d45e2090265d38a7f2d740ec2be18c7a80a3976eebf09d4d2
+CrossCheck-v1.0,anthracnose/DC (128).jpeg,independent_cross_check_evaluation,anthracnose,DC (128).jpeg,.jpeg,42122,9cf9a15cb43e7baef51a565c6db5a54444dd53a2d323bc1b7297abcc5a64dd9b
+CrossCheck-v1.0,anthracnose/DC (129).jpeg,independent_cross_check_evaluation,anthracnose,DC (129).jpeg,.jpeg,30436,5fa0a668d7aedbd10dcf9bf9f08c6d0f50e90efa54b50408ccd020df5c24fff4
+CrossCheck-v1.0,anthracnose/DC (13).jpeg,independent_cross_check_evaluation,anthracnose,DC (13).jpeg,.jpeg,42690,4f5887abfe070b4fe91211f980fc2c7bc9d7708ba4b1d7dc2cee8e960530f7a5
+CrossCheck-v1.0,anthracnose/DC (130).jpeg,independent_cross_check_evaluation,anthracnose,DC (130).jpeg,.jpeg,42242,ca248292336d1959f2207354a1ed6c4979c1ff5a287f7b111287dca6eae2ed9a
+CrossCheck-v1.0,anthracnose/DC (131).jpeg,independent_cross_check_evaluation,anthracnose,DC (131).jpeg,.jpeg,23923,d7ce8c96e5c9f6727d93a41cdb7c8b68415a0b04f08ec1eb912b5f4ac3371201
+CrossCheck-v1.0,anthracnose/DC (132).jpeg,independent_cross_check_evaluation,anthracnose,DC (132).jpeg,.jpeg,43082,37b1fadf0d485841a0a274aa799b6f0c25eeee2574201a19cceee2b7e108b898
+CrossCheck-v1.0,anthracnose/DC (133).jpeg,independent_cross_check_evaluation,anthracnose,DC (133).jpeg,.jpeg,36661,3d94e1373889762d1e9b784503a576d1ce93b8f349b6eedec973fd8cba4f6bca
+CrossCheck-v1.0,anthracnose/DC (134).jpeg,independent_cross_check_evaluation,anthracnose,DC (134).jpeg,.jpeg,35741,083717d2b4a3fe42301afa842595e64de450b7f660025239f21a5308acb60dbd
+CrossCheck-v1.0,anthracnose/DC (135).jpeg,independent_cross_check_evaluation,anthracnose,DC (135).jpeg,.jpeg,51252,f394ecc7ed07448ff709ac06e60df985ed9d143593eade195fb61877bf8c2532
+CrossCheck-v1.0,anthracnose/DC (137).jpeg,independent_cross_check_evaluation,anthracnose,DC (137).jpeg,.jpeg,33676,89fe81ea7623839feb7faf8b7785b83e62b2dc5a4fecb932361427fe04cd211a
+CrossCheck-v1.0,anthracnose/DC (138).jpeg,independent_cross_check_evaluation,anthracnose,DC (138).jpeg,.jpeg,27454,ab75917c716c0affbddae4eefff3080cc13b27b416e58690b42775cf2195a69f
+CrossCheck-v1.0,anthracnose/DC (139).jpeg,independent_cross_check_evaluation,anthracnose,DC (139).jpeg,.jpeg,34501,2f884ea45185120ddb9ebd101195c2104055af86e1cb14e555b69d0145dc7fd5
+CrossCheck-v1.0,anthracnose/DC (14).jpeg,independent_cross_check_evaluation,anthracnose,DC (14).jpeg,.jpeg,15276,847a44279d2c5363fc28bf8c2e8645b13da12408ba7cd0a7c2637ccc45730760
+CrossCheck-v1.0,anthracnose/DC (140).jpeg,independent_cross_check_evaluation,anthracnose,DC (140).jpeg,.jpeg,24614,e080e35cef382739eff986dc55fe6ed10a17ae4ebdea1b22491d743f721ad9d5
+CrossCheck-v1.0,anthracnose/DC (141).jpeg,independent_cross_check_evaluation,anthracnose,DC (141).jpeg,.jpeg,25077,6284c2c310f7ea69cd1ed0d65b68a56a79e427a1acde2ad9be4791847c4349e9
+CrossCheck-v1.0,anthracnose/DC (142).jpeg,independent_cross_check_evaluation,anthracnose,DC (142).jpeg,.jpeg,39834,55dce83efed4f1610e12c7a9ded9696ccbcd4ac284e699008c422f46d022f464
+CrossCheck-v1.0,anthracnose/DC (143).jpeg,independent_cross_check_evaluation,anthracnose,DC (143).jpeg,.jpeg,32833,414c2353448f15c517879c549c742be094c3569fd43d69a89b89823267fd66f0
+CrossCheck-v1.0,anthracnose/DC (144).jpeg,independent_cross_check_evaluation,anthracnose,DC (144).jpeg,.jpeg,41741,9a92b0b0dcddb955092a97878c2502ff20b3f8f5016af5b22d264979d7db6199
+CrossCheck-v1.0,anthracnose/DC (145).jpeg,independent_cross_check_evaluation,anthracnose,DC (145).jpeg,.jpeg,37174,03b49fa8c95c411b8fcb1a72f310be59fec2eede9eecd3031b26db84d9e5e452
+CrossCheck-v1.0,anthracnose/DC (146).jpeg,independent_cross_check_evaluation,anthracnose,DC (146).jpeg,.jpeg,25874,f34359b28d3c90f823fd054df6579fcec4da808755ff2eba6afe1cf3fe39a953
+CrossCheck-v1.0,anthracnose/DC (147).jpeg,independent_cross_check_evaluation,anthracnose,DC (147).jpeg,.jpeg,42495,bea80583a9b7973ccc622e6f5942a249d0c9608dd811c2e0d4b0935f0ac3e0fe
+CrossCheck-v1.0,anthracnose/DC (148).jpeg,independent_cross_check_evaluation,anthracnose,DC (148).jpeg,.jpeg,25645,e4919aaae782161afa2d2d90b10ee74468dbccf7fe1178938f3d4809d4a21c4f
+CrossCheck-v1.0,anthracnose/DC (15).jpeg,independent_cross_check_evaluation,anthracnose,DC (15).jpeg,.jpeg,32276,f9c3a3dd85732d4544f36a104545fb0817cc36debf221c51901b92002004f318
+CrossCheck-v1.0,anthracnose/DC (150).jpeg,independent_cross_check_evaluation,anthracnose,DC (150).jpeg,.jpeg,29151,50356060a0bc9ded68b264c51fc1956b5c7cb66336c03819bc66fbd583d0f69b
+CrossCheck-v1.0,anthracnose/DC (151).jpeg,independent_cross_check_evaluation,anthracnose,DC (151).jpeg,.jpeg,27385,6ccc98a9729de68ae09dad47bac2c35d7e4db1082bdb0dc0ff1c68174b8ac881
+CrossCheck-v1.0,anthracnose/DC (152).jpeg,independent_cross_check_evaluation,anthracnose,DC (152).jpeg,.jpeg,38746,392ad672c50392a3cb313f0cee9196a31462170687044afc147dc222de3b9911
+CrossCheck-v1.0,anthracnose/DC (153).jpeg,independent_cross_check_evaluation,anthracnose,DC (153).jpeg,.jpeg,39384,a663ed7ca93b2d0210fbf4c076c2ee2eb8d07cada1f3ec81b3f989e9a61f989d
+CrossCheck-v1.0,anthracnose/DC (154).jpeg,independent_cross_check_evaluation,anthracnose,DC (154).jpeg,.jpeg,35217,cf30b1f12c7f796dfd3f913406a70270afd7a09a3b2cbc41d387ee3126ba69f9
+CrossCheck-v1.0,anthracnose/DC (155).jpeg,independent_cross_check_evaluation,anthracnose,DC (155).jpeg,.jpeg,61706,9e72120e69b95292a4820bc87d1bfdd0e93da39a91d1f60d20ec21bfe06bb14d
+CrossCheck-v1.0,anthracnose/DC (156).jpeg,independent_cross_check_evaluation,anthracnose,DC (156).jpeg,.jpeg,31727,89b4b5c97e822acdf2a3f5f0c165b2aa229be340d70bee19730a321950edee38
+CrossCheck-v1.0,anthracnose/DC (157).jpeg,independent_cross_check_evaluation,anthracnose,DC (157).jpeg,.jpeg,31709,b605c2c2e74d03ef463a1a565e7e6adf1df09a6ada55a09f4fffac95bf46202c
+CrossCheck-v1.0,anthracnose/DC (158).jpeg,independent_cross_check_evaluation,anthracnose,DC (158).jpeg,.jpeg,28665,d5caa5a5813ddd39d518ef8961ffa9f00c608ce39d9ce0fe57db76b6304e6ede
+CrossCheck-v1.0,anthracnose/DC (159).jpeg,independent_cross_check_evaluation,anthracnose,DC (159).jpeg,.jpeg,33663,c5ef81a99c722365c1b7313a9e9c61647f45d198ddc99e437b24d4d2a82e3e9c
+CrossCheck-v1.0,anthracnose/DC (16).jpeg,independent_cross_check_evaluation,anthracnose,DC (16).jpeg,.jpeg,16599,cb57d4ac94e55c746a0b9ea9e088e41c1ad4c4575823e2a377cd45f24b809c65
+CrossCheck-v1.0,anthracnose/DC (160).jpeg,independent_cross_check_evaluation,anthracnose,DC (160).jpeg,.jpeg,39002,c09cf05e3eb93c3d5724418e34e247a6fb79b35c0f614b9b1f26291e1e3727b9
+CrossCheck-v1.0,anthracnose/DC (161).jpeg,independent_cross_check_evaluation,anthracnose,DC (161).jpeg,.jpeg,30827,42e709f682859e824048cf1e043877c97d63c3b12bddae2f2268c7bf83d7cbd9
+CrossCheck-v1.0,anthracnose/DC (162).jpeg,independent_cross_check_evaluation,anthracnose,DC (162).jpeg,.jpeg,35577,10a296d16ed35180a26605c611b91b3adda9f4258e4fbe88e89e40898e52aaf3
+CrossCheck-v1.0,anthracnose/DC (163).jpeg,independent_cross_check_evaluation,anthracnose,DC (163).jpeg,.jpeg,37820,9a61919c0e53b3304e27bd01add53c3a68259fbbe6242a2a339e2db65dabf5ca
+CrossCheck-v1.0,anthracnose/DC (165).jpeg,independent_cross_check_evaluation,anthracnose,DC (165).jpeg,.jpeg,35429,e87256c3ca5b45e6ce9a57e91b1a3e36b64bc305a9d14b08a58825381bfa031a
+CrossCheck-v1.0,anthracnose/DC (166).jpeg,independent_cross_check_evaluation,anthracnose,DC (166).jpeg,.jpeg,39324,bf8332c43a1a8b39a410b5145f216e4a466bb87db2aa6185be5944c489185dbf
+CrossCheck-v1.0,anthracnose/DC (168).jpeg,independent_cross_check_evaluation,anthracnose,DC (168).jpeg,.jpeg,38909,f3ef9935344eea5bfb69c887e5752f2897cfcbd48803f4d918fe5cca9c983dcd
+CrossCheck-v1.0,anthracnose/DC (169).jpeg,independent_cross_check_evaluation,anthracnose,DC (169).jpeg,.jpeg,8810,549933fc4abea7031b1dc646886d51456433203ea56f559bea951e8700eaf39c
+CrossCheck-v1.0,anthracnose/DC (17).jpeg,independent_cross_check_evaluation,anthracnose,DC (17).jpeg,.jpeg,36677,9b48a686a0a3fd6839df3a5853b225ce2c6023b9cc0321586b3743e0e1704ae8
+CrossCheck-v1.0,anthracnose/DC (170).jpeg,independent_cross_check_evaluation,anthracnose,DC (170).jpeg,.jpeg,29847,2474e25b37961c24e45a39011f8f7ffb417418258d70a408a2cbdc43e9c5b38e
+CrossCheck-v1.0,anthracnose/DC (171).jpeg,independent_cross_check_evaluation,anthracnose,DC (171).jpeg,.jpeg,32520,4c748cd1217047ab5a5bf16e904f6bcdbe894cf14f34d03dd1646cdb258debc4
+CrossCheck-v1.0,anthracnose/DC (173).jpeg,independent_cross_check_evaluation,anthracnose,DC (173).jpeg,.jpeg,46972,dbc2824780095df79d3f78cfad21876b35e34fad09d474c9d1f61cf4945ce7c6
+CrossCheck-v1.0,anthracnose/DC (174).jpeg,independent_cross_check_evaluation,anthracnose,DC (174).jpeg,.jpeg,40983,f2766d9337bcbcfed70f6c2b74dbb728e531e7c92bbf9ddf9a83a1e61dd83da7
+CrossCheck-v1.0,anthracnose/DC (18).jpeg,independent_cross_check_evaluation,anthracnose,DC (18).jpeg,.jpeg,49272,7518acbf32e172fc84251fc5011fb7739351badff63b3b2f1866dc2d1286d1bc
+CrossCheck-v1.0,anthracnose/DC (19).jpeg,independent_cross_check_evaluation,anthracnose,DC (19).jpeg,.jpeg,30623,a2b587c4fefbde9f00310be90e3b9db5040ed4a2271db1d0501c3ce26bb2ef3b
+CrossCheck-v1.0,anthracnose/DC (2).jpeg,independent_cross_check_evaluation,anthracnose,DC (2).jpeg,.jpeg,30385,ea9e44e5a98d9e7cde3852ed4c2c4e1577f9b8b0f3b7180a000ce82d12fa4359
+CrossCheck-v1.0,anthracnose/DC (20).jpeg,independent_cross_check_evaluation,anthracnose,DC (20).jpeg,.jpeg,29760,1a35baa1e245ba8985ca410d7eb62212d27a40e738469b67a7e8e3f16c404513
+CrossCheck-v1.0,anthracnose/DC (21).jpeg,independent_cross_check_evaluation,anthracnose,DC (21).jpeg,.jpeg,28804,5047e9eb535e7faf0329e8f724ceb596325cbcf53978900d2fb0e960ff00e23c
+CrossCheck-v1.0,anthracnose/DC (22).jpeg,independent_cross_check_evaluation,anthracnose,DC (22).jpeg,.jpeg,43728,59b1efcc35f6d88b56105efc39a157a76a8936b3ea986e0e957ef2962667f816
+CrossCheck-v1.0,anthracnose/DC (23).jpeg,independent_cross_check_evaluation,anthracnose,DC (23).jpeg,.jpeg,17424,1852fbb85081cdde157eb8e05fc3f5a8a600000eed5eca8286f0bcfa39c31906
+CrossCheck-v1.0,anthracnose/DC (24).jpeg,independent_cross_check_evaluation,anthracnose,DC (24).jpeg,.jpeg,49311,623d7593faee11e3e47a05b4cb6af9a4dfb91bf1161bb40b5e3363a1527a9042
+CrossCheck-v1.0,anthracnose/DC (25).jpeg,independent_cross_check_evaluation,anthracnose,DC (25).jpeg,.jpeg,22500,36b21ca0dbe232869738c6ed8f275087c4ab850805ae33a155a02588c7354b33
+CrossCheck-v1.0,anthracnose/DC (26).jpeg,independent_cross_check_evaluation,anthracnose,DC (26).jpeg,.jpeg,36830,9270da06172735eff94cee677ec1668994305a3d58e5a0754a99cd0cb9deb266
+CrossCheck-v1.0,anthracnose/DC (27).jpeg,independent_cross_check_evaluation,anthracnose,DC (27).jpeg,.jpeg,43731,0cabb0474f74f0ee5e2138020cd33738b8c3c97a8e4bfc27ad412dff40125634
+CrossCheck-v1.0,anthracnose/DC (28).jpeg,independent_cross_check_evaluation,anthracnose,DC (28).jpeg,.jpeg,28805,de0fb5d432a0db6d75ed0a679b048e4aefc33ff2812ad1bb2db63372a64cd55f
+CrossCheck-v1.0,anthracnose/DC (29).jpeg,independent_cross_check_evaluation,anthracnose,DC (29).jpeg,.jpeg,42312,e235980b9b9f8425095c167401b8228d3b9160b3dd3d917f2296415ca947868d
+CrossCheck-v1.0,anthracnose/DC (3).jpeg,independent_cross_check_evaluation,anthracnose,DC (3).jpeg,.jpeg,45798,4aa2dc2aa38c5363bf15a286642ce0da68f6b34187f913d40ae21f7af6080fdd
+CrossCheck-v1.0,anthracnose/DC (30).jpeg,independent_cross_check_evaluation,anthracnose,DC (30).jpeg,.jpeg,35658,f9459042695fb53e0299ca4cce4449b5986a4ee08dab4abbd9fb586bd3caf79e
+CrossCheck-v1.0,anthracnose/DC (31).jpeg,independent_cross_check_evaluation,anthracnose,DC (31).jpeg,.jpeg,26423,92ba245645481b28733449edd6b6773690187bcbd65d08fe091261b5fb8db157
+CrossCheck-v1.0,anthracnose/DC (32).jpeg,independent_cross_check_evaluation,anthracnose,DC (32).jpeg,.jpeg,27900,d3cc9a6b4a22f9e7b4bf34acc73ea3dc8601a15cdceece049bf00a340d010d04
+CrossCheck-v1.0,anthracnose/DC (33).jpeg,independent_cross_check_evaluation,anthracnose,DC (33).jpeg,.jpeg,45553,6a47149bc0c8ec82edad444712760596e9ec616c49a9b846697b7ea0f6c5d632
+CrossCheck-v1.0,anthracnose/DC (34).jpeg,independent_cross_check_evaluation,anthracnose,DC (34).jpeg,.jpeg,36660,c3fd48d32ceaf191b8716e33997f952212821976c6d0df9421c605fbdb6349b1
+CrossCheck-v1.0,anthracnose/DC (35).jpeg,independent_cross_check_evaluation,anthracnose,DC (35).jpeg,.jpeg,23244,10841fb46d64337c898696a5374aa5b8fcb406f78a81ce9d0cdc040d850251a6
+CrossCheck-v1.0,anthracnose/DC (36).jpeg,independent_cross_check_evaluation,anthracnose,DC (36).jpeg,.jpeg,33927,b82f3d32b6a162e8d48a54eb3f7bea833c61dcbd5b68a63158658f58fe0c2560
+CrossCheck-v1.0,anthracnose/DC (37).jpeg,independent_cross_check_evaluation,anthracnose,DC (37).jpeg,.jpeg,33800,3d0a89ebe0885209b8128ba167817d72654598b0052193ecbad72cb3865854af
+CrossCheck-v1.0,anthracnose/DC (38).jpeg,independent_cross_check_evaluation,anthracnose,DC (38).jpeg,.jpeg,33235,bb81dcd0ad0726309aec13ecb5934ba539c4d186d1472d24eac3dbc5aab84589
+CrossCheck-v1.0,anthracnose/DC (39).jpeg,independent_cross_check_evaluation,anthracnose,DC (39).jpeg,.jpeg,32975,97c77972ee80027f1df721f6a15d667fa3a43cb06f57aa11bea146bcca3977c4
+CrossCheck-v1.0,anthracnose/DC (4).jpeg,independent_cross_check_evaluation,anthracnose,DC (4).jpeg,.jpeg,43405,b5000e72a9dacf856a86fcbddc301f40ff6fc79cb48eeb916fda8bb0839484d4
+CrossCheck-v1.0,anthracnose/DC (40).jpeg,independent_cross_check_evaluation,anthracnose,DC (40).jpeg,.jpeg,30439,073e7cd1f879077577b999911e1d4f72fab9507f03f0e6e933799cb6edc291d6
+CrossCheck-v1.0,anthracnose/DC (41).jpeg,independent_cross_check_evaluation,anthracnose,DC (41).jpeg,.jpeg,44105,bbe0af8cf9178357cfad6bd4b9dad6e79cf70a22544c4bed2bfcaa1376b54ebd
+CrossCheck-v1.0,anthracnose/DC (42).jpeg,independent_cross_check_evaluation,anthracnose,DC (42).jpeg,.jpeg,31840,309b7afc99df00994cb7190dbecf8baa3c5e7c00844f39197b4f2a49975ce018
+CrossCheck-v1.0,anthracnose/DC (43).jpeg,independent_cross_check_evaluation,anthracnose,DC (43).jpeg,.jpeg,38182,fe81edcc126afe866d1bd120c06aa25b3d0bc6478e9156f600b0557841d74771
+CrossCheck-v1.0,anthracnose/DC (44).jpeg,independent_cross_check_evaluation,anthracnose,DC (44).jpeg,.jpeg,48367,78dd3c84d3437af09386a3fd5419e935f9e5257b2b57799b1e9aff905c82b259
+CrossCheck-v1.0,anthracnose/DC (45).jpeg,independent_cross_check_evaluation,anthracnose,DC (45).jpeg,.jpeg,52364,52a23789da67362db5bbb81812893b158921b8872c4badaf82df7ee258458be8
+CrossCheck-v1.0,anthracnose/DC (46).jpeg,independent_cross_check_evaluation,anthracnose,DC (46).jpeg,.jpeg,32040,d3a9fbb6df0eafeb6344f12a01f9364999e6dec96059b1bb95c6978470cee4fc
+CrossCheck-v1.0,anthracnose/DC (47).jpeg,independent_cross_check_evaluation,anthracnose,DC (47).jpeg,.jpeg,28080,f7364470dc18ea9c048d3a1d50f3766dac31f2903a337fdd38e07bccd48ecd44
+CrossCheck-v1.0,anthracnose/DC (48).jpeg,independent_cross_check_evaluation,anthracnose,DC (48).jpeg,.jpeg,45003,901ec55b94a6f4754326438779ada97b806b212802df0d7ad413665c90a47a2d
+CrossCheck-v1.0,anthracnose/DC (49).jpeg,independent_cross_check_evaluation,anthracnose,DC (49).jpeg,.jpeg,40630,1cd8e109a2a73da4bbafbadcef6a9eb1b9a821c5bd56bcdd897d3957e3b3bfc7
+CrossCheck-v1.0,anthracnose/DC (5).jpeg,independent_cross_check_evaluation,anthracnose,DC (5).jpeg,.jpeg,44939,2f550ae857807f13985a378f84d730f1161abec1458671342f3b018a97adf973
+CrossCheck-v1.0,anthracnose/DC (50).jpeg,independent_cross_check_evaluation,anthracnose,DC (50).jpeg,.jpeg,37620,68c21da3e16a07782fd6f7fbd131e27265fbd505a21301be4c933cc3e2844a70
+CrossCheck-v1.0,anthracnose/DC (51).jpeg,independent_cross_check_evaluation,anthracnose,DC (51).jpeg,.jpeg,33289,efeb194778f84abe08d8075f895280472d07d5cc3ae267911dbb745c6ffe786e
+CrossCheck-v1.0,anthracnose/DC (52).jpeg,independent_cross_check_evaluation,anthracnose,DC (52).jpeg,.jpeg,37947,a87ffc3d389e8fce7743a6eb2c8b2bcd0ad72377a4289a0687e2d6d6fc7d8959
+CrossCheck-v1.0,anthracnose/DC (53).jpeg,independent_cross_check_evaluation,anthracnose,DC (53).jpeg,.jpeg,38367,2e63819475cc0e63009825015c60eeb7f1d365559fe1cce3bc4a98687ebb5f47
+CrossCheck-v1.0,anthracnose/DC (54).jpeg,independent_cross_check_evaluation,anthracnose,DC (54).jpeg,.jpeg,37361,e305fc5dd48947d44ec9ba195d8d3d5cf24023c02b5c0cfd9dfff60895d06a74
+CrossCheck-v1.0,anthracnose/DC (55).jpeg,independent_cross_check_evaluation,anthracnose,DC (55).jpeg,.jpeg,22956,401e6bdc67e6a0abb5f34e8debeae762c2b01a99ff034421f185cd88cf337f18
+CrossCheck-v1.0,anthracnose/DC (56).jpeg,independent_cross_check_evaluation,anthracnose,DC (56).jpeg,.jpeg,32413,fd8af15892bb030e21c8439304d32a4d8b886558826037c3efb631980a4925ec
+CrossCheck-v1.0,anthracnose/DC (57).jpeg,independent_cross_check_evaluation,anthracnose,DC (57).jpeg,.jpeg,40766,6c28c128f008737f071ad2a030414290e33994452a62e79eb4f9cce29736e11b
+CrossCheck-v1.0,anthracnose/DC (58).jpeg,independent_cross_check_evaluation,anthracnose,DC (58).jpeg,.jpeg,32591,2cb3c1b3005eb792d76aae65f492c3e7d2aa0b06d485c4cacc6c5ae745736608
+CrossCheck-v1.0,anthracnose/DC (59).jpeg,independent_cross_check_evaluation,anthracnose,DC (59).jpeg,.jpeg,8609,b0d3f34b315a0120188dc2d7328c84a81117c8d71e74a9981229a48332eadbfc
+CrossCheck-v1.0,anthracnose/DC (6).jpeg,independent_cross_check_evaluation,anthracnose,DC (6).jpeg,.jpeg,32372,a7e3afcfd16de8af60803d6242f443eed0ef834e4886b5c3c7f1333876355e30
+CrossCheck-v1.0,anthracnose/DC (60).jpeg,independent_cross_check_evaluation,anthracnose,DC (60).jpeg,.jpeg,29892,bfe7c8f25ae6e0445aafb7e3013e7a1c7662226d0a248ac0203eff1d07d960d8
+CrossCheck-v1.0,anthracnose/DC (61).jpeg,independent_cross_check_evaluation,anthracnose,DC (61).jpeg,.jpeg,39713,f35b811629e9fad4937bcbeb6054221ae267e0deaf7f522084507555a82550bb
+CrossCheck-v1.0,anthracnose/DC (62).jpeg,independent_cross_check_evaluation,anthracnose,DC (62).jpeg,.jpeg,34921,8b5eaaf57755982eba7a07cf51973bd6af63f32b831e7bff4d39af46766b3f48
+CrossCheck-v1.0,anthracnose/DC (63).jpeg,independent_cross_check_evaluation,anthracnose,DC (63).jpeg,.jpeg,30398,2ff5590583d470a2cb12a14d7decf3fb98d5f290287db1650262b60bd7d27f9e
+CrossCheck-v1.0,anthracnose/DC (64).jpeg,independent_cross_check_evaluation,anthracnose,DC (64).jpeg,.jpeg,27806,76ea906db97f11c7c03dfcd9aa23a26e08f9c93ca7f3ec3ed26c4f6dddd9cfcb
+CrossCheck-v1.0,anthracnose/DC (65).jpeg,independent_cross_check_evaluation,anthracnose,DC (65).jpeg,.jpeg,42893,ad6650f7fad6965f1b83823bd821050e66d5d02ad585d71c4acc1d4a2bc9d59b
+CrossCheck-v1.0,anthracnose/DC (66).jpeg,independent_cross_check_evaluation,anthracnose,DC (66).jpeg,.jpeg,26714,a2cb33414dcc56213cceab62c4417f95aa8c65330187411d2af856d672b13551
+CrossCheck-v1.0,anthracnose/DC (67).jpeg,independent_cross_check_evaluation,anthracnose,DC (67).jpeg,.jpeg,39899,5f00ca3b331c2b6dff83c2cabd106fb2e006b4781fdf92b83b1a43a0e888e2ae
+CrossCheck-v1.0,anthracnose/DC (68).jpeg,independent_cross_check_evaluation,anthracnose,DC (68).jpeg,.jpeg,33335,b825b2b537726591c062e0b8584871bbfad94b63bc05bb04df74f81fd7c9b565
+CrossCheck-v1.0,anthracnose/DC (69).jpeg,independent_cross_check_evaluation,anthracnose,DC (69).jpeg,.jpeg,38155,4babec2208f2a1cba897d4322507c44446b7797d89432e7958296aafdde5a09e
+CrossCheck-v1.0,anthracnose/DC (7).jpeg,independent_cross_check_evaluation,anthracnose,DC (7).jpeg,.jpeg,39701,65b6a56d7f88e7af3ea5a85eaaedd87b6d67c841e3ed20730a1aa2a4c5e035b4
+CrossCheck-v1.0,anthracnose/DC (70).jpeg,independent_cross_check_evaluation,anthracnose,DC (70).jpeg,.jpeg,29864,f1f1063680cbffdd4d886cd7d9995425fc2361dfe613b2cff1bfad4ed2fa61ac
+CrossCheck-v1.0,anthracnose/DC (71).jpeg,independent_cross_check_evaluation,anthracnose,DC (71).jpeg,.jpeg,41405,8173e570a3f4b95b2db2206883597e7983c6390bd86322852d1a9f839d63476c
+CrossCheck-v1.0,anthracnose/DC (72).jpeg,independent_cross_check_evaluation,anthracnose,DC (72).jpeg,.jpeg,42495,bea80583a9b7973ccc622e6f5942a249d0c9608dd811c2e0d4b0935f0ac3e0fe
+CrossCheck-v1.0,anthracnose/DC (73).jpeg,independent_cross_check_evaluation,anthracnose,DC (73).jpeg,.jpeg,30385,ea9e44e5a98d9e7cde3852ed4c2c4e1577f9b8b0f3b7180a000ce82d12fa4359
+CrossCheck-v1.0,anthracnose/DC (74).jpeg,independent_cross_check_evaluation,anthracnose,DC (74).jpeg,.jpeg,30398,2ff5590583d470a2cb12a14d7decf3fb98d5f290287db1650262b60bd7d27f9e
+CrossCheck-v1.0,anthracnose/DC (75).jpeg,independent_cross_check_evaluation,anthracnose,DC (75).jpeg,.jpeg,28686,bcc5dd8c58610c8babde2e568037c02c113d3ca21b22a682f3caba91f64438eb
+CrossCheck-v1.0,anthracnose/DC (76).jpeg,independent_cross_check_evaluation,anthracnose,DC (76).jpeg,.jpeg,32337,de8cbc0454d307bd86d368042c6a70353a852b3cddac45cb0847ff220e9b6278
+CrossCheck-v1.0,anthracnose/DC (77).jpeg,independent_cross_check_evaluation,anthracnose,DC (77).jpeg,.jpeg,46080,674176d0e7bcfdf004fe5d0e4f8c60037262cbe7ac912de6ba0e666531d8104b
+CrossCheck-v1.0,anthracnose/DC (78).jpeg,independent_cross_check_evaluation,anthracnose,DC (78).jpeg,.jpeg,35392,f9e70cef0f5412aa2cb733e4849ae8a7c357cf74ed922b758a02b8bbe24dbe3f
+CrossCheck-v1.0,anthracnose/DC (79).jpeg,independent_cross_check_evaluation,anthracnose,DC (79).jpeg,.jpeg,35222,2907dc163313ea4dfe1d73cefc7cfa235447e99a9953257fe6fe888f4d6a4c51
+CrossCheck-v1.0,anthracnose/DC (8).jpeg,independent_cross_check_evaluation,anthracnose,DC (8).jpeg,.jpeg,38711,18bd1a9ac2ea9b73bdedffd0405e35feacdc5e25a6435521c094c8183a7256ae
+CrossCheck-v1.0,anthracnose/DC (80).jpeg,independent_cross_check_evaluation,anthracnose,DC (80).jpeg,.jpeg,41158,abd1fe8b7017e2736d07365558624c66ea42304774cbe08cec417a7edd9998aa
+CrossCheck-v1.0,anthracnose/DC (81).jpeg,independent_cross_check_evaluation,anthracnose,DC (81).jpeg,.jpeg,45779,e20a43b82b47de630da286d50c92b0ecb1a525995eb1210fb31048a8db2bbc2a
+CrossCheck-v1.0,anthracnose/DC (82).jpeg,independent_cross_check_evaluation,anthracnose,DC (82).jpeg,.jpeg,61334,c0510497c3c023d6c8e2b1ac9e47d2801328b510e571765bff24962ffffe57ed
+CrossCheck-v1.0,anthracnose/DC (83).jpeg,independent_cross_check_evaluation,anthracnose,DC (83).jpeg,.jpeg,28067,25f6fb31d277621dc442d16cc065849dd81a104cc0473b7e58a36bd34fb80c20
+CrossCheck-v1.0,anthracnose/DC (84).jpeg,independent_cross_check_evaluation,anthracnose,DC (84).jpeg,.jpeg,36185,b881526cd204f7e0e94aec97d24bf94402e749003988fbb20294259e2c294c82
+CrossCheck-v1.0,anthracnose/DC (85).jpeg,independent_cross_check_evaluation,anthracnose,DC (85).jpeg,.jpeg,35787,d4489b7e38fda640ed2f0b4c698c02f9dbcaf47ea2a1f1aa7adc46975f586bd7
+CrossCheck-v1.0,anthracnose/DC (86).jpeg,independent_cross_check_evaluation,anthracnose,DC (86).jpeg,.jpeg,33218,c9914d9203225a0552557d5bb9c8d79afb1287b30966d4f3e6090cf900ddcd58
+CrossCheck-v1.0,anthracnose/DC (87).jpeg,independent_cross_check_evaluation,anthracnose,DC (87).jpeg,.jpeg,36327,917bcba488b164d16d52546454999718a9657e37c69413bb4e8cac7f1d715728
+CrossCheck-v1.0,anthracnose/DC (88).jpeg,independent_cross_check_evaluation,anthracnose,DC (88).jpeg,.jpeg,35418,7e096addbe45c072d708389a60602ee5337e70507cbd8149a9fc40d2a2b2aafe
+CrossCheck-v1.0,anthracnose/DC (89).jpeg,independent_cross_check_evaluation,anthracnose,DC (89).jpeg,.jpeg,30636,e038acca0cd9084b1f8dcdac43f41fdb918a4b512dbc907df4b5488a0b70105f
+CrossCheck-v1.0,anthracnose/DC (9).jpeg,independent_cross_check_evaluation,anthracnose,DC (9).jpeg,.jpeg,27410,82bdbab8cbd898e2bf6109691224f272f57b3814e7b566bef38444ff1337f329
+CrossCheck-v1.0,anthracnose/DC (90).jpeg,independent_cross_check_evaluation,anthracnose,DC (90).jpeg,.jpeg,27306,713dd84fe5916d1dfa39e49366c8e7a13e34ec4438e648ad6f200af207300744
+CrossCheck-v1.0,anthracnose/DC (91).jpeg,independent_cross_check_evaluation,anthracnose,DC (91).jpeg,.jpeg,34809,b6ce47474f482fc8f49f64e9e2444a618e8c88fcbfd6ea2b543a9563f613bd1f
+CrossCheck-v1.0,anthracnose/DC (92).jpeg,independent_cross_check_evaluation,anthracnose,DC (92).jpeg,.jpeg,34642,56ceabf0dd804848aa18fd2f1f13a883786f8efbaf5be73f0f582d7307a89b24
+CrossCheck-v1.0,anthracnose/DC (93).jpeg,independent_cross_check_evaluation,anthracnose,DC (93).jpeg,.jpeg,42606,cea05d1e98e084641066d879c8a3ecd1e17fca50d817fd21e9d081cb445007fc
+CrossCheck-v1.0,anthracnose/DC (94).jpeg,independent_cross_check_evaluation,anthracnose,DC (94).jpeg,.jpeg,43267,667cf34e6b1729a7ab156846232afdc93e6e52678e68b7089db0dcb70621271c
+CrossCheck-v1.0,anthracnose/DC (95).jpeg,independent_cross_check_evaluation,anthracnose,DC (95).jpeg,.jpeg,31660,9cc173bc379bbe976d788de8d067badc7922d86810127658088658a7e3fd906f
+CrossCheck-v1.0,anthracnose/DC (96).jpeg,independent_cross_check_evaluation,anthracnose,DC (96).jpeg,.jpeg,32512,e528fc76e76bd1cb7688eeb301e5ba25bfb31fa66c5ca4c823c63f94582ba609
+CrossCheck-v1.0,anthracnose/DC (97).jpeg,independent_cross_check_evaluation,anthracnose,DC (97).jpeg,.jpeg,23210,cfcde5e0e4c09d8170abaf1b2060cfd8022027d6421b576ed5dd38791bb8eddc
+CrossCheck-v1.0,anthracnose/DC (98).jpeg,independent_cross_check_evaluation,anthracnose,DC (98).jpeg,.jpeg,30702,904ab1b3140be1b55d474fd359a5d3ec833da471a882d49c9bb15ce4d3ce8261
+CrossCheck-v1.0,anthracnose/DC (99).jpeg,independent_cross_check_evaluation,anthracnose,DC (99).jpeg,.jpeg,31351,c27ddcf8dd360c7ad5483ce46bd6b5ed9024369aa572161987786f72615327ec
+CrossCheck-v1.0,healthy/Healthy Leaf00082.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00082.JPG,.jpg,276387,06fa9d05f2ccc2dcfe352dd3999149609cb6ec667444ceccf7976d8b2a95c6c7
+CrossCheck-v1.0,healthy/Healthy Leaf00083.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00083.JPG,.jpg,277919,3e5a16b284c1eedf7fc2364a2c0d11fc8cecec17f75eb449d526c5520db82860
+CrossCheck-v1.0,healthy/Healthy Leaf00084.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00084.JPG,.jpg,288542,217ea7b3788fea9c3037871094da2b2bbf989756707a39351d173acaae3d7ba8
+CrossCheck-v1.0,healthy/Healthy Leaf00085.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00085.JPG,.jpg,278463,3570fae7df07b6b566a7850c24c542ae34644ce458db84f9bcdf37debfca7639
+CrossCheck-v1.0,healthy/Healthy Leaf00086.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00086.JPG,.jpg,276876,cbf24a9667a9357f68ea909109198ae209cccc7fc12ec4da81295563fad7092d
+CrossCheck-v1.0,healthy/Healthy Leaf00087.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00087.JPG,.jpg,288579,f33487468a60cc2af77aa9c2d1afc7c4bdb62532c44d45aad945e156bf1887d6
+CrossCheck-v1.0,healthy/Healthy Leaf00088.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00088.JPG,.jpg,281937,1cf75eda7bb95854b1c82724e113b46f650a4b704915e5fcd2493e749d4ace7f
+CrossCheck-v1.0,healthy/Healthy Leaf00089.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00089.JPG,.jpg,278786,6618685bf9d5f1d264d940be6d5489fb16c4c91422ef7673627aac8b14f3293e
+CrossCheck-v1.0,healthy/Healthy Leaf00090.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00090.JPG,.jpg,278038,ed1e2378bb082b9ca268d3824eb783f5d2e7f0cd6aefe1e8eab85b4118d5c9e1
+CrossCheck-v1.0,healthy/Healthy Leaf00196.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00196.JPG,.jpg,299858,9a974cdce25569c91b1f2d80e45f392d9d80a7e9471de459ad3610a0969ebfc4
+CrossCheck-v1.0,healthy/Healthy Leaf00197.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00197.JPG,.jpg,300930,a70b1822b82710b05b26c12956b6552b5a602aae24342c4998eec08417ec7da1
+CrossCheck-v1.0,healthy/Healthy Leaf00198.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00198.JPG,.jpg,210585,0a361ae2e29e287c428b63f081036b5a7affd5dc7f3d89c9ee455d728428925b
+CrossCheck-v1.0,healthy/Healthy Leaf00199.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00199.JPG,.jpg,215757,df1e2cca30402b8509cba6e94b8a4269cb0e5e4453598d6081e1e9817aad0ec8
+CrossCheck-v1.0,healthy/Healthy Leaf00200.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00200.JPG,.jpg,172870,4b74acc00cdbcff508e4da5e4b0d39423922b14efb5bcafcca18cda8206e198a
+CrossCheck-v1.0,healthy/Healthy Leaf00201.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00201.JPG,.jpg,227813,29afc65beebe60e5389717a14b84c1c33b59e5c1559d90368e6fc3145b1e1ab7
+CrossCheck-v1.0,healthy/Healthy Leaf00202.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00202.JPG,.jpg,227362,b5d60477a422698a4fc9fc03002eebcf956ef843e48425181042ac06c83f6f80
+CrossCheck-v1.0,healthy/Healthy Leaf00203.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00203.JPG,.jpg,283762,a9db37130ce35a90544e168fa1e36071a189b29c50b9ace7676f2c14494ff331
+CrossCheck-v1.0,healthy/Healthy Leaf00204.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00204.JPG,.jpg,281781,b50ab5f014b7078f32add4ebf041bfb06bbf5db2c0f019c61ad206a77b52c43d
+CrossCheck-v1.0,healthy/Healthy Leaf00205.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00205.JPG,.jpg,335424,212c37365f6722c505c9037d43222a72dfbd93db36db1eb2c4557d214c184bc0
+CrossCheck-v1.0,healthy/Healthy Leaf00206.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00206.JPG,.jpg,228925,2c32941313a4d5d939cc368cfcc1c0675bd54b9a5806db3742bd1785a4bf2cb3
+CrossCheck-v1.0,healthy/Healthy Leaf00207.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00207.JPG,.jpg,251057,362f64a473ba652bda342bacb6e58b3a9622dacca2f49c1870e4cbe7dc24ab44
+CrossCheck-v1.0,healthy/Healthy Leaf00208.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00208.JPG,.jpg,289506,474bbd86a078bcffa107bc29ed56976b20a5f5957922bb6869e01d41a57cd8c7
+CrossCheck-v1.0,healthy/Healthy Leaf00271.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00271.JPG,.jpg,308097,3e71e9b6406025927b170bf79f2a9a543746765a7d623fa1f1ba3586a00f3379
+CrossCheck-v1.0,healthy/Healthy Leaf00272.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00272.JPG,.jpg,315661,a7cf6fb675bb46b13ce12570dd5dd43cb4268b1b365b4da247fd820986e7ec83
+CrossCheck-v1.0,healthy/Healthy Leaf00273.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00273.JPG,.jpg,245606,8104072345eb77c3875dbe688b55a016a4cc1a0c4c85a7a464676372613b5fcf
+CrossCheck-v1.0,healthy/Healthy Leaf00274.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00274.JPG,.jpg,261652,691607a666e8a93a08256d2a18678bbb5729b5d8b8334c5da67705a8cd783ad4
+CrossCheck-v1.0,healthy/Healthy Leaf00275.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00275.JPG,.jpg,283446,d3995fc3c1cb52c668f602c08685b4837ef85c16811aaf1821c86b8adbc6a1aa
+CrossCheck-v1.0,healthy/Healthy Leaf00276.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00276.JPG,.jpg,303214,b5208fdf3a69e85dee1b069edc48a7914e92edc0ab383c29c770404b53360299
+CrossCheck-v1.0,healthy/Healthy Leaf00277.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00277.JPG,.jpg,274959,83b352c151b2760cd12e2a8375dc874b3b03c06ea59eb3d507c82d22b8b9b88f
+CrossCheck-v1.0,healthy/Healthy Leaf00278.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00278.JPG,.jpg,233051,091bd51a47b321d61e53268807f26b2fd99ebdcd3927997c13ba9795361c9ee4
+CrossCheck-v1.0,healthy/Healthy Leaf00279.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00279.JPG,.jpg,243253,e773175ad65a9210d75825120abb68e192a8253985fcc123bfa645313d1dfa93
+CrossCheck-v1.0,healthy/Healthy Leaf00280.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00280.JPG,.jpg,319174,212faab488cbd312a332626ff869b9db34c94fd4251046d613b5b82a01a87d6c
+CrossCheck-v1.0,healthy/Healthy Leaf00281.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00281.JPG,.jpg,314186,f980b8a7bd43c88a7ce1de84dd7e2db235cf6bd39f63369dc17c6cb86bb7b407
+CrossCheck-v1.0,healthy/Healthy Leaf00282.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00282.JPG,.jpg,224096,c2fccd3d3350e2ad9dc3b663f6db2cac5be23ed68a126dfc043039718c9b7c8c
+CrossCheck-v1.0,healthy/Healthy Leaf00283.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00283.JPG,.jpg,218506,4a6e172994cb0605e171a06322a08e98ae973122b7e1a0ab93bac202054c7793
+CrossCheck-v1.0,healthy/Healthy Leaf00284.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00284.JPG,.jpg,277392,48f9948b4d754a1abdcc3dc2229f94186519af195942fbeae4a52bdd826c82e9
+CrossCheck-v1.0,healthy/Healthy Leaf00285.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00285.JPG,.jpg,283130,9013bae8742e4dd7689da09ca51b4b519071772579f4a4d5b32b6f74a7e2db18
+CrossCheck-v1.0,healthy/Healthy Leaf00316.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00316.JPG,.jpg,326094,5fbb155fde4bca313f4580c3f2fc2e4a2639caa3e99458be80ad5a21513209ab
+CrossCheck-v1.0,healthy/Healthy Leaf00317.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00317.JPG,.jpg,332978,d2d5bfa7bc7296e99edd2a7c51cf375f0ede257b453891c5a1e736e852bb65cf
+CrossCheck-v1.0,healthy/Healthy Leaf00318.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00318.JPG,.jpg,319127,5e7168be7616bdbea654536de20a8c0fb1ab3eca2d9eb899a587039284d4b506
+CrossCheck-v1.0,healthy/Healthy Leaf00319.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00319.JPG,.jpg,361617,99fdbd52a0acba519f25e5378e108bcf859c397f7fec30180651f608738000b3
+CrossCheck-v1.0,healthy/Healthy Leaf00320.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00320.JPG,.jpg,367972,43c1d6d89e450ee958e964dbae6c36c9a462742ccfee6c8d9ce919664ea11cb1
+CrossCheck-v1.0,healthy/Healthy Leaf00321.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00321.JPG,.jpg,353540,4dbbb8896556bccb1afcd89730cceb928403d590706a5cf5329b15ca6b547eba
+CrossCheck-v1.0,healthy/Healthy Leaf00322.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00322.JPG,.jpg,364290,54c6306de0f4b4779175a947d6117cab4c1334c1a1ea99678478a4521251fb95
+CrossCheck-v1.0,healthy/Healthy Leaf00323.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00323.JPG,.jpg,349699,03224921a35bbe5f4afafdb93f51561a47ee9ce8ee9734b5c36c630b35034613
+CrossCheck-v1.0,healthy/Healthy Leaf00324.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00324.JPG,.jpg,348440,95f53313c10d33fb40739b44e9193a5839dbd8a229e0ee114346e8549a9af27f
+CrossCheck-v1.0,healthy/Healthy Leaf00325.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00325.JPG,.jpg,278805,4a5fadccf678e2ab43c6c011bdfc7663df112676f822e37e5268eb7d0c3f1bc6
+CrossCheck-v1.0,healthy/Healthy Leaf00326.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00326.JPG,.jpg,269820,a99590eb651484a0aac50774a2a126f9280ae171aca13e878995d2600d128ad2
+CrossCheck-v1.0,healthy/Healthy Leaf00327.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00327.JPG,.jpg,338376,404e5581c23c4c9f7eb6fad71f3c1888d57a8a55715d4bacbf18260c69b958df
+CrossCheck-v1.0,healthy/Healthy Leaf00328.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00328.JPG,.jpg,334887,008121f232358288d38d6523d9dabc4d27301e07cb23f3ce3d402cf64af165b0
+CrossCheck-v1.0,healthy/Healthy Leaf00329.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00329.JPG,.jpg,288813,3af7070eb5bb6b3233b0080015de4c8d17b78bf811a61161a5f674199e0b5a2c
+CrossCheck-v1.0,healthy/Healthy Leaf00330.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00330.JPG,.jpg,278911,033f31f9e453adf70915630dd805c05213956e87ba692251676144a9f72efad7
+CrossCheck-v1.0,healthy/Healthy Leaf00331.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00331.JPG,.jpg,316288,cdb9d7e941a77fa94db972ec34249dc95765b55abde6cb95642c6b44bb1d1ae2
+CrossCheck-v1.0,healthy/Healthy Leaf00332.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00332.JPG,.jpg,310108,05fbf27e94c2349c794172871bb4f4c20108f679a329b9802dd49e3614533493
+CrossCheck-v1.0,healthy/Healthy Leaf00333.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00333.JPG,.jpg,318678,92615320e70f61dc9b8a964d56b492f50ff527e5a4b6e369337c1914c050fe7f
+CrossCheck-v1.0,healthy/Healthy Leaf00334.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00334.JPG,.jpg,299476,c25099973329e9885c89b00b3e3ae1400ade7d4a2a269b2f341073bae6f2f462
+CrossCheck-v1.0,healthy/Healthy Leaf00335.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00335.JPG,.jpg,276991,09ddf7a19ace5ade2ac220c665e9382b674e67c0c841ddf7df76270835742582
+CrossCheck-v1.0,healthy/Healthy Leaf00336.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00336.JPG,.jpg,294051,150c5f9e10c33fd1f0ff20a6a2316b491276f98fba686ffa6882d3b4f4054446
+CrossCheck-v1.0,healthy/Healthy Leaf00337.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00337.JPG,.jpg,283087,d979475c4f41bba25b6701dd99945d34eb3e71ee3f184eccd0e51e5ad8f839ca
+CrossCheck-v1.0,healthy/Healthy Leaf00338.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00338.JPG,.jpg,334594,4f8444d47a5b18854074f8c2319d3214bdf5139268c9b42051ecd16ab435f783
+CrossCheck-v1.0,healthy/Healthy Leaf00339.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00339.JPG,.jpg,335120,d0a8a1c7783a830a88809bd0d5c58d9065013d65f479f43930ac0037ecb14751
+CrossCheck-v1.0,healthy/Healthy Leaf00340.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00340.JPG,.jpg,334407,66237261c5e9f93611f5282caf98f7473bbb71eb0c448f7cd473b2c804e82013
+CrossCheck-v1.0,healthy/Healthy Leaf00341.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00341.JPG,.jpg,246809,8c1ffe91a7d187ebf8619546c3765000be95c708feea7eedc8a27d0ef059dfcb
+CrossCheck-v1.0,healthy/Healthy Leaf00342.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00342.JPG,.jpg,244674,ab8304c4ae241fcb4f537a8906caa18b06c69101c4eaeee25431481dc4165449
+CrossCheck-v1.0,healthy/Healthy Leaf00343.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00343.JPG,.jpg,295533,01104aad9b002ab96e5d40ef1edcec6b6264e62125513b60a1cca25b83d92afe
+CrossCheck-v1.0,healthy/Healthy Leaf00344.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00344.JPG,.jpg,293446,ca0c8009fc69c533c0eeb0b526a228cd377c529e2a3a4f2ed9a7efb7ba002088
+CrossCheck-v1.0,healthy/Healthy Leaf00345.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00345.JPG,.jpg,271846,856d47a83567432108120b6dacd5dcdeb28b0eeb37a0047b8a0cf349e86f4ef7
+CrossCheck-v1.0,healthy/Healthy Leaf00346.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00346.JPG,.jpg,275284,6d4b45095e876e2c5e57c2423e5956d5361af606b6d8ced2bb4427a364243113
+CrossCheck-v1.0,healthy/Healthy Leaf00347.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00347.JPG,.jpg,288276,79d878e0da547c12a8998db68d076e775c33f02d79b62ca032bca2afe46817bc
+CrossCheck-v1.0,healthy/Healthy Leaf00348.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00348.JPG,.jpg,273056,1598e7408e4b8dbed64a9869c4e2da6e251c519a9be82ed621ec8871e8695ad6
+CrossCheck-v1.0,healthy/Healthy Leaf00349.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00349.JPG,.jpg,284294,d2fa69aa3eddc2c058e1c5983012ad5bd8e3bcc465400cba038921898175a569
+CrossCheck-v1.0,healthy/Healthy Leaf00350.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00350.JPG,.jpg,275678,5651d4833e1d15e0860d003a76a938d648426db030574469edb2d287c01fe3be
+CrossCheck-v1.0,healthy/Healthy Leaf00351.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00351.JPG,.jpg,266459,e55b8cbaa9a9dd094299d7afbf5d7c0b6e896b465309be4bd5ee863558b95077
+CrossCheck-v1.0,healthy/Healthy Leaf00352.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00352.JPG,.jpg,245005,ad294e34c67d578d889afad6ca2f12dee74dec888b0e33d87892679118961e16
+CrossCheck-v1.0,healthy/Healthy Leaf00353.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00353.JPG,.jpg,293219,1b9d59506d132f3e1e5ed01cb4598ceb2f36af5daa2a844f10611e38e6bd982a
+CrossCheck-v1.0,healthy/Healthy Leaf00354.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00354.JPG,.jpg,304494,b5960a0316366cfea3e81d71ce2f7692e38e0abd59424177d3ba228db738e7fc
+CrossCheck-v1.0,healthy/Healthy Leaf00355.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00355.JPG,.jpg,249643,d23c27f89d472e459fdd27c24f5acdbcdab9ca288a9c6748c6b49d1e0c21f79a
+CrossCheck-v1.0,healthy/Healthy Leaf00356.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00356.JPG,.jpg,257940,b4c230cdea277f010cecdf3edcba1d3386ededc26eb5e07fc46cf36c2d2342f4
+CrossCheck-v1.0,healthy/Healthy Leaf00357.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00357.JPG,.jpg,307556,837b18cd78d3978d64062dbf190024e2b9f6e0aa12141ca49978708163fc85d5
+CrossCheck-v1.0,healthy/Healthy Leaf00358.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00358.JPG,.jpg,306079,398340659a3dc3609dc1ddc662fa72316311baa7436d0fa7193322e418e5ba22
+CrossCheck-v1.0,healthy/Healthy Leaf00359.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00359.JPG,.jpg,285916,a0e7404ffca093ff3b8fa3b427952bf705f004cedc4b14331a686c687f8903dd
+CrossCheck-v1.0,healthy/Healthy Leaf00360.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00360.JPG,.jpg,294437,dc1e83829e882d7cd246ff8e42413fe8dae0757c600f29e4d4161970320b7e59
+CrossCheck-v1.0,healthy/Healthy Leaf00361.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00361.JPG,.jpg,332133,52026a6cbde6ce6263328a84d9bed53e682707a2e57b5f331dda636fe154c7c9
+CrossCheck-v1.0,healthy/Healthy Leaf00362.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00362.JPG,.jpg,334947,8bfa2a83e4aacdd5743ad2f204bfb3533204418adec6819318bba928558189f9
+CrossCheck-v1.0,healthy/Healthy Leaf00363.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00363.JPG,.jpg,333555,f64f4632fb5970119b140876dde23ca85c4305fa4e0a7b7a1abd787e7d765a60
+CrossCheck-v1.0,healthy/Healthy Leaf00364.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00364.JPG,.jpg,331164,33be06b9a49cb61ea24f30489392654982f3be645854531703a69f96f08be20f
+CrossCheck-v1.0,healthy/Healthy Leaf00365.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00365.JPG,.jpg,325077,c973157f45e34823d0014ee5d7bbabaa2eb97a8aa05167cce62a6b8260048e84
+CrossCheck-v1.0,healthy/Healthy Leaf00366.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00366.JPG,.jpg,281919,7edeef661586b5bc8790e0126343a12713ddc91079d6832fda3f0920d5112fde
+CrossCheck-v1.0,healthy/Healthy Leaf00367.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00367.JPG,.jpg,277015,a46d0cbef457fde2be8806d2e6d3e7aa4dc66efcea6bf81df32531c03bcf51a3
+CrossCheck-v1.0,healthy/Healthy Leaf00368.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00368.JPG,.jpg,323297,b3bc2dd2768391ba48d12896ffa00727c071e4333b4c5424ea8238788bf3fc93
+CrossCheck-v1.0,healthy/Healthy Leaf00369.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00369.JPG,.jpg,323461,a9eba43da078f90df91292b0479ca7442e088c51d408db7ef74febd162b4a9ba
+CrossCheck-v1.0,healthy/Healthy Leaf00370.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00370.JPG,.jpg,324183,f43bb5ba1cecb9ca9599c283fd1ea37113e213ab925c8359343fc6f5a2dc345a
+CrossCheck-v1.0,healthy/Healthy Leaf00381.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00381.JPG,.jpg,348428,abd8f27dd1d65993642205627c1f2ba3b93fa470439d952eb06be76b10e680e0
+CrossCheck-v1.0,healthy/Healthy Leaf00382.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00382.JPG,.jpg,356053,2ac34215ae4c88d54c5a30ca67f6a2e2c70ea516397cbf2df20077ae31ec7397
+CrossCheck-v1.0,healthy/Healthy Leaf00383.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00383.JPG,.jpg,390504,642b8455fe8755a5cc45eef926dded366475eb7d90ffd05fe7a5802b051eb954
+CrossCheck-v1.0,healthy/Healthy Leaf00384.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00384.JPG,.jpg,273269,5b9a038759881b5d7426ee01bdfda679e8f70243ecb9efe41271fe969f33734b
+CrossCheck-v1.0,healthy/Healthy Leaf00385.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00385.JPG,.jpg,269922,75d5cd59fd854173f71a32a3deabb92e42359ee71872626d2e59d84444c075b3
+CrossCheck-v1.0,healthy/Healthy Leaf00386.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00386.JPG,.jpg,335380,a30a138f5136d28ce85294e2bba64671b0f1ee7d2a9097ddcfbc15a03cea39af
+CrossCheck-v1.0,healthy/Healthy Leaf00387.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00387.JPG,.jpg,326268,b4912d4a3a97c615a548d26d1447eac10673b5a2bb6409c691e93e770c2e0737
+CrossCheck-v1.0,healthy/Healthy Leaf00388.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00388.JPG,.jpg,334348,81411ad2f0913e27a2b61ae70af9ce0d7b703f786828785374177a34911d9edb
+CrossCheck-v1.0,healthy/Healthy Leaf00389.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00389.JPG,.jpg,274094,8141e689229e617d6aced18b4b3153e3fe8c79d8ec193df887e521a9a0da5859
+CrossCheck-v1.0,healthy/Healthy Leaf00390.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00390.JPG,.jpg,271239,ff3c40399039e86921f3e5d7b0280de18fa59fa58b8682ccca21ce0cdb7a271c
+CrossCheck-v1.0,healthy/Healthy Leaf00391.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00391.JPG,.jpg,322213,87a96df26671bb5451fb4e8b117d8b510f40047980c00b9b7c8ece41f5e5bd94
+CrossCheck-v1.0,healthy/Healthy Leaf00392.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00392.JPG,.jpg,265604,c3ba3fd447fcb383754d7b3058f77db1b71a44d5e42cc2a2267f77ddc319949b
+CrossCheck-v1.0,healthy/Healthy Leaf00393.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00393.JPG,.jpg,265759,fe32237c44e90bd8af8ea146ce34a199eca457e990245af949573fc6a5d56a32
+CrossCheck-v1.0,healthy/Healthy Leaf00394.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00394.JPG,.jpg,326924,b8549768d6f87a4742ad7081d9bc42d3e3b10bc5d9ba51c1a81d418803e4b6a0
+CrossCheck-v1.0,healthy/Healthy Leaf00395.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00395.JPG,.jpg,263033,2860f56329324cddce42d7fd1043bc4e93450744a767cb5dd52c32d28559081c
+CrossCheck-v1.0,healthy/Healthy Leaf00396.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00396.JPG,.jpg,267365,065d22e0a22b789cd5bce81a02047cb607b45d3c79eb3623baea3ac92ed4d7f2
+CrossCheck-v1.0,healthy/Healthy Leaf00397.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00397.JPG,.jpg,257590,14c28b2ea758f282a587d398bd9cd3cc1006e00db73202a99acb3ecced779dad
+CrossCheck-v1.0,healthy/Healthy Leaf00398.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00398.JPG,.jpg,243698,193ae16b21e911486464295e9086a6dda481a8872260cc992311642d50b3c382
+CrossCheck-v1.0,healthy/Healthy Leaf00399.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00399.JPG,.jpg,304918,9e6b48500c76942b579841d291bedd82cf78cb47dff9ad524774d20bf03512b6
+CrossCheck-v1.0,healthy/Healthy Leaf00400.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00400.JPG,.jpg,314549,82f10eee822b58835fd0670a27e8e9afbf7a259b5a80d5681c342c715ed491bd
+CrossCheck-v1.0,healthy/Healthy Leaf00401.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00401.JPG,.jpg,318170,60364abdba668ef73243953a66e72a790487f9bd0508731b070e504c900ebbcd
+CrossCheck-v1.0,healthy/Healthy Leaf00402.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00402.JPG,.jpg,202808,8e1e798988fb2645bd0aad16d6a186bc660eb2d559677c794ecad099284e6576
+CrossCheck-v1.0,healthy/Healthy Leaf00403.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00403.JPG,.jpg,220168,71d1b72149e95eee1a8bd687254fb57a629b159b15a07249be9bdfd4a31bd1ae
+CrossCheck-v1.0,healthy/Healthy Leaf00404.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00404.JPG,.jpg,227134,ae6c33744e25dcc77f73181df0d6faca59c0c3c6214d0e982321ed3ec36e4e13
+CrossCheck-v1.0,healthy/Healthy Leaf00405.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00405.JPG,.jpg,292659,d6b4ce05a86aec160369b3be885bc59c81ab03af514ff1c450efb890b1d68642
+CrossCheck-v1.0,healthy/Healthy Leaf00451.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00451.JPG,.jpg,339975,f4700a01869d4eb48afa6ff7b5b5af1163956faec32f130b3c2ca40e36b36e1d
+CrossCheck-v1.0,healthy/Healthy Leaf00452.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00452.JPG,.jpg,273696,1d8fc20deacd577e37aa2dc6d0ded961451684d867fd729e11f88876f6a69e53
+CrossCheck-v1.0,healthy/Healthy Leaf00453.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00453.JPG,.jpg,276068,37a72e06fb7410cf99217330e75691d280234b0d9f8dd9752fe19bc19bc19af7
+CrossCheck-v1.0,healthy/Healthy Leaf00454.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00454.JPG,.jpg,345034,40cc108c1d6e3798ce7ba0ea88a962bd06566cdb7f95f411558f9403e50b638a
+CrossCheck-v1.0,healthy/Healthy Leaf00455.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00455.JPG,.jpg,317926,51fab71822aaeb08824fd20c31bd9ebb7514a767ab00d6ff9d06f0bb9a6bb6f3
+CrossCheck-v1.0,healthy/Healthy Leaf00456.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00456.JPG,.jpg,313136,9d23988efd5e9214f64d252f9dcbfd41435f7e1507dcb635656763b3846046c8
+CrossCheck-v1.0,healthy/Healthy Leaf00457.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00457.JPG,.jpg,341484,e5191f882d286a74a3ef7e6368714782551641fbd4a60c7d94a06b623b809d22
+CrossCheck-v1.0,healthy/Healthy Leaf00458.JPG,independent_cross_check_evaluation,healthy,Healthy Leaf00458.JPG,.jpg,338403,0b0f046560886d2e2bb5d898afeb996454f85b21e0ff9cafb67df1a303a22a89
+CrossCheck-v1.0,leaf_curl/IMG20240701115558.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115558.jpg,.jpg,1161170,039ed5832fadf04615cc56d78b9fd6c7353991edd69224fbdbc826d3ecb6a697
+CrossCheck-v1.0,leaf_curl/IMG20240701115600.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115600.jpg,.jpg,992580,980c3d8058fdf0c73b34e276e624251da723197427c4befdab8755797d6b7b6b
+CrossCheck-v1.0,leaf_curl/IMG20240701115604.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115604.jpg,.jpg,1012310,0432a89c599a366e66c393044c64759937108e0262d682b2f7d310a498039f89
+CrossCheck-v1.0,leaf_curl/IMG20240701115614.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115614.jpg,.jpg,1393096,30f85551e4061ac3530ecf400fb3651f7bbaf171c5f0a884c12d99fb565f538f
+CrossCheck-v1.0,leaf_curl/IMG20240701115622.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115622.jpg,.jpg,1147151,814a4ac26edc574936b36641cb87332b2f633befb1fcf7ceed32cd3223652016
+CrossCheck-v1.0,leaf_curl/IMG20240701115632.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115632.jpg,.jpg,1322749,23a72b2cad3af933724ec5f3122246945db6683f72e5b2f5e1902e42bdc8c575
+CrossCheck-v1.0,leaf_curl/IMG20240701115754.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115754.jpg,.jpg,1188672,09823af8085c94ce9df0a0fbf97032a0d6e219cd81e477ffa0e5c225a28578dc
+CrossCheck-v1.0,leaf_curl/IMG20240701115758.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115758.jpg,.jpg,1085992,f3000f77429ae11041e417746ed218c82153e65b71e4b2c819f731ccf25986c6
+CrossCheck-v1.0,leaf_curl/IMG20240701115802.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115802.jpg,.jpg,1222247,4931169286334219276412009062bb7c538baa546d7fea355bcbe536c1306f42
+CrossCheck-v1.0,leaf_curl/IMG20240701115809.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115809.jpg,.jpg,1286982,b325babec499beb5d5dde9f0d3da89d893f14186bc18f6c8835d5654950252bd
+CrossCheck-v1.0,leaf_curl/IMG20240701115844.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115844.jpg,.jpg,1307968,f266f518da29667efda10a1f489f3bd299e420f39e00cab6a6e18ee9dc5b3516
+CrossCheck-v1.0,leaf_curl/IMG20240701115845.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115845.jpg,.jpg,1332780,afc0989d2b3633d67887b929b4c85da75c61b366ec8deed39066b35c91c6604d
+CrossCheck-v1.0,leaf_curl/IMG20240701115846.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115846.jpg,.jpg,1309556,f3f4f69a8d359bfb9eb2dd174b25ac66e2f2cf69c8b311eeeb12080fb2985ff9
+CrossCheck-v1.0,leaf_curl/IMG20240701115847.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115847.jpg,.jpg,1326146,a3f76e69f7b33faa18154ec630c902e76947985487c5b99ebaad0f9bce7daf52
+CrossCheck-v1.0,leaf_curl/IMG20240701115850.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115850.jpg,.jpg,1361570,6cf6776deb1c6e3e15612c05315688e0102f83d2eb52bd5723e5c1c82e6f1c4b
+CrossCheck-v1.0,leaf_curl/IMG20240701115911.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115911.jpg,.jpg,1078206,2d2fa053d723f6f2880af26a943b6116ae8eb46d4da1876b590993720705d371
+CrossCheck-v1.0,leaf_curl/IMG20240701115922.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115922.jpg,.jpg,1043027,09fddb3d74f548cc2b62dea1e4d3959d1000d45c5f3fb8ec67a9325c230381c6
+CrossCheck-v1.0,leaf_curl/IMG20240701115923.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115923.jpg,.jpg,1013558,127ec2dd4e63213fd11ad9f0926cc7fc0f67cc7121b7fc7da118493567352416
+CrossCheck-v1.0,leaf_curl/IMG20240701115926.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115926.jpg,.jpg,1064982,caecd6e6216ad75ffbda01b179940f82c50faf78775b2d0b9c7c7e018c648e6b
+CrossCheck-v1.0,leaf_curl/IMG20240701115928.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115928.jpg,.jpg,1060985,16f76faae47c8e17e622eb9482342ec448928c8ba11e551c348af1dd31e8584f
+CrossCheck-v1.0,leaf_curl/IMG20240701115936.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115936.jpg,.jpg,1550889,4d5b0b11a6d09fd3be0c3344e852372e0c0bf335676fc9d9fb31c284f4a1e177
+CrossCheck-v1.0,leaf_curl/IMG20240701115938.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701115938.jpg,.jpg,1491223,79dcbe0638875b60ec30fa7003d6426aee139793106455534a7c42195e02888f
+CrossCheck-v1.0,leaf_curl/IMG20240701120005.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120005.jpg,.jpg,1381478,3bd2ae58cb16db61a853f2d5dde2d964c86ca1254e840b8a8eb5483135dc35f4
+CrossCheck-v1.0,leaf_curl/IMG20240701120007.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120007.jpg,.jpg,1366794,140445bfe93d7469215a7ee06c06c0ec157dff50436aca7c2d61e8a59db32bbe
+CrossCheck-v1.0,leaf_curl/IMG20240701120011.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120011.jpg,.jpg,1284567,f9e11e805901cb7fed65f99cb3cc675eab786b8271fe96f8a207b402a3b1fdd1
+CrossCheck-v1.0,leaf_curl/IMG20240701120015.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120015.jpg,.jpg,1232668,7b86c1dbb81400a5c906df75f0396b7ca1b0baa40b80d98c9cce062cd35585f3
+CrossCheck-v1.0,leaf_curl/IMG20240701120017.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120017.jpg,.jpg,1140023,23eb71ccc3981ba5cbde5d0b47f713575337fe16d640ce3d4a6d6ad2cf8bb663
+CrossCheck-v1.0,leaf_curl/IMG20240701120033.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120033.jpg,.jpg,1310716,d430108d0d3f0614e7611140fdd50caedb450c040801e95c1bd75c0f35d79f4d
+CrossCheck-v1.0,leaf_curl/IMG20240701120040.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120040.jpg,.jpg,1254561,481faa4656c1cd8de6334425d866a566570e40ce1661082629e571e69bc72cb2
+CrossCheck-v1.0,leaf_curl/IMG20240701120144.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120144.jpg,.jpg,1432472,63d504eb2d48484489e84ce188bc88369cfa2ab30ed0750b06b80ead6da8b4c0
+CrossCheck-v1.0,leaf_curl/IMG20240701120145.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120145.jpg,.jpg,1363517,ff08c282a747b481e8dba8a5dc0a3baf6649f5b17323f871d14ce7cec0ab534b
+CrossCheck-v1.0,leaf_curl/IMG20240701120147.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120147.jpg,.jpg,1310887,d3fe88b2317f586b3f7b461a13077fdb49587585203117a4742d9fea128a2f09
+CrossCheck-v1.0,leaf_curl/IMG20240701120149.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120149.jpg,.jpg,1266173,ac9610a35eeaafe9204419164520980c2ef29482fc32d72e4521082fecd8e734
+CrossCheck-v1.0,leaf_curl/IMG20240701120151.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120151.jpg,.jpg,1213583,4912b39781d899c1f1b32df09348cafa4a839c80d70d7aac57ebce42c2a7aa2e
+CrossCheck-v1.0,leaf_curl/IMG20240701120303.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120303.jpg,.jpg,905652,7c5b27da18bf55c1e66ecebbcc5cfa3ecd2c9dce1815b64b7d00c2aebb122094
+CrossCheck-v1.0,leaf_curl/IMG20240701120306.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120306.jpg,.jpg,1035703,0955032c82f382d0a3f5822bd3ab45c6f3d32d9103aba433bed4924d85160e63
+CrossCheck-v1.0,leaf_curl/IMG20240701120321.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120321.jpg,.jpg,1310741,679794df249304313eee09eb67796d388c56eaa00556b0447b36f59757daa954
+CrossCheck-v1.0,leaf_curl/IMG20240701120326.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240701120326.jpg,.jpg,1230681,c7c31402adb5c29f33549111a502c1cced24b6e8bc4cb54f491b2c06223d5126
+CrossCheck-v1.0,leaf_curl/IMG20240702134406.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134406.jpg,.jpg,1245765,83a866aea110a7c5ba5f7fe24a8d49cc2027aca482207576dfc9f58f1ce47f55
+CrossCheck-v1.0,leaf_curl/IMG20240702134745.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134745.jpg,.jpg,1056290,a44f550fad08d6a7ae9f744b4107c5f9229e646ad1660466fbe9371b7f96ddbd
+CrossCheck-v1.0,leaf_curl/IMG20240702134825.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134825.jpg,.jpg,992105,f2ee2267877cd1e5c1d150fd1776fe016599bc21739fba31b767c6cd4592005c
+CrossCheck-v1.0,leaf_curl/IMG20240702134835.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134835.jpg,.jpg,978440,d16b084079ea7ad9919be8a4dbd3ab8ea64a3a26b84a980f87c6055b51047bd3
+CrossCheck-v1.0,leaf_curl/IMG20240702134842.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134842.jpg,.jpg,1045138,37a173de26a6e7a2634224fcc210a47edac1869845b15a3cfc98ea3894199866
+CrossCheck-v1.0,leaf_curl/IMG20240702134846.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134846.jpg,.jpg,1065370,bd8cc898cca96df21699e602b63888bd2b4ea1eb9f12b04af5e7058b85ba9b69
+CrossCheck-v1.0,leaf_curl/IMG20240702134850.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134850.jpg,.jpg,1034450,3a007110dee672921c6e6800a03c7cceed515e7f3ec69acbafdfa0ed0097fcf6
+CrossCheck-v1.0,leaf_curl/IMG20240702134852.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134852.jpg,.jpg,1052672,092637e17c8bf2b2447d21315d0a09f555adfe2897f3adc187888bdd72e5157b
+CrossCheck-v1.0,leaf_curl/IMG20240702134951.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702134951.jpg,.jpg,1049977,0ac429bd7ed67986fcc490eb88ea1721015e19f05b5c657ba306343fe8959be5
+CrossCheck-v1.0,leaf_curl/IMG20240702135001.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135001.jpg,.jpg,956869,97e4cc8f17806e0938464020eeaeecc2f59b48ce6b85e58b468744061e934d02
+CrossCheck-v1.0,leaf_curl/IMG20240702135005.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135005.jpg,.jpg,1052012,c740ccd37bec0d8831c7c5af42e01f33f6f1aacad9fe4788ce1ecf5707d40026
+CrossCheck-v1.0,leaf_curl/IMG20240702135012.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135012.jpg,.jpg,974507,b886556463fecfe680c0bc254f781de6331debb89b20e42509535ebfb7da15db
+CrossCheck-v1.0,leaf_curl/IMG20240702135013.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135013.jpg,.jpg,969279,e7b5ddacec9bed8098318e7423e50db63cb7e48ce14141615aac533049c68072
+CrossCheck-v1.0,leaf_curl/IMG20240702135016.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135016.jpg,.jpg,1106043,a2b6c9504faf5527e144404c33e575a6b247cdfdcea145b6ada036af414d8be8
+CrossCheck-v1.0,leaf_curl/IMG20240702135017.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135017.jpg,.jpg,1070455,2d0e5c6a9242e8964aba81434f2bddf5074a6be94fc6b5f1c0b849067e43abe6
+CrossCheck-v1.0,leaf_curl/IMG20240702135022.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135022.jpg,.jpg,1109612,94eb0b216f13a105986e511023c3f53547307fc11dd6b05d3dc16865ab33e921
+CrossCheck-v1.0,leaf_curl/IMG20240702135024.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135024.jpg,.jpg,1099434,6f3dac5ba244e1ed4d8eb8f3ec8c2329f4d258d510179175e0ef6e05216c7ddf
+CrossCheck-v1.0,leaf_curl/IMG20240702135027.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135027.jpg,.jpg,1007278,bbd38b2c91d3e8b9d6aaa788cbbbb39c2bdb1bf9216e9944d6feac59a2dfed04
+CrossCheck-v1.0,leaf_curl/IMG20240702135030.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135030.jpg,.jpg,972479,64246abd6b88d5ef841cd7ebca51482b566af53145a83b8c30be8299ed7d43b5
+CrossCheck-v1.0,leaf_curl/IMG20240702135034.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135034.jpg,.jpg,934421,6ba215b6db230de3facae8d7a56d036ac7c2a49b9bb2e8408d7b81b36ce8d7f0
+CrossCheck-v1.0,leaf_curl/IMG20240702135041.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135041.jpg,.jpg,872751,98f7ee18152c4a06268d58641b5aef3fef5fcb616cb9aaa392f5fe2580a1702b
+CrossCheck-v1.0,leaf_curl/IMG20240702135042.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135042.jpg,.jpg,957031,8928f357275032811b2fd7351bbd1e1d1342daea6e59466b3addf5b9195e7d97
+CrossCheck-v1.0,leaf_curl/IMG20240702135044.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135044.jpg,.jpg,929327,de00d62d9e013a152ba11395c3d4f6373fd90e2f786d6ef45ae3acb541969987
+CrossCheck-v1.0,leaf_curl/IMG20240702135113.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135113.jpg,.jpg,1500361,c512f4157ced31f4f70bcaa24fe030601bf0e820456903230da9e0389d2ce086
+CrossCheck-v1.0,leaf_curl/IMG20240702135115.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135115.jpg,.jpg,1083695,13c469f87ecabf39de7ad1999335ae9bab556be423742afec7da492ee3f2ae78
+CrossCheck-v1.0,leaf_curl/IMG20240702135118.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240702135118.jpg,.jpg,1063929,c4bf11782bdf0df4bef682752e7282a55b4bf8333501f6c1aeb9c4673341b654
+CrossCheck-v1.0,leaf_curl/IMG20240709144246.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144246.jpg,.jpg,1136312,928fc74332e860148b33704ab9ed13bb425d85104bd08dae497ff6f1e9b17148
+CrossCheck-v1.0,leaf_curl/IMG20240709144414.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144414.jpg,.jpg,981410,0177ea95c7f4b2f57199bcd64e2ee29efa8ac78ad489c78ba12f447a8be25031
+CrossCheck-v1.0,leaf_curl/IMG20240709144417.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144417.jpg,.jpg,978160,6c05fe1daec6677f675dfe4d707039defc1738363d91aa4e3f646ff4dd5855b3
+CrossCheck-v1.0,leaf_curl/IMG20240709144421.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144421.jpg,.jpg,921642,9b28aa42ac7cd1c27ff32d77c7805aafa89364cfd1a9ee39f5f1197d0ea78340
+CrossCheck-v1.0,leaf_curl/IMG20240709144442.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144442.jpg,.jpg,1032184,bb57eeb68a5d75156ea4621fa59083c69fc2f88de17449588742485b9199707d
+CrossCheck-v1.0,leaf_curl/IMG20240709144446.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144446.jpg,.jpg,1058331,c3d1bf88691a7e063a5e04593af073e30386670054695475df4a7c6092ddc604
+CrossCheck-v1.0,leaf_curl/IMG20240709144447.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144447.jpg,.jpg,1100798,b7d3feaf34833674abd2b6686ea44ed17977a656f1875e7cd7bd0da2c6addad2
+CrossCheck-v1.0,leaf_curl/IMG20240709144500.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144500.jpg,.jpg,929375,08b4f289f6b6144dc913919f46308a88d9363418a041ad9e8df8099e0ae0a8a3
+CrossCheck-v1.0,leaf_curl/IMG20240709144508.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144508.jpg,.jpg,948364,b864b5deb225252340ae4afbf75a65ff60fdac8234ccb9dfae6f1000fea1be23
+CrossCheck-v1.0,leaf_curl/IMG20240709144510.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144510.jpg,.jpg,932014,6f2107cbb2ea5be84b3eef24456f919ff21bbd56345ae4cf60505b6ea7d71089
+CrossCheck-v1.0,leaf_curl/IMG20240709144520.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144520.jpg,.jpg,1076395,bc006aa8b22d94bd5d0f317c97058f088bf40cd1c174f5923c052d34bed8692f
+CrossCheck-v1.0,leaf_curl/IMG20240709144522.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144522.jpg,.jpg,977794,11c21ad11c788810f7a990d8c4b908ee6c9ffcf8a8024a0d144e0c051cba4333
+CrossCheck-v1.0,leaf_curl/IMG20240709144527.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144527.jpg,.jpg,1296309,ef3923ac43eb171014b837cc8f59660998752d400089d5fef571e4dff68f8c34
+CrossCheck-v1.0,leaf_curl/IMG20240709144539.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144539.jpg,.jpg,1254198,4173eeb926a59d481c609e05d0ecb6617ec50b43d33eb6b81baf5b46bf901b5b
+CrossCheck-v1.0,leaf_curl/IMG20240709144540.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144540.jpg,.jpg,1201839,99b87eef0a48b5a4e8a38c3c51ed2837188e5f0384717ecafbca720ebb15502d
+CrossCheck-v1.0,leaf_curl/IMG20240709144613.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144613.jpg,.jpg,1114718,ee1a08158e968ad094b1ff3cd419a399216e6ebc89ee64bfebd230bf2f9da9df
+CrossCheck-v1.0,leaf_curl/IMG20240709144620.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144620.jpg,.jpg,1388551,36ef5798d6adaaff94f3c32159bf34fcb7f948cabd8b591b4ca469dc56a7cde3
+CrossCheck-v1.0,leaf_curl/IMG20240709144636.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144636.jpg,.jpg,1086957,c2070bc7865641c1c2492a72f4e5218eac0844e5f79f76e8eb67950a15a47b8e
+CrossCheck-v1.0,leaf_curl/IMG20240709144645.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144645.jpg,.jpg,1132068,097e33dfef98ab05972aeb3a94873957a31a7fa065581fc5765dac55be73eff6
+CrossCheck-v1.0,leaf_curl/IMG20240709144646.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144646.jpg,.jpg,1133816,cab9e08440e9d9292b3f6b15512660947020baad54b381f4692d22aea3d3976f
+CrossCheck-v1.0,leaf_curl/IMG20240709144711.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240709144711.jpg,.jpg,965420,091ece3a9cbef0b84272208a8b28cc93d9171a4af282e77ae338cb228e842176
+CrossCheck-v1.0,leaf_curl/IMG20240711143454.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143454.jpg,.jpg,1085217,35d557d5f3363da3953f16d077e0dc996ea9e2cad72923a6212b6a1d0bc3ed9f
+CrossCheck-v1.0,leaf_curl/IMG20240711143458.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143458.jpg,.jpg,1023553,9cd51e1234a105c8581598fb90c82827f2774bb8f4ccf30de1f28877eec67f59
+CrossCheck-v1.0,leaf_curl/IMG20240711143501.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143501.jpg,.jpg,1056229,646883406f8a299612993c4c86660043c07b8454b91dc2f696fda69273617f34
+CrossCheck-v1.0,leaf_curl/IMG20240711143503.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143503.jpg,.jpg,1181143,6578aa06e8d7f08441a5eb288141324b313570323e41d59eca7b4c68d6d577ed
+CrossCheck-v1.0,leaf_curl/IMG20240711143505.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143505.jpg,.jpg,1158072,07c26e33d21b8988e629d0fda0fd7517b2c82bdadbefa74ba5c5e179fe3e5c65
+CrossCheck-v1.0,leaf_curl/IMG20240711143506.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143506.jpg,.jpg,1075204,b56bcedbefcba4fbc547f0d2954e122ff2bf492fd15ed239adba524b1b1cf449
+CrossCheck-v1.0,leaf_curl/IMG20240711143507.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143507.jpg,.jpg,1121352,d67e1df5e78f8d8a3c1dd821c7f6f1ea2dd7958e464ee5737c27fa89b014a6aa
+CrossCheck-v1.0,leaf_curl/IMG20240711143508.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143508.jpg,.jpg,1158962,46d5714c9abf917e40f06772fed965608c3a5936baf8e23611dfc069c01be557
+CrossCheck-v1.0,leaf_curl/IMG20240711143509.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143509.jpg,.jpg,1137185,0203060b118c7fe350682353a47ad36ce01490e3284180bb1d8d34f3feec039d
+CrossCheck-v1.0,leaf_curl/IMG20240711143510.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143510.jpg,.jpg,1072102,573897911aa366cd966d914f470b617ed701527e123e727ae1ef1dce28044818
+CrossCheck-v1.0,leaf_curl/IMG20240711143511.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143511.jpg,.jpg,940867,fe109c23b4dfa6f26f3ff8f92ca670014aa3c03aeadc9c62dbcfd9cfc62fcc99
+CrossCheck-v1.0,leaf_curl/IMG20240711143512.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143512.jpg,.jpg,904707,0a952e090426a39d3ea6804d02999017dc35716ec99d219f5a132c940e81c1e3
+CrossCheck-v1.0,leaf_curl/IMG20240711143513.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143513.jpg,.jpg,948673,b113074e6a3f20883d294eb3881ab8ab0fbd1b41beea4e116520309410eea026
+CrossCheck-v1.0,leaf_curl/IMG20240711143516.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143516.jpg,.jpg,1073003,d8d66fb54b54f6b3b4aee266524ce68d0775629eb055313adbbeee532b6a5204
+CrossCheck-v1.0,leaf_curl/IMG20240711143517.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143517.jpg,.jpg,1088906,22d6659e7e0200563dbbdda3516fdd4c9501121160d72b98043e0a863ce1caf7
+CrossCheck-v1.0,leaf_curl/IMG20240711143518.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143518.jpg,.jpg,1021287,7ec7f692fba015dd309454c0e668dc39c101ca155d37baac0b07472b438ddf75
+CrossCheck-v1.0,leaf_curl/IMG20240711143519.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143519.jpg,.jpg,1053562,f31142019935e5548871df6aa13a06747b58b9163c63067b439971ec489255b8
+CrossCheck-v1.0,leaf_curl/IMG20240711143520.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143520.jpg,.jpg,934950,40c8c791bad9740dbf1b1f2ec84df264e2fa7e569403056015980f8ebfeaece7
+CrossCheck-v1.0,leaf_curl/IMG20240711143521.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143521.jpg,.jpg,879287,7deddd65dcec0cefc935cf88a1147c24589cab605579aa3cd49b6d306c17fa56
+CrossCheck-v1.0,leaf_curl/IMG20240711143522.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240711143522.jpg,.jpg,930112,e192baf81e9d990fa7efb9a61e62d559998cd7ef462aa1e5c353cd94ac577caa
+CrossCheck-v1.0,leaf_curl/IMG20240731142019 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142019 - Copy.jpg,.jpg,993006,218b9fb915df09eb03ca6c69d1f557a4082f26640690e2ef6017f249e0cc6875
+CrossCheck-v1.0,leaf_curl/IMG20240731142019.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142019.jpg,.jpg,993006,218b9fb915df09eb03ca6c69d1f557a4082f26640690e2ef6017f249e0cc6875
+CrossCheck-v1.0,leaf_curl/IMG20240731142048 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142048 - Copy.jpg,.jpg,1234166,3f41d16c8333ef58a4521bced3c88e94e0c7a8ea796a64f900e96579f31ee4b2
+CrossCheck-v1.0,leaf_curl/IMG20240731142048.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142048.jpg,.jpg,1234166,3f41d16c8333ef58a4521bced3c88e94e0c7a8ea796a64f900e96579f31ee4b2
+CrossCheck-v1.0,leaf_curl/IMG20240731142048_01 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142048_01 - Copy.jpg,.jpg,1132252,872ff2803174d87833e4bc9e01ac71583f5138e018a42bbde50eac488ad2b3f3
+CrossCheck-v1.0,leaf_curl/IMG20240731142048_01.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142048_01.jpg,.jpg,1132252,872ff2803174d87833e4bc9e01ac71583f5138e018a42bbde50eac488ad2b3f3
+CrossCheck-v1.0,leaf_curl/IMG20240731142049 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142049 - Copy.jpg,.jpg,1098865,4b0a3144811c753f2e50b6151d7d6a3ff0e0291399ed3f59f1dd00672f418f67
+CrossCheck-v1.0,leaf_curl/IMG20240731142049.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142049.jpg,.jpg,1098865,4b0a3144811c753f2e50b6151d7d6a3ff0e0291399ed3f59f1dd00672f418f67
+CrossCheck-v1.0,leaf_curl/IMG20240731142050 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142050 - Copy.jpg,.jpg,1187974,86512db23a7a005c98fa798eed1b638e5a8c21796eb09666b58f004bad69dba9
+CrossCheck-v1.0,leaf_curl/IMG20240731142050.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142050.jpg,.jpg,1187974,86512db23a7a005c98fa798eed1b638e5a8c21796eb09666b58f004bad69dba9
+CrossCheck-v1.0,leaf_curl/IMG20240731142051 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142051 - Copy.jpg,.jpg,1196692,c2349669663ed61aeef32e6f601afdcc1bc22778115942820721ae75ff410623
+CrossCheck-v1.0,leaf_curl/IMG20240731142051.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142051.jpg,.jpg,1196692,c2349669663ed61aeef32e6f601afdcc1bc22778115942820721ae75ff410623
+CrossCheck-v1.0,leaf_curl/IMG20240731142052 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142052 - Copy.jpg,.jpg,1126711,17be046f4985f799f747b23c0a1ec3a14ae2a30fcae03c8c24a6b475c464c415
+CrossCheck-v1.0,leaf_curl/IMG20240731142052.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142052.jpg,.jpg,1126711,17be046f4985f799f747b23c0a1ec3a14ae2a30fcae03c8c24a6b475c464c415
+CrossCheck-v1.0,leaf_curl/IMG20240731142053 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142053 - Copy.jpg,.jpg,1239393,96efe0350ec0afb865efe0611d70108011ea3ffb645b0c88ad127da7f241f30f
+CrossCheck-v1.0,leaf_curl/IMG20240731142053.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142053.jpg,.jpg,1239393,96efe0350ec0afb865efe0611d70108011ea3ffb645b0c88ad127da7f241f30f
+CrossCheck-v1.0,leaf_curl/IMG20240731142111.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142111.jpg,.jpg,1130074,b0c99440eeeea0fc774c6d0ac4093b3c6cfd45eec986f21e8f381181aa1e072a
+CrossCheck-v1.0,leaf_curl/IMG20240731142112.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142112.jpg,.jpg,1138857,a184c625747c1f231dc7597184f25dfc36fac35b22acdf86769584ff7f24638e
+CrossCheck-v1.0,leaf_curl/IMG20240731142113.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142113.jpg,.jpg,1041194,b170c36d306f5fa80aa0137ff7e83acd1c27494ffc7f1877597837d8440e44fd
+CrossCheck-v1.0,leaf_curl/IMG20240731142128.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142128.jpg,.jpg,1223098,a436a46ea5c7326b2a7a188d8da26e0a70547ae4e3984e5364ce01ae258f39a2
+CrossCheck-v1.0,leaf_curl/IMG20240731142129.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142129.jpg,.jpg,1184823,318286170bf6d96c8e2d4469e10fcf64688ce691a2b915b788fad40599778c6d
+CrossCheck-v1.0,leaf_curl/IMG20240731142131.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142131.jpg,.jpg,1254632,ccdbb7721c79c50410f91f363e3b0922e41231415964d3d968c59fbb6ba4b30b
+CrossCheck-v1.0,leaf_curl/IMG20240731142134 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142134 - Copy.jpg,.jpg,1158677,2b35fac213180be7e751a0ec1f3389f240a3b091b20ba49fb9095608b892b088
+CrossCheck-v1.0,leaf_curl/IMG20240731142135 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142135 - Copy.jpg,.jpg,1169866,9b5d8797351dc70ead696191b5192ff89f374391f9ce043c6ec5913983dd89f0
+CrossCheck-v1.0,leaf_curl/IMG20240731142135.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142135.jpg,.jpg,1169866,9b5d8797351dc70ead696191b5192ff89f374391f9ce043c6ec5913983dd89f0
+CrossCheck-v1.0,leaf_curl/IMG20240731142136 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142136 - Copy.jpg,.jpg,1151282,e308e4cea4b6af53c56f4d672d40c4ae5db5d39f2c784416f3baf2f11726da44
+CrossCheck-v1.0,leaf_curl/IMG20240731142136.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142136.jpg,.jpg,1151282,e308e4cea4b6af53c56f4d672d40c4ae5db5d39f2c784416f3baf2f11726da44
+CrossCheck-v1.0,leaf_curl/IMG20240731142137 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142137 - Copy.jpg,.jpg,1152379,4d54b9b601681829982d630d541de18ce24af2418237b1a3288090b178ad8c80
+CrossCheck-v1.0,leaf_curl/IMG20240731142137.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142137.jpg,.jpg,1152379,4d54b9b601681829982d630d541de18ce24af2418237b1a3288090b178ad8c80
+CrossCheck-v1.0,leaf_curl/IMG20240731142441 - Copy (2).jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142441 - Copy (2).jpg,.jpg,1286438,412382fc0f2fa82c5f454c3a4f8d941d64996163cd0569362daefff928948f94
+CrossCheck-v1.0,leaf_curl/IMG20240731142441 - Copy - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142441 - Copy - Copy.jpg,.jpg,1286438,412382fc0f2fa82c5f454c3a4f8d941d64996163cd0569362daefff928948f94
+CrossCheck-v1.0,leaf_curl/IMG20240731142441 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142441 - Copy.jpg,.jpg,1286438,412382fc0f2fa82c5f454c3a4f8d941d64996163cd0569362daefff928948f94
+CrossCheck-v1.0,leaf_curl/IMG20240731142441.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142441.jpg,.jpg,1286438,412382fc0f2fa82c5f454c3a4f8d941d64996163cd0569362daefff928948f94
+CrossCheck-v1.0,leaf_curl/IMG20240731142442 - Copy (2).jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142442 - Copy (2).jpg,.jpg,1236743,7695a326b12ee81ee15d4a275026e6e8a38847b993244e20ed9fecf7683d6055
+CrossCheck-v1.0,leaf_curl/IMG20240731142442 - Copy - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142442 - Copy - Copy.jpg,.jpg,1236743,7695a326b12ee81ee15d4a275026e6e8a38847b993244e20ed9fecf7683d6055
+CrossCheck-v1.0,leaf_curl/IMG20240731142442 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142442 - Copy.jpg,.jpg,1236743,7695a326b12ee81ee15d4a275026e6e8a38847b993244e20ed9fecf7683d6055
+CrossCheck-v1.0,leaf_curl/IMG20240731142442.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142442.jpg,.jpg,1236743,7695a326b12ee81ee15d4a275026e6e8a38847b993244e20ed9fecf7683d6055
+CrossCheck-v1.0,leaf_curl/IMG20240731142443 - Copy (2).jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142443 - Copy (2).jpg,.jpg,1242592,fe62086071bcef8966ea20c9b212ddbec5fb27446baad384c3746cc6c3b61f0e
+CrossCheck-v1.0,leaf_curl/IMG20240731142443 - Copy - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142443 - Copy - Copy.jpg,.jpg,1242592,fe62086071bcef8966ea20c9b212ddbec5fb27446baad384c3746cc6c3b61f0e
+CrossCheck-v1.0,leaf_curl/IMG20240731142443 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142443 - Copy.jpg,.jpg,1242592,fe62086071bcef8966ea20c9b212ddbec5fb27446baad384c3746cc6c3b61f0e
+CrossCheck-v1.0,leaf_curl/IMG20240731142443.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142443.jpg,.jpg,1242592,fe62086071bcef8966ea20c9b212ddbec5fb27446baad384c3746cc6c3b61f0e
+CrossCheck-v1.0,leaf_curl/IMG20240731142444 - Copy (2).jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142444 - Copy (2).jpg,.jpg,1241638,8160fbd6c905055dc96c9b686e771252130ffc7e3528a3da35ed547f1aa9acff
+CrossCheck-v1.0,leaf_curl/IMG20240731142444 - Copy - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142444 - Copy - Copy.jpg,.jpg,1241638,8160fbd6c905055dc96c9b686e771252130ffc7e3528a3da35ed547f1aa9acff
+CrossCheck-v1.0,leaf_curl/IMG20240731142444.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142444.jpg,.jpg,1241638,8160fbd6c905055dc96c9b686e771252130ffc7e3528a3da35ed547f1aa9acff
+CrossCheck-v1.0,leaf_curl/IMG20240731142445 - Copy.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142445 - Copy.jpg,.jpg,1277795,78bec8d661b7ef0f4dc6fd530a7cc521e0240816f99ae8f71989ff69a265c8f4
+CrossCheck-v1.0,leaf_curl/IMG20240731142445.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142445.jpg,.jpg,1277795,78bec8d661b7ef0f4dc6fd530a7cc521e0240816f99ae8f71989ff69a265c8f4
+CrossCheck-v1.0,leaf_curl/IMG20240731142618.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142618.jpg,.jpg,961753,51aa49aa691a50557ee1e98d550fd3ca9130d80295b222d1cebead62b807c55a
+CrossCheck-v1.0,leaf_curl/IMG20240731142622.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142622.jpg,.jpg,956210,31e1373ade50e74df60d3bd35b19a085c1476e507b92f7adbeb197e0da46f982
+CrossCheck-v1.0,leaf_curl/IMG20240731142623.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142623.jpg,.jpg,983235,2bc36d64c972332630fca9ff4e439875f422d97bc75116502f82511d1ef2422c
+CrossCheck-v1.0,leaf_curl/IMG20240731142659.jpg,independent_cross_check_evaluation,leaf_curl,IMG20240731142659.jpg,.jpg,785909,5428361b5d6c68359f6a5b35712b371c6b40ed47ed9b5c6af1c5e5d6f0c63d28
+CrossCheck-v1.0,leaf_spot/290__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,290__roi_backremoved.jpg,.jpg,96330,840caffc6f49b995973816e945b19f2ea6906aa9cea5404604dc0bee379842ff
+CrossCheck-v1.0,leaf_spot/291__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,291__roi_backremoved.jpg,.jpg,83769,8f988d2e89eae42dba96e5ebd00e09f474dec1458da35fc42a4a007ec8b035a0
+CrossCheck-v1.0,leaf_spot/292__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,292__roi_backremoved.jpg,.jpg,94211,5ae586a09046b1cedc566a20f72529274a429e14204a75d7df78ceb056e2c91d
+CrossCheck-v1.0,leaf_spot/293__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,293__roi_backremoved.jpg,.jpg,174521,3cdabb118af69526804666d4663075e38b72680ece185a90fb7224091213c7d3
+CrossCheck-v1.0,leaf_spot/294__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,294__roi_backremoved.jpg,.jpg,115080,5ec91b551e2f664410dd6d40b5c34eead67000b05c14d5fc5c4d779cd90d9ab4
+CrossCheck-v1.0,leaf_spot/295__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,295__roi_backremoved.jpg,.jpg,107038,82051b2ed0a284f4de365635f328fdccaef55d14e20abfe8b2018a5f35e7ed69
+CrossCheck-v1.0,leaf_spot/296__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,296__roi_backremoved.jpg,.jpg,101875,233dd39e692616ada7d375462235877fdefecf3d34a1e54a2737000774fc511e
+CrossCheck-v1.0,leaf_spot/297__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,297__roi_backremoved.jpg,.jpg,82693,f33e788d3898fc1892f9b43322aa23a7d241bc794a8ed3eab4fcdec7c558c434
+CrossCheck-v1.0,leaf_spot/298__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,298__roi_backremoved.jpg,.jpg,51480,952a29c711b0e4444a06e449dd56f1a3bac1c8b65a2d78f2f7ba38fd1b97477f
+CrossCheck-v1.0,leaf_spot/299__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,299__roi_backremoved.jpg,.jpg,86716,b7b2aef375cb65ec717aa033e94771b17ef3f67b066fc97ce6166ac334e7fb14
+CrossCheck-v1.0,leaf_spot/29__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,29__roi_backremoved.jpg,.jpg,129036,47f4e1b4815cf655dd4e6396afc1f0fabcbeae33b3323a2af4035729493ae4f9
+CrossCheck-v1.0,leaf_spot/2__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,2__roi_backremoved.jpg,.jpg,87824,05f73db6200b7351738d9cb8c7704937cd8c3ec5c068d250791e74b7d0a8aa95
+CrossCheck-v1.0,leaf_spot/300__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,300__roi_backremoved.jpg,.jpg,143608,f7bbfda30735eea8aca948139a0a6b47af350b28b661cc8aab3cd1c2e16f0e55
+CrossCheck-v1.0,leaf_spot/301__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,301__roi_backremoved.jpg,.jpg,61990,e597e06e52c394d96ad64caaa613dbdb2356cb4ec3b874be9393ec89da49abe0
+CrossCheck-v1.0,leaf_spot/302__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,302__roi_backremoved.jpg,.jpg,100519,5aae7cb7c06d60f477cd2d7abb6580036dcf9bd4e4f185d86c76ab019ab3b602
+CrossCheck-v1.0,leaf_spot/303__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,303__roi_backremoved.jpg,.jpg,58856,d3378b018155097ce3ce97c91f6302c8e5c72a823ac28ab94894b3d263b8ba61
+CrossCheck-v1.0,leaf_spot/304__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,304__roi_backremoved.jpg,.jpg,236352,3f3abb739b31b9cce2ad5279a433b8abddb2e601461d04c4b4c21dcb91557b1f
+CrossCheck-v1.0,leaf_spot/305__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,305__roi_backremoved.jpg,.jpg,61530,89171ce1c04a12190a6902918496f6bf9663e04c85209ea7c59f8db31b10c684
+CrossCheck-v1.0,leaf_spot/306__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,306__roi_backremoved.jpg,.jpg,94183,c098b3dd891de4c6ff3603ad8e5adfc03e8f0e5e6585e7baeb8df837ff58f03f
+CrossCheck-v1.0,leaf_spot/307__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,307__roi_backremoved.jpg,.jpg,49787,745f5e8389a19e4047517cc77e452a81fd787f48637058e1abd30862ee4b9f34
+CrossCheck-v1.0,leaf_spot/308__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,308__roi_backremoved.jpg,.jpg,81962,4bde74ab8e283b3b81c87e5fc7133ba6df7068efebad022e3e8f61750240012f
+CrossCheck-v1.0,leaf_spot/309__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,309__roi_backremoved.jpg,.jpg,87170,c1567c674e09af8570c0eb3074ef7ad16fd8bf37dba3ef91b7703334e795e4bb
+CrossCheck-v1.0,leaf_spot/30__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,30__roi_backremoved.jpg,.jpg,118180,6ec43c39bae26ecfd3db0109e1d375d9b88177abba105280b5c1ca9ca7f3366e
+CrossCheck-v1.0,leaf_spot/310__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,310__roi_backremoved.jpg,.jpg,81084,029b5fc5165668fe3a6bb9830104def90b785ca16706c1e5ee6486184c385c04
+CrossCheck-v1.0,leaf_spot/311__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,311__roi_backremoved.jpg,.jpg,98526,aaee2c06e60c59f11451b4a9023448c7bce5519f59e64071b1e9fb4f461427d0
+CrossCheck-v1.0,leaf_spot/312__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,312__roi_backremoved.jpg,.jpg,44557,4517199ba30ddf79c04c7625002ed380ecb8ae9fa735fe46627fc58231bdfdbc
+CrossCheck-v1.0,leaf_spot/313__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,313__roi_backremoved.jpg,.jpg,119190,2d09b8c2bbe8752525b5e08d72c5d8916e241267ad69b6651023e596bd455aa3
+CrossCheck-v1.0,leaf_spot/314__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,314__roi_backremoved.jpg,.jpg,75063,3067a48a6b6a36e8c1a4901d41b2f0f0852667b8788a8d80d1fe34021416d5b8
+CrossCheck-v1.0,leaf_spot/315__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,315__roi_backremoved.jpg,.jpg,117361,0e8e487f1feb0a4ca41f4eeec400753da61ba8f25d25ec850c9b9a7573ca79e9
+CrossCheck-v1.0,leaf_spot/316__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,316__roi_backremoved.jpg,.jpg,124142,e536f95a784ab5769f18628b3ef6633621d1ecc10c48274af2a0026069a7b320
+CrossCheck-v1.0,leaf_spot/317__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,317__roi_backremoved.jpg,.jpg,169063,dd0083aef679743a58a13873c2190dba4cd91406452da5b03366abd4e201fd59
+CrossCheck-v1.0,leaf_spot/318__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,318__roi_backremoved.jpg,.jpg,131993,a7b1f4ff50569fd07c3419b756cce2f3d897cc9a23cef7d86f8e8080f464006c
+CrossCheck-v1.0,leaf_spot/319__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,319__roi_backremoved.jpg,.jpg,109419,52e71d02bc4e7d92f29d8dfadf42b5c9ef6105f471e8c4ab4726e5a4ca8dc086
+CrossCheck-v1.0,leaf_spot/31__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,31__roi_backremoved.jpg,.jpg,109622,d8b17119fe9bb8abc7fd9e8ac2fd97f4c7ae668c46ffbc8cb794572af96630e4
+CrossCheck-v1.0,leaf_spot/320__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,320__roi_backremoved.jpg,.jpg,106834,c6486cc146c14dd038b696ab7cc237efb7c1c2b0ebd4faa5ac545afde2e1d1de
+CrossCheck-v1.0,leaf_spot/321__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,321__roi_backremoved.jpg,.jpg,79176,5367e03185cb213d8e8e624bd29df77a30106717c1311c98d7a4c84286958147
+CrossCheck-v1.0,leaf_spot/322__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,322__roi_backremoved.jpg,.jpg,67655,0e49ce13d53ce024ab36c062fc937406fe89cdee7b8346d256bc4caf61ee06a7
+CrossCheck-v1.0,leaf_spot/323__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,323__roi_backremoved.jpg,.jpg,63968,0e9771247faaa2423b53f92ace2ccb226a1a5e72be912bb9b595c817d6b0e6d0
+CrossCheck-v1.0,leaf_spot/324__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,324__roi_backremoved.jpg,.jpg,55432,69312d38ae741853daf96ec0aabc21901267c3206cfb27e85836b1d868c59b48
+CrossCheck-v1.0,leaf_spot/325__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,325__roi_backremoved.jpg,.jpg,59882,5adb22753bfae273a8eb6cdd2b007a1df763d3ce72f7a97cbf53c49cbb25873c
+CrossCheck-v1.0,leaf_spot/326__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,326__roi_backremoved.jpg,.jpg,54922,ed9999b991e90c2af2ce12801b2398463b00287d75b6ad339a60d639b57590cf
+CrossCheck-v1.0,leaf_spot/327__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,327__roi_backremoved.jpg,.jpg,126410,a7c595b1af2549a18030e93907d7b1a52250647ed1f2f82eb25c3a69bc89c51e
+CrossCheck-v1.0,leaf_spot/328__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,328__roi_backremoved.jpg,.jpg,270576,83d75af9590677ea9c24c1c925592303982257d2e737aabd1c1549f820decaa7
+CrossCheck-v1.0,leaf_spot/329__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,329__roi_backremoved.jpg,.jpg,255480,8bdefdf836ea1611d3fa41c6d3bd27e8a4666c2e579980d2dd756a14d7558723
+CrossCheck-v1.0,leaf_spot/32__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,32__roi_backremoved.jpg,.jpg,107036,ce195ea50187e520479a10f4e450935b1440fa91c52a6fb3173edae43a0d3896
+CrossCheck-v1.0,leaf_spot/330__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,330__roi_backremoved.jpg,.jpg,157412,12aa5ca8bf163f8c61fa39b0eea55c0f8677c741465cd43bd58445458926f8e2
+CrossCheck-v1.0,leaf_spot/331__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,331__roi_backremoved.jpg,.jpg,85699,d7fb6822b1b164406a9d2ad406c277ec608c920352b255594e4d70fda5510f49
+CrossCheck-v1.0,leaf_spot/332__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,332__roi_backremoved.jpg,.jpg,129415,bb88f7b70b35ee93883156fce70372b299238508ab66a402488207e83e574540
+CrossCheck-v1.0,leaf_spot/333__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,333__roi_backremoved.jpg,.jpg,50256,405b2663e52ef8c8c1b1bd897ae81707565649a8c58acc3f9601ff8dc46add5f
+CrossCheck-v1.0,leaf_spot/334__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,334__roi_backremoved.jpg,.jpg,288236,c72ec228c9925ae5f12341f657c3cefed51e5ecb245385b7637b92081f5580b6
+CrossCheck-v1.0,leaf_spot/335__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,335__roi_backremoved.jpg,.jpg,155829,e93b58ebc4652ffed31870d87826c64ff7e25199dea29481c79f7d1ec38bc31a
+CrossCheck-v1.0,leaf_spot/336__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,336__roi_backremoved.jpg,.jpg,166535,b05e81ff4a30d58168e738498a8c15b5e356f0959671e8d5c3ed1978ffef455c
+CrossCheck-v1.0,leaf_spot/337__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,337__roi_backremoved.jpg,.jpg,184841,3221493e8a3efb35af7bcf8530492020db32e974e8c9e6cbe7dbc68c4bc1f65f
+CrossCheck-v1.0,leaf_spot/338__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,338__roi_backremoved.jpg,.jpg,138840,cde5953422e26f49421c97d08ce1bf57639e56ba2fd4aac7e2e7c2ed4b63c29c
+CrossCheck-v1.0,leaf_spot/339__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,339__roi_backremoved.jpg,.jpg,106121,8e897865d33eb6ab4b0af44f4a955e15a128d7641bfef8ab6dff4e7829abc12d
+CrossCheck-v1.0,leaf_spot/33__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,33__roi_backremoved.jpg,.jpg,92535,61e76306a02c2463b92bb8d785766c8aa5b4266f6044cc5c5b48d336b0f72489
+CrossCheck-v1.0,leaf_spot/340__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,340__roi_backremoved.jpg,.jpg,129709,4115a1639ccda1d867333fd5f4b3ea989ef11fc74ffc346610000cabfd8e0523
+CrossCheck-v1.0,leaf_spot/341__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,341__roi_backremoved.jpg,.jpg,89461,f5ebd5e226ac9e4b19c1874b2f4095a749b9f9f01b2c57ca4ae0ed6afcb2f1d5
+CrossCheck-v1.0,leaf_spot/342__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,342__roi_backremoved.jpg,.jpg,130125,c28bdd260fa391eced502feb47c5b30f5521f6e11b3605ffabc5dcd06a316aed
+CrossCheck-v1.0,leaf_spot/343__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,343__roi_backremoved.jpg,.jpg,154789,820e0c4e4e1f2abad4caa3311009fb825bf25664205ac89f010d53d9b905e43f
+CrossCheck-v1.0,leaf_spot/344__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,344__roi_backremoved.jpg,.jpg,136219,fafc1ed82566f3765abbba60d863856cd435756530a6ae85a5f054f191f18aea
+CrossCheck-v1.0,leaf_spot/345__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,345__roi_backremoved.jpg,.jpg,61582,57ff155cf6684994996ad0365e897f1b5a568ef740343fe05f729a4b6f940679
+CrossCheck-v1.0,leaf_spot/346__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,346__roi_backremoved.jpg,.jpg,119285,cb22436ecf03ad7e7d74f925e9b3fc8eaaee9ca4b214ce04a564542a078a29b6
+CrossCheck-v1.0,leaf_spot/347__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,347__roi_backremoved.jpg,.jpg,228877,0ceab2c705c925e70557045faeb425d306a062303253017f935c44c10a431494
+CrossCheck-v1.0,leaf_spot/348__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,348__roi_backremoved.jpg,.jpg,105501,c75cd3a41c2b1e86c7e15370a361e130d1013f653ee26e528698154d2ecb6fe3
+CrossCheck-v1.0,leaf_spot/349__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,349__roi_backremoved.jpg,.jpg,228933,f336e3b340ad83f76609f9e307bb2943e987738b34365b86d53a750e5b33a394
+CrossCheck-v1.0,leaf_spot/34__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,34__roi_backremoved.jpg,.jpg,87551,6f51d19dabe3ae8139556f90088c4ffc917f354d1abe7aa418b9a949a697057f
+CrossCheck-v1.0,leaf_spot/350__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,350__roi_backremoved.jpg,.jpg,206538,91ce8dad5b6be320cd8dc4e8b8eae931d50f3277304f38594cf84b291df20b74
+CrossCheck-v1.0,leaf_spot/351__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,351__roi_backremoved.jpg,.jpg,261058,4dbe2505e4e16381d31215c3077c787b9815689b20b5031ff74619f7d8cc8f73
+CrossCheck-v1.0,leaf_spot/352__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,352__roi_backremoved.jpg,.jpg,176116,8256c984fb1f44411a3f7dfcd47d8eb091839c51fea20b94a8469283f9c431f8
+CrossCheck-v1.0,leaf_spot/353__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,353__roi_backremoved.jpg,.jpg,174265,4e1043c24ba2e201c3dde564ee3183d98fee5a219dc4438a4ce2df89f395a87d
+CrossCheck-v1.0,leaf_spot/354__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,354__roi_backremoved.jpg,.jpg,149583,fce86ceba55a89c81f2a87f5f36e018fba3ad5e7b746cbda7f516deb83bee629
+CrossCheck-v1.0,leaf_spot/355__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,355__roi_backremoved.jpg,.jpg,132200,f5ef4f83d3cc32b478a2df0662a3f21c675fc17dc9d5032f812cacea984b0ad1
+CrossCheck-v1.0,leaf_spot/356__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,356__roi_backremoved.jpg,.jpg,75481,9212252a402fe6e43190dc15193ca004e4d46a1363531a7d2a3cec5130496b98
+CrossCheck-v1.0,leaf_spot/357__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,357__roi_backremoved.jpg,.jpg,70898,175361d3c83416235b19e805fa9ffb1ed2b54828cf3856291b4675781baa65e2
+CrossCheck-v1.0,leaf_spot/358__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,358__roi_backremoved.jpg,.jpg,80077,2a4009d04cb173ec5782ef72087024df77b0cf93239d0d05a62ee3b94a74b83a
+CrossCheck-v1.0,leaf_spot/359__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,359__roi_backremoved.jpg,.jpg,101372,007f2703a290e202e022b6ca96fb9166f87cbdb9045104715545df08de453eba
+CrossCheck-v1.0,leaf_spot/35__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,35__roi_backremoved.jpg,.jpg,59031,6d3afe277fa643af116ff91d46e9f847731975d86b9da01e758b9f586cb1ba24
+CrossCheck-v1.0,leaf_spot/360__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,360__roi_backremoved.jpg,.jpg,166218,036b4fe0b67dbdb76b89e1d66b1526b09556376d4e97fd06c80dfe061e765d49
+CrossCheck-v1.0,leaf_spot/361__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,361__roi_backremoved.jpg,.jpg,178371,1f1b8a16868d58fea22b4aa1fdecdeecab8ac976321b4989de8c5849248685f7
+CrossCheck-v1.0,leaf_spot/362__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,362__roi_backremoved.jpg,.jpg,264687,437a15f1553e55ed1eaa64884b66f59401faaf93a6b55ec07d31b51da821a5ff
+CrossCheck-v1.0,leaf_spot/363__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,363__roi_backremoved.jpg,.jpg,141955,2d792fe34987aa8b5e9ea8dabc27d91c5bbb11e4f85541f9f52f0f14a30e4cc6
+CrossCheck-v1.0,leaf_spot/364__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,364__roi_backremoved.jpg,.jpg,242605,b27f27e65867abbe5047c5e3fbb794deaa7a17d4dbb73102f4a7b0517b7290cc
+CrossCheck-v1.0,leaf_spot/365__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,365__roi_backremoved.jpg,.jpg,209594,eb4b1fd08e7621a4075a9d45e76237d19891f2e8c7a4dd499008c9101aca5a68
+CrossCheck-v1.0,leaf_spot/366__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,366__roi_backremoved.jpg,.jpg,88442,50b7f3cb63783d25752d927259fd5adde644acb804bba301dcfe89daeb3b2a10
+CrossCheck-v1.0,leaf_spot/367__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,367__roi_backremoved.jpg,.jpg,318994,e8a99d4ba995503ddd000acd1deddae61e23b393003461d49809e6315137ec35
+CrossCheck-v1.0,leaf_spot/368__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,368__roi_backremoved.jpg,.jpg,455522,03961a4e1b1c4cf73ea0522808a38bd610b86b4e694bcf3c9ef77634bdb2762d
+CrossCheck-v1.0,leaf_spot/369__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,369__roi_backremoved.jpg,.jpg,151529,c8de8e58e9fb4d95721ec6d1c23fde6225184a62af8be0417c6d1670ceb71e40
+CrossCheck-v1.0,leaf_spot/36__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,36__roi_backremoved.jpg,.jpg,81906,2f23addfcfeeed52dd130f36db188e2ff98803fbe088b9877ec35cc234a05165
+CrossCheck-v1.0,leaf_spot/370__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,370__roi_backremoved.jpg,.jpg,230793,2f81e183ff796e9162e6badd81940664a27b0f65a13b5b3c3eb81c0a9cdf90b1
+CrossCheck-v1.0,leaf_spot/371__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,371__roi_backremoved.jpg,.jpg,155635,38362d9953fae8e5aa1f4deb690afb6d90ea89562f4ea02003cf6f49db374598
+CrossCheck-v1.0,leaf_spot/372__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,372__roi_backremoved.jpg,.jpg,198892,3d2c0dd270f9d9a9a92c5aa06d331b897257cea1b83cb5402427b0d8560ce3b3
+CrossCheck-v1.0,leaf_spot/37__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,37__roi_backremoved.jpg,.jpg,116551,25d8139cf3cc1b8222b0b5ec0ed1f082237989cff3d6f5fd537ff6999f625da7
+CrossCheck-v1.0,leaf_spot/414__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,414__roi_backremoved.jpg,.jpg,201787,9fcc4f07282470ca67fc0bdd9eae02d53027c56ec49c45d841bdc60466f5c297
+CrossCheck-v1.0,leaf_spot/415__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,415__roi_backremoved.jpg,.jpg,184452,d73b56805887b023383fab86ed505d0aa01dc394c5a9e9272ee59944b35a20bf
+CrossCheck-v1.0,leaf_spot/416__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,416__roi_backremoved.jpg,.jpg,330307,112f510b928ce3f573dd9d09cf79d398c2c877b288143ffc53765accd6daaaca
+CrossCheck-v1.0,leaf_spot/417__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,417__roi_backremoved.jpg,.jpg,204080,187b5d8906f4cd6fdb8924e74dbfdcadc59567f70ecba55fb23900df10c3e156
+CrossCheck-v1.0,leaf_spot/418__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,418__roi_backremoved.jpg,.jpg,73789,5ffa9079a11b0e363cf085f12bd4a75420c4201417fd88ce6ee53190a78b563f
+CrossCheck-v1.0,leaf_spot/419__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,419__roi_backremoved.jpg,.jpg,139346,432d491f890b5d7594a8efbf58f792f0f860b614563a8449713508120edd0ab6
+CrossCheck-v1.0,leaf_spot/420__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,420__roi_backremoved.jpg,.jpg,166346,0369f7d89e8aa0255d991fc280a2f1408610f7b8de294ffa895afd7f63c95cab
+CrossCheck-v1.0,leaf_spot/421__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,421__roi_backremoved.jpg,.jpg,125111,d451d5c79ddb3da6d2966cb95feac9db8d50af8691b0a91b937e860bc1550d01
+CrossCheck-v1.0,leaf_spot/422__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,422__roi_backremoved.jpg,.jpg,106464,f6ea20e2d0b7cb771b68adbd39c6459daaba84b6eecd285e1275a45c2df9b178
+CrossCheck-v1.0,leaf_spot/423__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,423__roi_backremoved.jpg,.jpg,225127,30fac807e13d678ca006f5fac4378aafb008245d2272c35c81cbf1c2df07bb43
+CrossCheck-v1.0,leaf_spot/424__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,424__roi_backremoved.jpg,.jpg,122037,0955bbc233c41b66e8e04ceef3621184443e555bdf1da952f57af691f15bf6ad
+CrossCheck-v1.0,leaf_spot/425__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,425__roi_backremoved.jpg,.jpg,181366,307fc46b507786ed121e0d8f4349b362b064098de6a1557992d484d05fcd762a
+CrossCheck-v1.0,leaf_spot/426__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,426__roi_backremoved.jpg,.jpg,208150,f79cc54257302b4f302cdd9d8f2246f83657c98027c2c71bfce11575ec93bfd5
+CrossCheck-v1.0,leaf_spot/427__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,427__roi_backremoved.jpg,.jpg,121055,da4b5ea3b1ca912e3621a543c69b2627409e952549146a57ba34d95bf0dc459a
+CrossCheck-v1.0,leaf_spot/428__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,428__roi_backremoved.jpg,.jpg,144233,a715e624cd35523071f25938fa9c6d9b1b12f0aa0e8d15316da28df231e12e1f
+CrossCheck-v1.0,leaf_spot/429__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,429__roi_backremoved.jpg,.jpg,114657,3766c21c65757c1057960f0016d584694a7c7203190bbb8b79c8282f35f0d210
+CrossCheck-v1.0,leaf_spot/430__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,430__roi_backremoved.jpg,.jpg,156845,143424523cff49ccd0f5c2e2c2c5189f8a1d381a5bf381a9115495b4f761fd4c
+CrossCheck-v1.0,leaf_spot/431__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,431__roi_backremoved.jpg,.jpg,83333,6ae5dda7e36a1b165535c84f9be2b6b94aa9cadaec509134df63857aa856b5d2
+CrossCheck-v1.0,leaf_spot/432__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,432__roi_backremoved.jpg,.jpg,120487,9d277124abfa066807cb508f9cf1907004bfbc531cdd4795c71a959725935632
+CrossCheck-v1.0,leaf_spot/433__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,433__roi_backremoved.jpg,.jpg,159670,9f15caa3172835070a6efad508ce0a1383bec45ce9918d05a8711972d72f9f52
+CrossCheck-v1.0,leaf_spot/434__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,434__roi_backremoved.jpg,.jpg,80395,a0b3c2b641baa427bb2dfe80927d02a6d13c3f03131cb432f90d6e330ac5a212
+CrossCheck-v1.0,leaf_spot/435__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,435__roi_backremoved.jpg,.jpg,101734,5b0422265b1a7bb36ca9e1350299ca8198ada04279df29e9e4cf9ca5f01945df
+CrossCheck-v1.0,leaf_spot/436__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,436__roi_backremoved.jpg,.jpg,112909,629e4265d902d812062165219c67c9182c6b4935518f454c701536df366a4a76
+CrossCheck-v1.0,leaf_spot/437__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,437__roi_backremoved.jpg,.jpg,159098,c00431718cce04e31315869940e3a4ae4860ef5dbf8fd3bd0e27d0c1fa113a96
+CrossCheck-v1.0,leaf_spot/438__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,438__roi_backremoved.jpg,.jpg,109126,1a4c89d78c33c6bc0a42619f4dfc6e3795da6b60206f6aedc75804bcda325a83
+CrossCheck-v1.0,leaf_spot/439__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,439__roi_backremoved.jpg,.jpg,117259,7d0abd9cf90e70c78177e0abaf4ea9574c16f484b785c1fe279aa53fbf595dfc
+CrossCheck-v1.0,leaf_spot/440__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,440__roi_backremoved.jpg,.jpg,153889,c9e0a35fbcd26e424d3cf110d36405531f7d4c1f92fef642af5c243840e09bbc
+CrossCheck-v1.0,leaf_spot/441__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,441__roi_backremoved.jpg,.jpg,53229,aaccec03ecc8129baebd32ea44729b7acd1f38e50b6cbe6fedb17c5b9fdf6394
+CrossCheck-v1.0,leaf_spot/442__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,442__roi_backremoved.jpg,.jpg,73413,7bd1edcc5f366c1f43a369d741f9674a48adc90f433c60d4236da1fe81708a33
+CrossCheck-v1.0,leaf_spot/443__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,443__roi_backremoved.jpg,.jpg,92558,f2401f9eeef6153262dc538d2af5544871a4170a2790bcac947b071ef8d7dcc9
+CrossCheck-v1.0,leaf_spot/444__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,444__roi_backremoved.jpg,.jpg,78517,e0269e7a862c2d8159a0e7528d82530156ac55d92a64d3216a945a123764f894
+CrossCheck-v1.0,leaf_spot/445__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,445__roi_backremoved.jpg,.jpg,67462,735699140fe0329bc623623643a7c0058e3b878bd2a769de3ae723a7f0dde05c
+CrossCheck-v1.0,leaf_spot/446__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,446__roi_backremoved.jpg,.jpg,113164,0ec6d2bbf4c8e88b6b23a07e40b3f2ded75244571f9fb987430679907e7532ab
+CrossCheck-v1.0,leaf_spot/447__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,447__roi_backremoved.jpg,.jpg,91202,81d7fc79d9b4e113a0aa55b47b893672dfdc9abfbfdf76f4c21840787b920880
+CrossCheck-v1.0,leaf_spot/448__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,448__roi_backremoved.jpg,.jpg,122932,60ff37c8428dd4eef70d82decbd23385d1eb880df6a302ee4c8e21c6c921b85b
+CrossCheck-v1.0,leaf_spot/449__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,449__roi_backremoved.jpg,.jpg,81508,e620fead82191dbbec12c558faebeae0c93ec3d8ecc7da5eb66cbc0514534133
+CrossCheck-v1.0,leaf_spot/450__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,450__roi_backremoved.jpg,.jpg,148972,ab89f076df3b6438caac28f7076161824f1b0f9732f7c533e7717903becd0004
+CrossCheck-v1.0,leaf_spot/451__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,451__roi_backremoved.jpg,.jpg,226303,f5f8bb541dbf63f822ef64f71adb26bba78d875374b960a74334118bfc521a8c
+CrossCheck-v1.0,leaf_spot/452__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,452__roi_backremoved.jpg,.jpg,127954,e25d1bbb955fe7e13d51d563ce94517958bea9e9b6c0374a3200924963b19002
+CrossCheck-v1.0,leaf_spot/453__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,453__roi_backremoved.jpg,.jpg,193451,881afe959b7ea58e2172849ebb113265035334130f480e9c0e977d3bf5d5dbde
+CrossCheck-v1.0,leaf_spot/454__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,454__roi_backremoved.jpg,.jpg,130155,845b9c926a9434cecf73bd00e813a46854b05c702e63d3f590d1894a846e6a62
+CrossCheck-v1.0,leaf_spot/455__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,455__roi_backremoved.jpg,.jpg,88592,3ad89af5c5be7a73198eeb3fa8d3e70b71b1a5661499ab3ed1419d409c41a98c
+CrossCheck-v1.0,leaf_spot/456__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,456__roi_backremoved.jpg,.jpg,101624,059a8cb760563cda1e6f674c278641bc3e3684e4178e6b6f8fe6ca7842684ca2
+CrossCheck-v1.0,leaf_spot/457__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,457__roi_backremoved.jpg,.jpg,277820,0aefb13fa9b63715169853b229644c43a3aedf9562366caf43327c318381ac7c
+CrossCheck-v1.0,leaf_spot/458__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,458__roi_backremoved.jpg,.jpg,112204,d4e0206d4d317bf333f61ff0217ec4a7163abf681a202d07ecfd8e24aaf1fc81
+CrossCheck-v1.0,leaf_spot/459__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,459__roi_backremoved.jpg,.jpg,79456,f16f998be596a65b794ee496796a5cacd44c06cfd30f4dca34082e661153a2eb
+CrossCheck-v1.0,leaf_spot/460__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,460__roi_backremoved.jpg,.jpg,81161,2890035a2ccf56821126c40af9c4609f27ff1cf42c0978c27dfe35d0bb8fed5a
+CrossCheck-v1.0,leaf_spot/461__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,461__roi_backremoved.jpg,.jpg,183177,2a6f3cc950c55020a956f7c42deb841ce71404c7ed68997a94040a2f35acd1e2
+CrossCheck-v1.0,leaf_spot/462__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,462__roi_backremoved.jpg,.jpg,81908,2e5bb794a6f7dfacaee93371af48d4a383f6cc30f136c6cc8237d3c59d69d24f
+CrossCheck-v1.0,leaf_spot/463__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,463__roi_backremoved.jpg,.jpg,84889,325b0e847bdcdfbd02629681cfda197950f8ce702ed737810ff3597521249693
+CrossCheck-v1.0,leaf_spot/464__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,464__roi_backremoved.jpg,.jpg,117650,86a817d72f6ec11bc3e5b41651a93b717a7a37c04242c04cdf0e7bd64b75cb2d
+CrossCheck-v1.0,leaf_spot/465__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,465__roi_backremoved.jpg,.jpg,164672,8eadf6ef5310b220e1231fa6e68eaae5023a7f86515207900404007fc50246da
+CrossCheck-v1.0,leaf_spot/466__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,466__roi_backremoved.jpg,.jpg,95972,be45a5290b56e32a133fe66c420ed0b87dcd022e9ab9515f0a8cc70b21263fa1
+CrossCheck-v1.0,leaf_spot/467__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,467__roi_backremoved.jpg,.jpg,111436,25ed04c8de0665521235fece68fa6c67df78e931358f601e4779bed7dc0226e4
+CrossCheck-v1.0,leaf_spot/468__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,468__roi_backremoved.jpg,.jpg,200796,f0928077c2007103a4da95f472a9fa12a3624d6c2c271c14390b64bdca1de5c8
+CrossCheck-v1.0,leaf_spot/469__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,469__roi_backremoved.jpg,.jpg,147122,b157274458ae97463b6fabefbc117c5bab5938b28ded26773e373a4fe9c4e270
+CrossCheck-v1.0,leaf_spot/470__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,470__roi_backremoved.jpg,.jpg,151891,b1939bbbaa32f9e4e311ec25aa63c968e65ae48f42347d8238d0fd67f2a095c7
+CrossCheck-v1.0,leaf_spot/471__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,471__roi_backremoved.jpg,.jpg,104967,8ccc021ffaabe0badb61eacdc3442b1e9b3e96121ec44343d9c1c8eebe95ce76
+CrossCheck-v1.0,leaf_spot/472__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,472__roi_backremoved.jpg,.jpg,81836,31a22f5c6e3c662f69e4ef5af7f5bcaee7049b01e9504c27d473a75a4f254643
+CrossCheck-v1.0,leaf_spot/473__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,473__roi_backremoved.jpg,.jpg,55412,ae20124c6192e845ee407c46a9070d136ef977699d568b10137701f601666951
+CrossCheck-v1.0,leaf_spot/474__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,474__roi_backremoved.jpg,.jpg,183878,479724bace8fb87b6c7d539d3e5ca356266af5fc226bc2b55d9cdd72e0a03d0a
+CrossCheck-v1.0,leaf_spot/475__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,475__roi_backremoved.jpg,.jpg,213760,5eda47e2afe51aca88897dd5e080cbe10887a3e8d84b936a3700966fde8f32f8
+CrossCheck-v1.0,leaf_spot/476__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,476__roi_backremoved.jpg,.jpg,170151,92934c32d3722fbfb3c6a3f7127aa30410c015dfee0984f06f7ef2581889fa3a
+CrossCheck-v1.0,leaf_spot/477__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,477__roi_backremoved.jpg,.jpg,130883,362f10ec7b5289ef24b72d4c2f5ecb7dfc0592354592a29dbf55bc571032f620
+CrossCheck-v1.0,leaf_spot/478__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,478__roi_backremoved.jpg,.jpg,163829,776d974b35c6b8fe45875268b600950b86562f9df6c64737426bbf43e6a09e90
+CrossCheck-v1.0,leaf_spot/479__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,479__roi_backremoved.jpg,.jpg,93740,cb358ebd226111bf02b8c746267bd78d8558211624df6242eecfa7fd7956d696
+CrossCheck-v1.0,leaf_spot/480__roi_backremoved.jpg,independent_cross_check_evaluation,leaf_spot,480__roi_backremoved.jpg,.jpg,215950,3d0e137a5a7d3fa025c75dccf9bb595aecdd964864e41a15d75f03b866242b55
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00013_bright_1530.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00013_bright_1530.jpg,.jpg,272838,2e06f6e8ba5c312bca068eba3e1d5b2fe4bdd94824f0e37c3f664bf0e275af1d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00013_bright_1745.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00013_bright_1745.jpg,.jpg,277899,d25860a169ecc81fab3830f51ac5407d6b3676f29ba015348b4324b26c16f50b
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00013_bright_1891.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00013_bright_1891.jpg,.jpg,272733,f5c456c824b39566b689516cf1819d65cea3f0d3cfdac93a9c1976cb50ccd8ad
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00013_rotated_1791.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00013_rotated_1791.jpg,.jpg,312147,221445f4363719e45ed6596f4c558341d36a5845896c6609e177682f6a982cc3
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00013_sheared_1204.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00013_sheared_1204.jpg,.jpg,307702,031391733b4d2d5b307b86ca8660dfe3a6cdfb797a2f2f87ffedd1fa4b01afb7
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00014_flipped_1774.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00014_flipped_1774.jpg,.jpg,397391,7e1017a6b56b114e5893b79e3cbb1a4a147a78e3b5f5f85a3dfcc38897e4bc8e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00014_sheared_1086.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00014_sheared_1086.jpg,.jpg,365079,7c65fa2981e0e45330af9ea6836fe94e83b809bf55d76510dd6b8e6e49b59c55
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00014_zoomed_605.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00014_zoomed_605.jpg,.jpg,793262,94f8eff9e7811d868d907601bbe46e7176ab497c68335a2e0b26de940e6978a0
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_flipped_1665.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_flipped_1665.jpg,.jpg,396009,39c067c947c091879ba5182d1c5d8144f3ab3bc25919aa0e904f2cf82075e592
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_flipped_1870.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_flipped_1870.jpg,.jpg,396009,39c067c947c091879ba5182d1c5d8144f3ab3bc25919aa0e904f2cf82075e592
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_rotated_121.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_rotated_121.jpg,.jpg,389343,74a7f23f69ef0bc0330d3e0eb406e19d8880fd4884d18383f02a86d2c41c2a46
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_rotated_878.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_rotated_878.jpg,.jpg,389343,74a7f23f69ef0bc0330d3e0eb406e19d8880fd4884d18383f02a86d2c41c2a46
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_sheared_633.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_sheared_633.jpg,.jpg,369122,f00219ea4328507ba6dc27a0e314c6c094f883c866b814179e6a3c688431b854
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_shifted_1293.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_shifted_1293.jpg,.jpg,385852,005781e13ede0e96a8bf90df6498f36281dc274c4a46c547a905e39709990a74
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_shifted_59.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_shifted_59.jpg,.jpg,385852,005781e13ede0e96a8bf90df6498f36281dc274c4a46c547a905e39709990a74
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00015_zoomed_1523.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00015_zoomed_1523.jpg,.jpg,424303,d7e930c9d1fd670e8abff2ad9327cf0b66ac501e44036c4fa26fb2bc71a3042d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00016_flipped_1608.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00016_flipped_1608.jpg,.jpg,391054,43b2e19f4ccd9f99cf1ad2a110c4006d657b8298b9bb5f8d4a91d1d02a362cab
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00016_rotated_1371.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00016_rotated_1371.jpg,.jpg,384349,c735444988031530e60e9466d967519708bb40c641cf192a4792eadb453ea2cf
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00016_shifted_789.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00016_shifted_789.jpg,.jpg,380104,09aec32dc7187980e8bfee877ac7568044f51bc16a9f29967776ff1ff54f5019
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_bright_887.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_bright_887.jpg,.jpg,286668,82b72a8eac997ae99c7a3808274cbe8f77a181cbba62239f53bdaf671aa06a04
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_flipped_1973.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_flipped_1973.jpg,.jpg,380194,759fcd2e96e99d9437b9041267599dc6e1feef6fcfba300233b85fbf5a50ba23
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_flipped_935.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_flipped_935.jpg,.jpg,380194,759fcd2e96e99d9437b9041267599dc6e1feef6fcfba300233b85fbf5a50ba23
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_sheared_1696.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_sheared_1696.jpg,.jpg,333363,1864d91b955db94c3803ac536971b3164d7baa598eac6da5b773ebc77c510e32
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_sheared_1717.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_sheared_1717.jpg,.jpg,350631,efbf0829067960c25778599b5ed85d13f9304b8b1a4da1634cf43b8e5b749da4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_sheared_1885.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_sheared_1885.jpg,.jpg,315159,498bbac973fbe8e17f9a9132f392a5edd2f8ffff7847c5a390519b4fcf1ec8b2
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_sheared_54.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_sheared_54.jpg,.jpg,304373,44756b5558f555460cdb3d807f09aed405d7febc4634373512731fe109bd9b63
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_sheared_659.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_sheared_659.jpg,.jpg,357147,51747f3dbba63bf1f9bc638b00cdb5ba1e8078cd3a65ffc1a117a2a8e9c1709b
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00017_shifted_236.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00017_shifted_236.jpg,.jpg,369992,e71c8c5e313898db3ea0e441552189cb4de6a3384a314d2e63e9273fa0334486
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00018_bright_137.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00018_bright_137.jpg,.jpg,381342,cc1ec79d56e699f559adc7b285bfc4ccb3267f34767ca6d5b3b083042ba17dfc
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00018_flipped_249.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00018_flipped_249.jpg,.jpg,373119,bf32a659b2c28d32d7d1f38d47a5d9f0faf0bad2ef3fce6535a79253e5c93210
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00018_flipped_86.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00018_flipped_86.jpg,.jpg,373119,bf32a659b2c28d32d7d1f38d47a5d9f0faf0bad2ef3fce6535a79253e5c93210
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00018_shifted_992.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00018_shifted_992.jpg,.jpg,363277,2ae83f86246e99fc215abeb53c47579a94aa3c1400637b51d6ddbecbc2e12310
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00018_zoomed_355.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00018_zoomed_355.jpg,.jpg,558903,97b4750d0676eaad908ff62a2b2c6fe9e10476d8ca4a605b0cbd6eac39256350
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_bright_631.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_bright_631.jpg,.jpg,350976,36ea0e81efae45c05473c2b098a3b6e01bb553175ae272b7a3bdf29e2c17ab19
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_bright_732.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_bright_732.jpg,.jpg,344998,c35eb926c45875ce5abedfe22d96d1f6429570f220ec9d47a557369c895d137e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_shifted_1552.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_shifted_1552.jpg,.jpg,360193,c08b572fcdc4a6adb6653ae641eb95787633215325beda7e628bcd09424b0cef
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_zoomed_1446.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_zoomed_1446.jpg,.jpg,480714,807a39b7252b489028cfb8fa0a20dcdd4b6b2194b7c910af41db464e627e30f4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_zoomed_347.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_zoomed_347.jpg,.jpg,607339,723603a697e9849640ddd78877065ed92f1dc5da866eefc7af6867ea0e9698a3
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00019_zoomed_655.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00019_zoomed_655.jpg,.jpg,690398,48a96da00afc3524f54a5adb56aed6658e03e5fd2258f6903e3709f5f99352f9
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00020_flipped_1488.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00020_flipped_1488.jpg,.jpg,361455,93b8cd2e7ab0e2556e4ac2d14e4e4a755f5c956c4afb30ca65b14809bd649403
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00020_flipped_579.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00020_flipped_579.jpg,.jpg,361455,93b8cd2e7ab0e2556e4ac2d14e4e4a755f5c956c4afb30ca65b14809bd649403
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00020_shifted_1192.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00020_shifted_1192.jpg,.jpg,346672,8056c32a2b7822cc3cc3a968fbe954f55415f9c43fdf1c449d4ddfa7162c32ca
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00020_zoomed_1593.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00020_zoomed_1593.jpg,.jpg,644505,093e78fb5766c7e5138306ec55fa1f651918af76903bbf5601618e6a8e4c8a26
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00021_zoomed_1004.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00021_zoomed_1004.jpg,.jpg,736293,d64eb25c65200d29e29b468e63a2a3a83de026d433d987f160393bf470ea328e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00022_rotated_90.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00022_rotated_90.jpg,.jpg,434482,acfb313db6fc7dfde37456c703073cc213d311e83206ce2b89dd0ab9fada81f0
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00022_sheared_646.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00022_sheared_646.jpg,.jpg,363014,a464368757cde371f7740740b5d2716468492da076ea9a40821f3a1cfe5d8003
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00023_bright_1219.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00023_bright_1219.jpg,.jpg,425411,6ee2c23dfee47c8f28d9ed88c322efc8fda116ea39a463cd269f91786ccae47f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00023_rotated_656.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00023_rotated_656.jpg,.jpg,432356,9e25ed6f27ee6c45edde4e862441959d6edd3243d5a34789602c59f4d4c4fcb5
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00023_sheared_1431.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00023_sheared_1431.jpg,.jpg,359749,1c94fcafbd81be4669ae1d3f042ebc2560cf90247309815850a660c408ba29bb
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00023_sheared_381.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00023_sheared_381.jpg,.jpg,376091,31e20f4c159de8835d93691028bde842f6b20b44eccdc07f53a27e71b2d1d123
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00023_zoomed_518.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00023_zoomed_518.jpg,.jpg,763182,9f60c4c88dd33fbbb806a2fd0284d2112f3ff2a0243f3fef5684ba595a7c8ad4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00024_rotated_1910.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00024_rotated_1910.jpg,.jpg,427915,febbb1f85523d6f61a2180b98f78e2bb817e278ac9038f7d4bb3efeae6d65d4d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00024_rotated_37.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00024_rotated_37.jpg,.jpg,427915,febbb1f85523d6f61a2180b98f78e2bb817e278ac9038f7d4bb3efeae6d65d4d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00024_shifted_375.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00024_shifted_375.jpg,.jpg,416732,2f318e10323fb208134e1cd957a264027a6ecabf1a365e752bdc857746466c39
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00024_zoomed_1315.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00024_zoomed_1315.jpg,.jpg,498280,04bc7e84b500fe3604fb6a274dc1b005860dcb092dcd185636166f873a28e189
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00025_sheared_1012.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00025_sheared_1012.jpg,.jpg,281455,f3453f839846a5f1881d5d6e2ecbec66699e8a1cc6961aaf22a9fbddf75279ee
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00025_shifted_509.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00025_shifted_509.jpg,.jpg,342658,7b853c52822405f2142447ddfc09037478d67247e53faab39ba932419d1110a7
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00026_bright_1083.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00026_bright_1083.jpg,.jpg,343149,1f936e7c471f51c91876415aba1a893f322ec588a26c649c04df3b3935f18245
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00026_flipped_1075.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00026_flipped_1075.jpg,.jpg,352638,02dc5b04fe30e5c922dd1fc51e97be5788efca1909a12b602fa98390c9e36af4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00026_sheared_1206.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00026_sheared_1206.jpg,.jpg,317557,bb48f0923607e1ecb5ab8a6671285366ad0a6beb4cb6ec2ecf64b24f3385d22d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00040_rotated_1097.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00040_rotated_1097.jpg,.jpg,388143,4b7303670da1882b6a1381aa04c7f158ed23c17821969b7f947a465040450e3c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00040_sheared_499.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00040_sheared_499.jpg,.jpg,365906,5a8ef84cdcbf5590ce26142c82989ca1fa4f729998ab835b47f1ace26a27fb40
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00040_shifted_668.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00040_shifted_668.jpg,.jpg,390618,7cc65bbd0a473191b3cfa0ee86eac2db64ee1188242f9d0a58dbfbf6ff0804ce
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00040_zoomed_1821.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00040_zoomed_1821.jpg,.jpg,512963,223a946fa19636d90e69732e73c8655224dd0559b212cad1192ba8edbc0bdc62
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00040_zoomed_359.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00040_zoomed_359.jpg,.jpg,420127,e29d6dc22193c671cf9fbc86e8a39459b212decb50234697a2c3caf3bc2ce668
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00041_bright_1524.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00041_bright_1524.jpg,.jpg,330171,6e13116e6320ca4e999afb64588fad16673efd1e210f869206c9093ac630ede7
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00041_flipped_1817.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00041_flipped_1817.jpg,.jpg,418928,1d697952c69a5918670007d0eb63d0842d52a16fc2f91fb55570a2b27700b7ec
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00041_rotated_1081.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00041_rotated_1081.jpg,.jpg,412481,6ca559abc5dddfac63fd38adbbdca21324c6c75e27c3d7444258c2fdd7039b2c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00041_sheared_519.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00041_sheared_519.jpg,.jpg,373603,b4574942826edab74368f98d4e4c608cd708615c2d204a78c6e3ffc42b43bbe1
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00041_zoomed_1693.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00041_zoomed_1693.jpg,.jpg,684928,b4a721809ec104ef672a3686e353f197e72ef6bf57654053bccc54c2ddd3fe1c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00042_rotated_681.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00042_rotated_681.jpg,.jpg,383108,ee7d6a858d070dfc0fff1dfe16f33b4b7efaeb0f5fa88a99bb41498f8cfb9d4e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00042_zoomed_1701.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00042_zoomed_1701.jpg,.jpg,537677,61728739d0959be3212bdcfe12a58dabe346d34059cacda017eaa63ea6f87826
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00043_flipped_134.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00043_flipped_134.jpg,.jpg,421702,7b1e9fca9a3a465384e9c46b70f773919dd17eec2c4d3e326359a10287debb4a
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00043_flipped_757.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00043_flipped_757.jpg,.jpg,421702,7b1e9fca9a3a465384e9c46b70f773919dd17eec2c4d3e326359a10287debb4a
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00043_shifted_387.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00043_shifted_387.jpg,.jpg,410147,09933eab870141bdc16c7c24a83e8cf3c56930ae433ab8d553093df1f6300ea6
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00044_flipped_22.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00044_flipped_22.jpg,.jpg,427974,015599fd22b19224aadefe0c11c5eb276270810819e8b27a2ef4f4836a5a774e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00044_rotated_12.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00044_rotated_12.jpg,.jpg,422335,f4369c5346c375a6aea9617cbca49ee450ba177662a03a7ff73a1a717935405a
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00045_flipped_1793.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00045_flipped_1793.jpg,.jpg,419881,b0ea722e406767981776e9298568b3669c70f32117b6d29b99341ebd55769b01
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00045_sheared_1332.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00045_sheared_1332.jpg,.jpg,345730,c6a6b8fe27977dc9560c14466a7cbaf40d937125627cb964ba77e8fddf8cb71b
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00046_flipped_1436.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00046_flipped_1436.jpg,.jpg,383763,7a3555ddf38a10a3e616b5c6a881eb4d2288015c30f2bf0a1215a639f88fc4ef
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00046_flipped_877.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00046_flipped_877.jpg,.jpg,383763,7a3555ddf38a10a3e616b5c6a881eb4d2288015c30f2bf0a1215a639f88fc4ef
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00046_rotated_855.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00046_rotated_855.jpg,.jpg,378398,321e4ea9574dc5cbbfcb0ef3226127f7f6c094e9b333cb6bf8f1eba2e6fadc69
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00046_shifted_1574.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00046_shifted_1574.jpg,.jpg,373215,de28518b88c2e297b86531c055f3ed7d8851776e6cfda8b29ca2a2f7f29aa4a3
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00046_zoomed_504.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00046_zoomed_504.jpg,.jpg,744584,5097f518b18ef7e1edb73f0bc9c26a3972b0fd92fa7f92511430f07697ae793f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00058_sheared_1489.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00058_sheared_1489.jpg,.jpg,237151,6d7f564d1a5203ea6b7b4a1006e3a1bd84e24c6d05ef88a5b150475ee4299a26
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00058_sheared_1834.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00058_sheared_1834.jpg,.jpg,254101,88e0b0a1004150cdb2ecb1174bffd8a35a56e1edcf1b8e51e7c5230690cb0df4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00058_zoomed_279.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00058_zoomed_279.jpg,.jpg,356711,6046c0c51f6f1aabfaf573f08b8b74bf3fb455abd71a3de59ce2e7295b915bdb
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00058_zoomed_61.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00058_zoomed_61.jpg,.jpg,521256,50749e2d5ff18e0de1b65b759b926e644559491c6179d592f74377cc261cc3b5
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_flipped_1207.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_flipped_1207.jpg,.jpg,262848,162e389243e85cc275a9d96791a488f139151ed53251337e2ff2feb754ac72a0
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_flipped_520.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_flipped_520.jpg,.jpg,262848,162e389243e85cc275a9d96791a488f139151ed53251337e2ff2feb754ac72a0
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_rotated_1579.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_rotated_1579.jpg,.jpg,258872,63c99b290c8ed3111e1b3976294612633bfdf265ac1e40329e1100f58c05f103
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_rotated_479.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_rotated_479.jpg,.jpg,258872,63c99b290c8ed3111e1b3976294612633bfdf265ac1e40329e1100f58c05f103
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_rotated_898.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_rotated_898.jpg,.jpg,258872,63c99b290c8ed3111e1b3976294612633bfdf265ac1e40329e1100f58c05f103
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00059_shifted_1202.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00059_shifted_1202.jpg,.jpg,263726,a0a54f69e9bbe7e1ddcb938875f579ac5b83de3c4c6b5417f6d42aedf3250e2e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_bright_1975.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_bright_1975.jpg,.jpg,275644,2fea908d5f6c9ee052306a7db9cd7d6ebd2b7a7718775a7e457f12a23ae2bb87
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_bright_1998.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_bright_1998.jpg,.jpg,363085,1fc85b030f8f3e7fd1946d5a35723e7a9c2f992de812bdaed4ac003cf488b31f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_flipped_1438.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_flipped_1438.jpg,.jpg,362580,4864b1c4a9368688c98a417d0bcc6d7eb22659de4c20833d5895c08f73a8c6c6
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_rotated_613.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_rotated_613.jpg,.jpg,356768,1ea610f2a8b73e145e2ccd70c22364b3aae8932e8c4355767c22ca93aeea2d55
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_shifted_1720.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_shifted_1720.jpg,.jpg,353826,2ba2c3bb23d5cf8cb0e01b61ca68489c9511560c16c50148462a12b815681206
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_zoomed_1472.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_zoomed_1472.jpg,.jpg,507405,a693e4c9e1874015d4c0a6c6dad755cd7ca3268edea7fc3606c16c64d48f67a3
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00060_zoomed_751.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00060_zoomed_751.jpg,.jpg,448279,5039b310c0eeef255937c4d65ae2b5d899ddf84c53b4644a996aab409a430106
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00061_rotated_564.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00061_rotated_564.jpg,.jpg,363338,170b56b0d046ee6f44ae6ce845b0ee84d1cf99be924d921cb840c9732bd7cba1
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00061_sheared_1378.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00061_sheared_1378.jpg,.jpg,315471,fad282b1759a7460330e49cb9367ff9bfc076f2189ab311f67302437b7b7bfb9
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00061_zoomed_241.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00061_zoomed_241.jpg,.jpg,510852,5e912b2671b3adf3bcd9380e2689ee8c8aac02ba90f1015c96d4cb094261599f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00061_zoomed_490.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00061_zoomed_490.jpg,.jpg,480133,903ab83a1d45591194992da66e3972af914a7042aee3b7063fad8445e44bff17
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00062_bright_981.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00062_bright_981.jpg,.jpg,374422,5523f5e0786c19f0da22e8b41a60ca0c2d04d0df8eef2629603f95e15431718d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00062_rotated_931.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00062_rotated_931.jpg,.jpg,366346,594e850f0a607ac49f8b9b872f2f2810e3181e234756628d1d0d27fc66453d75
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00062_sheared_1057.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00062_sheared_1057.jpg,.jpg,322375,fa672fc17f0c9a0794c9a9421e02505696936e1a4aabdcb7b83a83c76fe87c2a
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00062_sheared_1825.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00062_sheared_1825.jpg,.jpg,312474,62bb90fdf84510587d5523629f1b723a7e53ba49b65b1af1a51bb819aa5ce79c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00062_zoomed_1277.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00062_zoomed_1277.jpg,.jpg,490387,f06409fde44f297e304db5f237a8d5c9786d23c6ba967e7785fb0c253d573d90
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00063_bright_1195.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00063_bright_1195.jpg,.jpg,294780,80d28ef2d3caa53d4d824bba30d8aac5359fafe812250799869beb871ce3ff08
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00063_rotated_1147.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00063_rotated_1147.jpg,.jpg,313347,37d474a02235650dc16faa007c83a2effec554ef043016d4ce69adfd1093293e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00063_rotated_1804.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00063_rotated_1804.jpg,.jpg,313347,37d474a02235650dc16faa007c83a2effec554ef043016d4ce69adfd1093293e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00063_sheared_1813.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00063_sheared_1813.jpg,.jpg,274072,3f11fd2e7c9497ee367093679aaf6925a47cc2476070b751f3c95277b72b3206
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00063_sheared_632.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00063_sheared_632.jpg,.jpg,284307,b8da1c0b49723fa93cf07239a27326342cb748f35ad4d545cf1e682e0f2470db
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_bright_1485.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_bright_1485.jpg,.jpg,315938,7ad6b6b949e6335d1bf11b0b40e15b345ea99d019527261dcf8058a242d13253
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_flipped_1537.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_flipped_1537.jpg,.jpg,330720,77c0aefc9d429c98a476aa70bfb2f0b61534aaa21737b9e5b48afe659f663d5d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_flipped_166.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_flipped_166.jpg,.jpg,330720,77c0aefc9d429c98a476aa70bfb2f0b61534aaa21737b9e5b48afe659f663d5d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_flipped_611.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_flipped_611.jpg,.jpg,330720,77c0aefc9d429c98a476aa70bfb2f0b61534aaa21737b9e5b48afe659f663d5d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_rotated_1146.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_rotated_1146.jpg,.jpg,325320,d93b2dae4f30d702b63db20512f4c8cfcb3e5d6d9bf39aa954620f587153c532
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_rotated_1370.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_rotated_1370.jpg,.jpg,325320,d93b2dae4f30d702b63db20512f4c8cfcb3e5d6d9bf39aa954620f587153c532
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_rotated_593.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_rotated_593.jpg,.jpg,325320,d93b2dae4f30d702b63db20512f4c8cfcb3e5d6d9bf39aa954620f587153c532
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00064_sheared_1682.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00064_sheared_1682.jpg,.jpg,285505,99bb993db283ab3816fef49c33985a9f58ef8494cf49bb4f5c71f6e3111a1cd6
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_rotated_1625.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_rotated_1625.jpg,.jpg,410205,0adb369686c8d5c27d4e23c94216b3aa5c1676bfe27f67047af999126022d2dc
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_rotated_1950.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_rotated_1950.jpg,.jpg,410205,0adb369686c8d5c27d4e23c94216b3aa5c1676bfe27f67047af999126022d2dc
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_rotated_213.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_rotated_213.jpg,.jpg,410205,0adb369686c8d5c27d4e23c94216b3aa5c1676bfe27f67047af999126022d2dc
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_sheared_1425.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_sheared_1425.jpg,.jpg,384593,d27a6cda21d101fcb1e7226a2daa9ab5370e278c7ba398d8196a822bcf007420
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_shifted_602.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_shifted_602.jpg,.jpg,400950,bf27fed75af35dc147822b1ce5bc1254cb646097ffb7e993d5c3595623189d57
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_shifted_749.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_shifted_749.jpg,.jpg,400950,bf27fed75af35dc147822b1ce5bc1254cb646097ffb7e993d5c3595623189d57
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00065_zoomed_1636.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00065_zoomed_1636.jpg,.jpg,802845,bf3bc55f0f25636138a90432a5ed0c4e0afd442df3b01bfe1203d3262c1cbdfd
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00066_flipped_206.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00066_flipped_206.jpg,.jpg,414128,5bbfb08cad9c838d570602e3a69b47edef09a803550a87966580b43362e5f161
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00066_sheared_1925.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00066_sheared_1925.jpg,.jpg,353229,d90ae33ad0484c4c461eddacb16a03b0adf46320c84466799fdf49109b6b2fbf
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00066_sheared_627.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00066_sheared_627.jpg,.jpg,347657,d91108fd750817414853c45121ec534563a64f7e969eee92a5f19b64e8eab474
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00066_sheared_999.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00066_sheared_999.jpg,.jpg,368781,b387f7d4e9d665d8153c22ee9016646d60cd909d70300fc20de1927da70efe50
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00067_bright_660.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00067_bright_660.jpg,.jpg,271038,840626dd3fe559154d85f7d23f80e26fe783763b8e3ec59cd56ec50ec4c82122
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00067_flipped_34.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00067_flipped_34.jpg,.jpg,275904,afb8cb7d193b349c7ed5e7a8cab1be26d984ad95e561df7ecbddd358c190bd35
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00067_rotated_74.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00067_rotated_74.jpg,.jpg,272296,de63761c748a3b064da1b87589096f89b52fc7945d6e85cec31e7b4abf7f3689
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00067_shifted_1028.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00067_shifted_1028.jpg,.jpg,274551,fe61ba2d633df3ef1f1c79decf8b5ae465670398134b43587fc067b145f3392c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00067_shifted_1719.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00067_shifted_1719.jpg,.jpg,274551,fe61ba2d633df3ef1f1c79decf8b5ae465670398134b43587fc067b145f3392c
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00068_bright_1136.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00068_bright_1136.jpg,.jpg,257856,fcb4141abf500f3af3cdf1440518b7cf21a7e9ddaeb48be323863973e06a37b4
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00068_bright_773.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00068_bright_773.jpg,.jpg,271003,30d9682868d2da61eb768c8ef77c36c9dc4e8b385fc486bcc6ff6ce21d5b8285
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00068_flipped_1562.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00068_flipped_1562.jpg,.jpg,269145,7ea69f0a6716930daa0115c4e6b815a5de4d348512a0ed2d23bcc6c7cea88c0f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00068_shifted_535.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00068_shifted_535.jpg,.jpg,267372,b8d03ca320e0b0d6204e818edb08c0e9cf61bb33d177bcd4c57bae18117061ba
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00069_bright_266.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00069_bright_266.jpg,.jpg,337932,ebb038c4e5326fd4f64c46bf7aa031b0efe9694632d70a0bf368d8378c443428
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00069_bright_97.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00069_bright_97.jpg,.jpg,270128,e3ceb4e493a4cbb81fba6190f9eba0485350cba4c301b0113aeb9334b9c1ce05
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00069_sheared_964.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00069_sheared_964.jpg,.jpg,290952,1b3ebaa3ec1b32075e2d8f20d9c6798e1064ba5e53a5f2206f69c0101fdaf0d3
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00069_shifted_323.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00069_shifted_323.jpg,.jpg,341734,92da4da8d19d7c022271267ee6cbe7c0b71bc686fb0c5b1f540685c499ff83ce
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00069_zoomed_1638.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00069_zoomed_1638.jpg,.jpg,595317,b56028f3c0cd95ff113cdd013518f4a78a27485c31f3ba9f917a5204143b056e
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00070_sheared_723.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00070_sheared_723.jpg,.jpg,300726,f69b57aad7df3fde66139213d8012931131418a0f08e098592ae08cfa6226513
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00070_shifted_1212.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00070_shifted_1212.jpg,.jpg,337206,b7aa61db4df2240c2b59baec076bc4f3b8a77fc7d0c07b0178214c9d046b63e1
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00070_zoomed_95.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00070_zoomed_95.jpg,.jpg,546251,de882065398815c938e05346bdd7b235c0b859d28c5b86db9e1889123e531d3f
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00071_flipped_1401.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00071_flipped_1401.jpg,.jpg,347231,af720cb6ccdca5ddf92926955c3d06568e72d7456bfea815e54ead883d78bc59
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00071_sheared_406.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00071_sheared_406.jpg,.jpg,322929,d163f8d27c11ab85f406b3088f78a4586be1a0b367e77a474489fcfb73bd07aa
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00071_shifted_1157.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00071_shifted_1157.jpg,.jpg,338780,d6152c901fd9d65a4e150175e85a189cfa122c16557118a5c2b1ee8e34b3070d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00071_shifted_76.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00071_shifted_76.jpg,.jpg,338780,d6152c901fd9d65a4e150175e85a189cfa122c16557118a5c2b1ee8e34b3070d
+CrossCheck-v1.0,yellow_leaf/Nutrition Deficiency00072_bright_862.jpg,independent_cross_check_evaluation,yellow_leaf,Nutrition Deficiency00072_bright_862.jpg,.jpg,318390,9b391fe66a536d1bbe4852648a945a42bc8e9a54e4532bb6e795cebf43296f83

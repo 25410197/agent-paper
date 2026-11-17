@@ -1,0 +1,12 @@
+{
+  "dataset_release": "FewShot-v1.0",
+  "dataset_root": "fewshot learning",
+  "total_images": 26,
+  "class_counts": {
+    "leaf_curl": 11,
+    "healthy": 9,
+    "yellow_leaf": 6
+  },
+  "duplicate_hash_rows": 0,
+  "manifest_sha256": "7ee1c32890b18b5e6b1fbeaae36fb0432affc380b4f3ddcb289a93aa89b2aeeb"
+}

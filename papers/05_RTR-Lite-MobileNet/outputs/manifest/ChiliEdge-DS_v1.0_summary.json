@@ -1,0 +1,20 @@
+{
+  "dataset_release": "ChiliEdge-DS-v1.0",
+  "dataset_root": "dataset_smartcrop_plit_300",
+  "total_images": 2461,
+  "split_counts": {
+    "train": 1597,
+    "val": 491,
+    "test": 373
+  },
+  "class_counts": {
+    "yellow_leaf": 523,
+    "leaf_curl": 514,
+    "healthy": 514,
+    "leaf_spot": 503,
+    "anthracnose": 407
+  },
+  "duplicate_hash_rows": 0,
+  "cross_split_duplicate_rows": 0,
+  "manifest_sha256": "4af7c2278e2e47de64db0504dd957673eba956c7b0eda07e96dc88eb3c85d484"
+}
