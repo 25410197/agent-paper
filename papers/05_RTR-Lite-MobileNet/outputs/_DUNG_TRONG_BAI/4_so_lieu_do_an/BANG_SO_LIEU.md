@@ -1,14 +1,14 @@
 # Bảng nào trong đồ án lấy số liệu từ file nào
 
-Đối chiếu với `1_ban_nop/25410197_Tô Minh Hải.docx` ngày 21/11/2026. Đường dẫn tính từ thư mục này.
+Đối chiếu với `1_ban_nop/25410197_25410316_Tô Minh Hải_Nguyễn Hoài Tiến.docx` (cập nhật ngày 06/12/2026). Đường dẫn tính từ thư mục này.
 
 | Bảng | Nội dung | File số liệu |
 |---|---|---|
 | 3.1 | Phân bố lớp (test = 373 ảnh) | `c2_danh_gia_xai/c14_class_distribution.csv` |
 | 3.2 | Siêu tham số Tiny Transformer | Không có file số liệu, lấy từ cấu hình mô hình (`5_ma_nguon`) |
-| 4.1 | Cấu hình huấn luyện | Không có file số liệu, lấy từ `C14_1_Train.ipynb` |
+| 4.1 | Cấu hình huấn luyện | Không có file số liệu, lấy từ `5_ma_nguon/01_Model_DeXuat/notebooks/C14_1_Train.ipynb` |
 | 4.2 | Thay đổi khi thích nghi baseline | Không có file số liệu (bảng mô tả) |
-| 4.3 | Độ chính xác S1/S2, F1, số tham số | `c1_huan_luyen/c14_results.csv`; khoảng tin cậy và các bộ suy giảm ở `c2_danh_gia_xai/c14_bench_results.csv` |
+| 4.3 | Độ chính xác S1/S2, F1, số tham số | ChiliEdgeNet: `c1_huan_luyen/c14_results.csv` (khoảng tin cậy ở `c2_danh_gia_xai/c14_bench_results.csv`). 16 baseline: `baseline/*_results_summary.xlsx`; bảng tổng hợp đã đối chiếu ở `baseline/bang_4.3_tong_hop.csv` (xem lưu ý 4) |
 | 4.4 | Ablation kiến trúc | `c3_ablation_nen/c14_ablation_results.csv` |
 | 4.5 | McNemar hai phép cắt | `c3_ablation_nen/c14_ablation_mcnemar.csv` |
 | 4.6 | Bỏ Triplet Attention / RES_Block | `c3_ablation_nen/c14_cnn_blocks_removal_mcnemar.csv` |
@@ -31,3 +31,4 @@
    Bỏ dòng thuộc `leaf_curl` thì ra đúng con số trong bài: Gemini đúng 293/373 = 78,55%, trung vị 2.123 ms.
    File `full_test_summary...json` trong `5_ma_nguon/04_XAI_Gemini` là lần chạy cũ hơn (370 ảnh, 78,38%), không phải nguồn của bảng.
 3. Không có bảng nào lấy số liệu từ `results/final/`. Đó là lần chạy cũ, với mô hình còn 671.432 tham số.
+4. **Bảng 4.3, baseline:** số liệu của 16 baseline lấy từ file `results_summary.xlsx` trong các thư mục phục dựng `papers/01_MetaEnsemble` … `papers/15_ViT` (InceptionV3 + SVM nằm trong `14_VGG19`; ResNet-50, EfficientNetB0, AlexNet nằm trong `11_...`). Cả 4 cột (accuracy baseline, accuracy augmented, F1 augmented, số tham số) đều khớp với bài. **Riêng RTR_Lite_MobileNet [7] không có file kết quả:** notebook `RTR_Lite_MobileNet_Experiment.ipynb` đã bị xóa output, nên các số 97,32 / 98,12 / 0,9821 / 1.032.568 hiện chỉ còn trong văn bản bài viết.

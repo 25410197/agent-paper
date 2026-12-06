@@ -1,6 +1,6 @@
 # Bảng nào trong đồ án lấy số liệu từ file nào
 
-Đối chiếu với bản nộp `25410197_Tô Minh Hải.docx` ngày 21/11/2026. Đường dẫn tính từ thư mục `05_SoLieu/` này.
+Đối chiếu với bản nộp `25410197_25410316_Tô Minh Hải_Nguyễn Hoài Tiến.docx` (cập nhật ngày 06/12/2026). Đường dẫn tính từ thư mục `05_SoLieu/` này.
 
 | Bảng | Nội dung | File số liệu |
 |---|---|---|
