@@ -1,0 +1,16 @@
+contrast,before,after_removal,set,delta_after_minus_before_pp,b_before_right_after_wrong,c_before_wrong_after_right,p_mcnemar
+tf_block -> current_without_both,tf_block,baseline,clean,-0.2680965147453085,1,0,1.0
+tf_block -> current_without_both,tf_block,baseline,blur2,1.6085790884718398,12,18,0.36159460805356514
+tf_block -> current_without_both,tf_block,baseline,dark,0.536193029490617,1,3,0.625
+no_residual -> current_without_both,no_residual,baseline,clean,2.4128686327077764,1,10,0.01171875
+no_residual -> current_without_both,no_residual,baseline,blur2,2.9490616621983823,11,22,0.08014331245794892
+no_residual -> current_without_both,no_residual,baseline,dark,2.9490616621983934,1,12,0.00341796875
+with_both -> current_without_both,with_both,baseline,clean,1.3404825737265424,1,6,0.125
+with_both -> current_without_both,with_both,baseline,blur2,1.8766756032171483,10,17,0.24778856337070465
+with_both -> current_without_both,with_both,baseline,dark,0.2680965147453085,1,2,1.0
+triplet_only -> current_without_both,triplet_only,baseline,clean,0.8042895442359255,0,3,0.25
+triplet_only -> current_without_both,triplet_only,baseline,blur2,1.6085790884718398,9,15,0.30745625495910645
+triplet_only -> current_without_both,triplet_only,baseline,dark,0.536193029490617,1,3,0.625
+resblock_only -> current_without_both,resblock_only,baseline,clean,0.0,1,1,1.0
+resblock_only -> current_without_both,resblock_only,baseline,blur2,0.0,5,5,1.0
+resblock_only -> current_without_both,resblock_only,baseline,dark,0.0,2,2,1.0

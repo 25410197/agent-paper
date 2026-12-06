@@ -1,0 +1,11 @@
+CROSS-DATASET ACCURACY: 89.75% | F1-macro: 0.8744 | Recall-macro: 0.8683
+              precision    recall  f1-score   support
+
+     healthy     0.8811    0.9556    0.9168       450
+   leaf_curl     0.9484    0.9758    0.9619       414
+   leaf_spot     0.8112    0.7073    0.7557       164
+ yellow_leaf     0.8941    0.8345    0.8633       435
+
+    accuracy                         0.8975      1463
+   macro avg     0.8837    0.8683    0.8744      1463
+weighted avg     0.8962    0.8975    0.8956      1463

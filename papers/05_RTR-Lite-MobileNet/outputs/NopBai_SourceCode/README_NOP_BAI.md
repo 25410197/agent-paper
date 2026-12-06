@@ -32,11 +32,20 @@ bài. File gốc không bị xoá hay di chuyển, vẫn còn nguyên ở vị t
   (gemini_bbox.py, analyze_full.py, run_full_test.py...), kèm một số kết quả
   mẫu (CSV/JSON/PNG) làm minh chứng.
 
+- **05_SoLieu/** — Số liệu (CSV/NPZ/JSONL) đứng sau các bảng trong đồ án:
+  huấn luyện, đánh giá + XAI, ablation + nén, stress test, cross-dataset/few-shot,
+  phiên demo camera (Bảng 4.11, 6.1) và kết quả so sánh với Gemini (Bảng 5.1).
+  Thư mục `baseline/` chứa kết quả của 16 mô hình baseline trong Bảng 4.3
+  (file `results_summary.xlsx` chép từ các thư mục phục dựng `papers/01–15`).
+  Xem `05_SoLieu/BANG_SO_LIEU.md` để tra bảng nào lấy số liệu từ file nào.
+
 ## Đã loại bỏ khi gom bài (không copy vào đây)
 
 - `.venv/`, `.idea/`, `__pycache__/`, `node_modules/` — rác môi trường ảo, IDE
 - File `.env` chứa API key thật (chỉ giữ `.env.example`)
-- `server.log`, `_c14train_dump.txt`, `full_test_progress__*.jsonl` — log chi tiết không cần thiết
+- `server.log`, `_c14train_dump.txt` — log chi tiết không cần thiết
+  (riêng `full_test_progress__gemini-3.1-flash-lite.jsonl` là nguồn của Bảng 5.1 nên đã được
+  đưa vào `05_SoLieu/so_sanh_gemini/`)
 - `cay-ot-3 copy.ipynb` — bản trùng của `cay-ot-3.ipynb`
 - `best_model_OLD_tiny_cut15.pth.bak`, `tsconfig.tsbuildinfo` — file backup/build cũ
 - `import cv2.docx` — file rác

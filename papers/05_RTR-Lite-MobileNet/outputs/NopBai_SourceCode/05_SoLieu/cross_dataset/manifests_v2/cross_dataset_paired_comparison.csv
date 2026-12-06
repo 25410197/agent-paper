@@ -1,0 +1,2 @@
+query_image_count,both_correct,base_wrong_fewshot_correct,base_correct_fewshot_wrong,both_wrong,accuracy_difference_percentage_points,mcnemar_exact_two_sided_p
+1463,443,870,10,140,58.78332194,1.8298606134307760E-242

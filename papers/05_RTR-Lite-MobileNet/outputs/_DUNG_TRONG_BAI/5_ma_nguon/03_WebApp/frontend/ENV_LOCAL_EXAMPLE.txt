@@ -1,0 +1,2 @@
+# Copy file này thành .env.local rồi chỉnh URL backend nếu cần
+NEXT_PUBLIC_API_URL=http://localhost:8000

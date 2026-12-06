@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .                      # webapp/ (để có cả model/ và backend/)
+      dockerfile: backend/Dockerfile
+    image: rtr-liteformer-backend
+    ports:
+      - "8000:8000"
+    # Checkpoint được bake vào image qua "COPY model" (xem backend/Dockerfile).
+    # Đặt file tại model/best_model.pth TRƯỚC khi build. Đổi checkpoint -> build lại.
+    # GEMINI_API_KEY / GEMINI_MODEL: tạo backend/.env từ backend/.env.example trước khi chạy.
+    env_file:
+      - backend/.env
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Trình duyệt gọi backend qua cổng host -> để localhost:8000
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    image: rtr-liteformer-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
