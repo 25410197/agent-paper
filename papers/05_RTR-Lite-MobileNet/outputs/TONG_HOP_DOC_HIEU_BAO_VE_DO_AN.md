@@ -214,3 +214,84 @@ Demo camera (`realtime_webcam_demo.py`) dùng phím `SPACE` để chụp và d�
 2. Chuẩn bị chạy demo Web App (`03_WebApp/`): tạo `backend/.env` từ `backend/.env.example` và điền `GEMINI_API_KEY` nếu muốn bật giải thích và chat AI (thiếu key thì chẩn đoán + XAI vẫn chạy bình thường). Dùng Docker với lệnh `docker compose up --build` trong `03_WebApp/`, mở `http://localhost:3000` và kiểm tra `http://localhost:8000/health`; hoặc chạy trực tiếp bằng `uvicorn server:app --port 8000` trong `backend/` và `npm run dev` trong `frontend/`. Kiểm tra sẵn 5 ảnh mẫu trong `frontend/public/samples/`.
 3. Chuẩn bị chạy demo webcam (`02_Demo_Camera/`): chạy `python realtime_webcam_demo.py` (kiểm tra sẵn checkpoint `c14_s2_seed44.pth`). Lưu ý đường dẫn `WEBAPP_ROOT` trong file code đang viết `os.path.join(os.path.dirname(HERE), "webapp")` trong khi tên thư mục trong bản nộp là `03_WebApp`, nên nếu chạy trực tiếp từ `NopBai_SourceCode/` cần sửa `"webapp"` thành `"03_WebApp"` hoặc đặt bản sao thư mục `model/` vào đúng đường dẫn trước khi demo.
 4. Nhớ chính xác 3 cụm số liệu hay bị hỏi chéo: tổng tham số 671.173 (giảm 35% so với 1.032.568 của RTR_Lite_MobileNet; 3 kỹ thuật LLM tiết kiệm 41.856 tham số); accuracy test ChiliEdge-DS trên 373 ảnh ở seed 42 là 98,93% (Aug) và 97,86% (Baseline), F1-macro 0,9897, Wilson 95% [97,28%; 99,58%]; độ trễ 20,24 ms trên CPU Kaggle Xeon (suy luận thuần), 29,70 ms trung vị trên CPU laptop i7-13650HX (tiền xử lý + suy luận) và 2.123 ms trung vị round-trip API Gemini.
+
+
+## 9. Cơ sở lý thuyết thống kê và cách tính trên số liệu đồ án
+
+Trên tập test 373 ảnh, mỗi ảnh tương ứng 0,268 điểm phần trăm, nên chênh lệch 1 đến 3 ảnh có thể là nhiễu của một lần chia dữ liệu. Chương 4 dùng ba công cụ thống kê để phân biệt tín hiệu thật khỏi nhiễu ngẫu nhiên.
+
+### Khoảng tin cậy Wilson 95%
+
+Khoảng Wald chuẩn tính bằng `p̂ ± z√(p̂(1 - p̂)/n)` bị méo và có thể vượt quá 100% khi tỷ lệ quan sát `p̂` nằm sát 0 hoặc 1 (như 98–99% trong đồ án). Khoảng tin cậy Wilson giữ biên nằm gọn trong `[0, 1]` và chính xác hơn ở cỡ mẫu vừa:
+
+```text
+[center - half, center + half]
+center = (p̂ + z² / (2n)) / (1 + z² / n)
+half   = (z / (1 + z² / n)) × √(p̂(1 - p̂)/n + z² / (4n²))
+```
+
+Với độ tin cậy 95% (`z = 1,96`) và `n = 373`:
+- ChiliEdgeNet S2 đạt `369/373 = 98,93%`, khoảng Wilson 95% là `[97,28%; 99,58%]`.
+- RTR_Lite_MobileNet [7] đạt `366/373 = 98,12%`, khoảng Wilson 95% là `[96,18%; 99,09%]`.
+
+Hai khoảng này chồng lấn gần hết, nên mức chênh +0,80 pp (3 ảnh) chỉ là xu hướng quan sát ở seed 42 chứ chưa đủ xác lập ưu thế thống kê về độ chính xác.
+
+### Kiểm định McNemar ghép cặp (exact binomial test)
+
+Khi hai mô hình A và B chấm trên cùng một tập ảnh, hai ô đồng ý (`a`: cả hai đúng; `d`: cả hai sai) không giúp phân biệt hai mô hình. Chỉ hai ô bất đồng mang thông tin: `b` (A đúng, B sai) và `c` (A sai, B đúng). Với `b + c` nhỏ, phép xấp xỉ chi bình phương dễ sai lệch, nên đồ án dùng kiểm định nhị thức chính xác hai phía (`scipy.stats.binomtest`) trên `b` thành công trong `b + c` phép thử với xác suất kỳ vọng `0,5`.
+
+Hai ví dụ tính trực tiếp trên số liệu đồ án:
+1. Bảng 4.5 (tắt skip connection của MobileNetV2 trên ảnh sạch): mô hình đầy đủ đúng 10 ảnh mà biến thể tắt skip connection sai (`b = 10`), ngược lại chỉ 1 ảnh (`c = 1`), tổng bất đồng `n = 11`. Xác suất hai phía bằng `2 × (C(11,0) + C(11,1)) / 2^11 = 2 × (1 + 11) / 2048 = 24 / 2048 = 0,0117`.
+2. Bảng 4.10 (cross-dataset trên 1.463 ảnh query): `b = 870` ảnh chuyển từ sai sang đúng sau few-shot và `c = 10` ảnh theo chiều ngược lại, cho `p = 1,83 × 10^-242`.
+
+### Hiệu chỉnh Holm (Holm-Bonferroni step-down)
+
+Khi thực hiện liên tiếp `m` phép kiểm định McNemar trên cùng một họ so sánh, xác suất xuất hiện ít nhất một kết quả dương tính giả (`p < 0,05` do ngẫu nhiên) tăng lên theo `m`. Hiệu chỉnh Bonferroni chia đều ngưỡng thành `α/m` rất bảo thủ. Phương pháp Holm kiểm soát chặt tỷ lệ sai lầm loại I toàn họ nhưng giữ được lực kiểm định cao hơn theo ba bước:
+
+1. Sắp xếp `m` giá trị `p` thô tăng dần: `p_(1) ≤ p_(2) ≤ ... ≤ p_(m)`.
+2. Tính `p_Holm` điều chỉnh tại hạng `k` (từ `1` đến `m`) theo quy tắc đơn điệu không giảm: `p_Holm(k) = min(1, max(p_Holm(k-1), (m - k + 1) × p_(k)))`, với `p_Holm(0) = 0`.
+3. Bác bỏ giả thuyết không khi `p_Holm(k) < 0,05`. Một khi gặp hạng `k` không đạt ngưỡng, mọi hạng sau đó đều không có ý nghĩa.
+
+Áp dụng ngay trên hai bảng kết quả của đồ án:
+- Bảng 4.5 (`m = 2` phép cắt trực tiếp trên ảnh sạch): phép tắt skip connection có `p_(1) = 0,0117` nên `p_Holm = 2 × 0,0117 = 0,0234 < 0,05` (giữ ý nghĩa thống kê); phép bỏ Tiny Transformer có `p_(2) = 1,0000` nên `p_Holm = 1 × 1,0000 = 1,0000`.
+- Bảng 4.7 (`m = 8` điều kiện suy giảm trong stress test): xếp `p` tăng dần gồm `dark_x020` (`0,001312`), `blur_k09` (`0,080143`), `blur_k07` (`0,133801`), `blur_k05` (`0,289063`), `dark_x080` (`0,5000`), `dark_x040` (`0,6250`), `blur_k03` (`1,0000`), `dark_x060` (`1,0000`). Nhân lần lượt cho 8, 7, 6, 5... ta được `dark_x020` có `p_Holm = 8 × 0,001312 = 0,0105 < 0,05` (duy nhất đạt ý nghĩa), `blur_k09` có `p_Holm = 7 × 0,080143 = 0,5610`, `blur_k07` có `p_Holm = 6 × 0,133801 = 0,8028`, các mức còn lại bằng `1,0000`.
+
+## 10. Giải phẫu chi tiết kiến trúc ChiliEdgeNet và vị trí gắn 3 kỹ thuật XAI trong mã nguồn
+
+### Giải phẫu từng tầng và vị trí cắt MobileNetV2 (`model.py`)
+
+Kiến trúc trong `03_WebApp/model/model.py` khớp từng tầng với bảng `torchinfo` đã lưu trong `CrossDataset_Local.ipynb` (ảnh đầu vào `[1, 3, 224, 224]`, tổng `212,40 M` phép nhân cộng, `2,68 MB` trọng số FP32):
+
+| Thành phần trong `ChiliEdgeNet` | Nguồn / cấu tạo | Kích thước đầu ra | Số tham số | Vai trò trong kiến trúc |
+|---|---|---|---:|---|
+| `first_conv` | `MobileNetV2.features[0]` (`Conv2dNormActivation`) | `[1, 32, 112, 112]` | 928 | Trích đặc trưng cấp thấp, giảm kích thước không gian 2 lần. Trong RTR_Lite_MobileNet [7], đây là vị trí gắn Triplet Attention + `RES_Block`; ChiliEdgeNet bỏ cả hai |
+| `backbone` | `MobileNetV2.features[1:14]` (13 khối `InvertedResidual`) | `[1, 96, 14, 14]` | 541.600 | Gồm `features[1]` (16 kênh, 112×112), `features[2..3]` (24 kênh, 56×56), `features[4..6]` (32 kênh, 28×28), `features[7..10]` (64 kênh, 14×14) và `features[11..13]` (96 kênh, 14×14) |
+| Phần bị cắt bỏ | `MobileNetV2.features[14:19]` | Không dùng | 0 | `features[14]` có stride 2 làm lưới giảm xuống 7×7 và tăng kênh lên 160→320→1280; cắt trước tầng này để giữ lưới 14×14 |
+| `reduce` + `emb_drop` | `Conv2d(96, 128, 1, bias=False)` + `BN` + `GELU` + `flatten(2).transpose(1,2)` + `Dropout(0.1)` | `[1, 196, 128]` | 12.544 | Chiếu 96 kênh về embedding 128 chiều và trải lưới 14×14 thành chuỗi 196 token ảnh |
+| `encoder[0]` (`TinyLLMBlock`) | `RMSNorm` + `GQA(4Q, 2KV, 2D-RoPE)` + residual; `RMSNorm` + `MLP(128→256→128)` + residual | `[1, 196, 128]` | 115.328 | Đặt ngay sau `emb_drop` để mô hình hóa quan hệ toàn cục giữa mọi cặp trong 196 vị trí không gian |
+| `norm` + `mean` + `drop` | `RMSNorm(128)` + `mean(dim=1)` + `Dropout(0.2)` | `[1, 128]` | 128 | Gom 196 token thành 1 vector đại diện duy nhất (không dùng token `CLS`) |
+| `fc` | `Linear(128, 5)` | `[1, 5]` | 645 | Xuất logit 5 lớp bệnh/trạng thái |
+| **Tổng cộng** | | | **671.173** | `928 + 541.600 + 12.544 + 115.328 + 128 + 645 = 671.173` |
+
+Chi tiết 115.328 tham số bên trong khối `TinyLLMBlock` (`encoder[0]`):
+1. Hai lớp `RMSNorm(128)` (`n1`, `n2`): `128 + 128 = 256` tham số (không có bias).
+2. `GroupedQueryAttention` (`49.152` tham số): `q` (`Linear(128, 128, bias=False)` = `16.384`), `k` (`Linear(128, 64, bias=False)` = `8.192`), `v` (`Linear(128, 64, bias=False)` = `8.192`), `o` (`Linear(128, 128, bias=False)` = `16.384`). Khi forward, `q` và `k` được xoay theo `2D-RoPE` trục (`base = 100.0`, lưu trong buffer `rcy, rsy, rcx, rsx`), sau đó `k` và `v` được `repeat_interleave(2, dim=1)` từ 2 head lên 4 head trước khi nhân `q @ k^T`.
+3. Mạng `MLP` (`65.920` tham số): `Linear(128, 256)` (`128 × 256 + 256 = 33.024`) + `GELU` + `Dropout(0.1)` + `Linear(256, 128)` (`256 × 128 + 128 = 32.896`) + `Dropout(0.1)`.
+
+### Vị trí gắn và cơ chế hoạt động của 3 biện pháp XAI (`xai.py`, `C14_2_Eval_XAI.ipynb`, `xai_boxutils.py`)
+
+Cả ba kỹ thuật XAI đều dùng chung một tensor đầu vào `x` kích thước `(1, 3, 224, 224)` đã chuẩn hóa ImageNet, nhưng gắn vào những điểm khác nhau của `ChiliEdgeNet` để nhìn ra vùng bệnh:
+
+| Kỹ thuật XAI | Vị trí gắn vào `ChiliEdgeNet` | Kiểu lan truyền | Cơ chế tìm vùng bệnh | Bản đồ gốc |
+|---|---|---|---|---|
+| Attention Rollout | Gắn `register_forward_pre_hook` trực tiếp vào `model.encoder[0].attn` (`GroupedQueryAttention`) | Chỉ forward | Đọc ma trận tương tác cặp giữa 196 token ở lớp chú ý của Tiny Transformer | Lưới `14×14` nội suy bilinear lên `224×224` |
+| Gradient SHAP | Bọc toàn bộ `model` từ ảnh vào `x` tới logit mục tiêu ở `model.fc` | Forward + Backward | Tính kỳ vọng gradient theo đường nối giữa ảnh thật và baseline 0/1 | Cấp pixel `224×224` |
+| Occlusion Sensitivity | Bọc toàn bộ `model` như hộp đen (không hook, không gradient) | Chỉ forward nhiều lần | Che từng ô `32×32` trên ảnh `x` và đo mức sụt xác suất lớp đích | Cấp vùng `224×224` |
+
+Cách từng hàm vận hành trong `03_WebApp/backend/xai.py`:
+
+1. `attention_rollout(model, x, img_rgb)`: đăng ký `forward_pre_hook` trên mỗi khối trong `model.encoder` (cụ thể là `blk.attn`). Khi `model(x)` chạy qua `encoder[0].attn`, hook chặn đầu vào `xin` `(1, 196, 128)` (đã qua `blk.n1`), tự chiếu `module.q(xin)` và `module.k(xin)`, áp `apply_rope2d`, lặp `k` từ 2 lên 4 head, tính ma trận attention `a = softmax((q @ k^T) * scale)` rồi lấy trung bình theo 4 head thành `(196, 196)`. Sau đó cộng ma trận đơn vị `I` (đại diện nhánh residual), chuẩn hóa từng hàng và nhân dồn `R = a0 @ R`. Vì ChiliEdgeNet không có token `CLS` mà dùng `mean(dim=1)` ở đầu ra, hàm lấy trung bình theo cột `R.mean(0)` để biết mỗi token trong 196 vị trí nhận tổng lượng chú ý bao nhiêu, reshape về `14×14`, chuẩn hóa `[0, 1]` và phóng lên `224×224` bằng nội suy `BILINEAR`.
+2. `gradient_shap(model, x, target_idx, img_rgb)`: dùng `GradientShap(model)` của Captum với `target=target_idx` (lớp top-1 ở `model.fc`), tạo phân phối baseline gồm 2 tensor hằng `0` và `1` (tương ứng nền đen và nền trắng trong không gian đã chuẩn hóa), lấy `n_samples=20` mẫu nhiễu Gaussian `stdevs=0.1` và lan truyền ngược gradient từ `model.fc` xuyên qua cả `TinyLLMBlock` lẫn `MobileNetV2` về ảnh đầu vào `x`. Cường độ đóng góp tại từng pixel được lấy bằng `attr.abs().sum(1)[0]` (cộng trị tuyệt đối qua 3 kênh RGB) rồi chuẩn hóa `[0, 1]`.
+3. `occlusion(model, x, target_idx, img_rgb)`: dùng `Occlusion(model)` của Captum mà không chạm vào bất kỳ lớp bên trong nào của mạng. Hàm trượt cửa sổ che màu 0 (`baselines=0`) kích thước `(3, 32, 32)` với bước trượt `(3, 16, 16)` qua ảnh `(1, 3, 224, 224)` (tổng 169 vị trí che), chạy forward qua toàn bộ mạng ở mỗi vị trí để đo mức thay đổi điểm dự đoán ở `model.fc`, rồi cộng trị tuyệt đối qua 3 kênh màu thành bản đồ vùng `224×224`.
+
+Trên Web App, hàm `consensus_map(maps, img_rgb)` tính trung bình các bản đồ nhiệt đã chuẩn hóa `[0, 1]` và đo độ đồng thuận (`agreement`, thang `0–100%`) bằng trung bình hệ số tương quan Pearson từng cặp giữa các bản đồ. Hàm `describe_focus_region(cam_map)` tính tâm trọng số `(cx, cy)` quy về lưới 3×3 vùng (ví dụ `"trung tâm ảnh"`, `"phía trên-trái của ảnh"`) và tính tỷ trọng khối lượng nằm trong top 10% pixel cao nhất (`> 0,5` là tập trung cao, `> 0,3` là trung bình, còn lại là thấp) để gửi sang Gemini API dưới dạng văn bản.
