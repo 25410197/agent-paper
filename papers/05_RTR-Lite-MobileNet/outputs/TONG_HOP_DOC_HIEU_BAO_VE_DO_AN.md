@@ -97,6 +97,19 @@ Trên ChiliEdge-DS, ChiliEdgeNet đạt 97,86% ở kịch bản baseline (không
 
 Khi đọc Bảng 4.3 cần nhớ 4 kiến trúc có đầu ra khác bài toán gốc (đã tổng hợp ở Bảng 4.2): PDLC-ViT bỏ nhánh segmentation, LDI-NET thay bộ giải mã đa nhãn, InceptionV3 + SVM thêm StandardScaler và PCA 95%, Meta-Ensemble chỉnh đầu ra 5 lớp và patch embedding. Hai lựa chọn RTR_Lite_MobileNet làm baseline chính và InceptionV3 + SVM làm đại diện cho Sujatha et al. (2025) được chọn sau khi xem kết quả test, nên đồ án xem đây là phân tích khám phá chứ không xếp hạng thống kê tuyệt đối.
 
+### Đối chứng bổ sung 5 seed (`[42, 1, 2, 3, 4]`) với RTR_Lite_MobileNet
+
+Để kiểm tra độ ổn định ngoài lần chạy seed 42, nhóm đã chạy bổ sung 5 seed `[42, 1, 2, 3, 4]` cho hai mô hình trên cùng bộ ChiliEdge-DS (`chili_multiseed_summary.csv` và `orig_multiseed_summary.csv`, độ lệch chuẩn tính với `ddof = 1`):
+
+| Kịch bản | Mô hình | Tham số | Accuracy (`mean ± std`, min–max) | Macro-F1 (`mean ± std`) | Chênh lệch ghép cặp (`Chili − RTR`) |
+|---|---|---:|---|---|---|
+| S1 (Baseline) | ChiliEdgeNet | 671.173 | 98,93 ± 0,19% (98,66–99,20%) | 0,9897 ± 0,0018 | +0,59 ± 0,29 pp (`t = 4,491`, `p = 0,0109`; cao hơn cả 5/5 seed) |
+| S1 (Baseline) | RTR_Lite_MobileNet | 1.032.568 | 98,34 ± 0,22% (98,12–98,66%) | 0,9839 ± 0,0020 | |
+| S2 (Augmented) | ChiliEdgeNet | 671.173 | 98,93 ± 0,33% (98,39–99,20%) | 0,9896 ± 0,0033 | +0,16 ± 0,56 pp (`t = 0,647`, `p = 0,5529`) |
+| S2 (Augmented) | RTR_Lite_MobileNet | 1.032.568 | 98,77 ± 0,45% (98,39–99,46%) | 0,9882 ± 0,0043 | |
+
+Kết quả 5 seed cho thấy ChiliEdgeNet giữ accuracy trung bình ở mức 98,93% với độ lệch chuẩn thấp hơn RTR_Lite_MobileNet ở cả hai kịch bản, đồng thời giảm 35% số tham số.
+
 ### Ablation cấp khối, stress test và ablation kỹ thuật LLM
 
 Mọi biến thể đều huấn luyện lại từ đầu ở seed 42 và kiểm định ghép cặp từng ảnh bằng McNemar exact binomial test, hiệu chỉnh nhiều giả thuyết theo Holm-Bonferroni (`pHolm < 0,05`).
@@ -182,7 +195,7 @@ Phiên đo ngày 03/08/2026 trên CPU Intel Core i7-13650HX (checkpoint `c14_s2_
 ## 7. Bộ câu hỏi phản biện thường gặp và hướng trả lời
 
 ### Câu 1: Tại sao toàn bộ thí nghiệm chính và ablation chỉ chạy 1 seed (seed 42) mà không báo cáo trung bình và độ lệch chuẩn qua nhiều seed?
-Do giới hạn tài nguyên tính toán và thời gian khi phải huấn luyện lại 17 baseline ở 2 kịch bản cùng toàn bộ biến thể ablation và stress test. Đồ án ghi rõ đây là kết quả một seed, không xem là bằng chứng ổn định qua nhiều lần khởi tạo, dùng kiểm định McNemar ghép cặp có hiệu chỉnh Holm trên 373 ảnh test và đưa thí nghiệm đa seed vào mục 1 của Hướng phát triển (Chương 7).
+Trong báo cáo nộp, các bảng 17 baseline và ablation chạy cố định ở seed 42 do giới hạn tài nguyên khi phải huấn luyện lại nhiều kiến trúc và biến thể, đi kèm kiểm định McNemar có hiệu chỉnh Holm trên 373 ảnh test. Để kiểm chứng thêm độ ổn định khi bảo vệ, nhóm đã chạy đối chứng 5 seed `[42, 1, 2, 3, 4]` giữa ChiliEdgeNet và mô hình nền tảng RTR_Lite_MobileNet: ở kịch bản S1 ChiliEdgeNet đạt 98,93 ± 0,19% (cao hơn mức 98,34 ± 0,22% của RTR_Lite_MobileNet trên cả 5/5 seed, `p = 0,0109`), còn ở kịch bản S2 ChiliEdgeNet đạt 98,93 ± 0,33% so với 98,77 ± 0,45% (`p = 0,5529`). Với phần ablation, việc mở rộng chạy đa seed vẫn được giữ ở mục 1 của Hướng phát triển (Chương 7).
 
 ### Câu 2: Chênh lệch với RTR_Lite_MobileNet [7] chỉ là 0,80 pp (3 ảnh trên 373 ảnh) và khoảng Wilson chồng lấn, vậy có đủ kết luận ChiliEdgeNet chính xác hơn không?
 Không. Mức +0,80 pp chỉ là xu hướng ở seed 42 vì hai khoảng Wilson 95% (`[97,28%; 99,58%]` và `[96,18%; 99,09%]`) chồng lấn nhau, và RTR_Lite_MobileNet được chọn làm baseline chính sau khi đã thấy kết quả test. Đóng góp chắc chắn về kiến trúc là giảm khoảng 35% số tham số (671.173 so với 1.032.568), con số này không phụ thuộc nhiễu tập test.
