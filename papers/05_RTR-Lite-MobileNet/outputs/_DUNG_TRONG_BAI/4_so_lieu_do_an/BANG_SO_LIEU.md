@@ -9,6 +9,7 @@
 | 4.1 | Cấu hình huấn luyện | Không có file số liệu, lấy từ `5_ma_nguon/01_Model_DeXuat/notebooks/C14_1_Train.ipynb` |
 | 4.2 | Thay đổi khi thích nghi baseline | Không có file số liệu (bảng mô tả) |
 | 4.3 | Độ chính xác S1/S2, F1, số tham số | ChiliEdgeNet: `c1_huan_luyen/c14_results.csv` (khoảng tin cậy ở `c2_danh_gia_xai/c14_bench_results.csv`). 16 baseline: `baseline/*_results_summary.xlsx`; bảng tổng hợp đã đối chiếu ở `baseline/bang_4.3_tong_hop.csv` (xem lưu ý 4) |
+| 4.3b | Đối chứng 5 seed `[42, 1, 2, 3, 4]` ChiliEdgeNet vs RTR_Lite_MobileNet | `multiseed/chili_multiseed_summary.csv`, `multiseed/orig_multiseed_summary.csv` |
 | 4.4 | Ablation kiến trúc | `c3_ablation_nen/c14_ablation_results.csv` |
 | 4.5 | McNemar hai phép cắt | `c3_ablation_nen/c14_ablation_mcnemar.csv` |
 | 4.6 | Bỏ Triplet Attention / RES_Block | `c3_ablation_nen/c14_cnn_blocks_removal_mcnemar.csv` |
