@@ -1,0 +1,43 @@
+Chương này tổng hợp các giới hạn của đồ án, từ dữ liệu, phương pháp đánh giá đến phần cứng dùng để đo độ trễ (mục 7.1), và các hướng phát triển tương ứng (mục 7.2).
+
+Năng lực phân giải thống kê của tập test. Với 373 ảnh, một ảnh trị giá 0,27 điểm phần trăm, và mô hình đề xuất sai trên 4 ảnh. Chênh lệch 0,80 điểm phần trăm (3 ảnh) so với kiến trúc nền tảng [7] ở Bảng 4.3 nằm trong dải nhiễu của một lần chia dữ liệu duy nhất: khoảng tin cậy Wilson 95% của ChiliEdgeNet [97,28; 99,58] chồng lấn với khoảng [96,18; 99,09] của kiến trúc nền tảng. Phép đối chứng bổ sung qua 5 seed [42, 1, 2, 3, 4] (Bảng 4.3b) xác nhận độ ổn định của ChiliEdgeNet (98,93 ± 0,33% ở S2 và 98,93 ± 0,19% ở S1), nhưng RTR_Lite_MobileNet [7] được chọn làm baseline chính sau khi xem xét kết quả test của cả nhóm baseline nên phép so sánh này mang tính khám phá, không phải một đánh giá test độc lập. Để thiết lập một xếp hạng dứt khoát cần lựa chọn qua validation rồi một lần đánh giá test duy nhất, nhiều seed, và/hoặc một kiểm định McNemar trực tiếp giữa hai tập dự đoán.
+
+Số lần chạy và năng lực thống kê. Ngoài phép đối chứng 5 seed giữa ChiliEdgeNet và RTR_Lite_MobileNet ở mục 4.2 (Bảng 4.3b), toàn bộ phần ablation và 16 baseline còn lại vẫn đến từ một lần chạy seed 42. Chỉ hai kết quả ablation còn ý nghĩa sau hiệu chỉnh Holm: tác động của kết nối tắt trên ảnh sạch và ưu thế của khối Tiny Transformer ở mức giảm sáng 0,2 (mục 4.3, 4.4). Các chênh lệch còn lại, kể cả ba phép so sánh Triplet/RES_Block, mới dừng ở mức xu hướng và cần được xác nhận qua nhiều lần chạy.
+
+Ảnh gần trùng giữa các tập. Bộ dữ liệu không có ảnh trùng hoàn toàn, nhưng có những mẫu lá, quả được chụp nhiều lần liên tiếp và các ảnh đó rơi vào hai tập khác nhau (mục 3.1). Bỏ các ảnh test liên quan chỉ làm độ chính xác đổi từ 98,93% xuống 98,88%. Mô hình vẫn được huấn luyện trên tập train gốc, nên kết quả hiện tại có thể còn hơi lạc quan.
+
+Phạm vi của stress test. Thí nghiệm chỉ khảo sát bốn mức nhòe Gaussian và bốn hệ số giảm sáng tổng hợp từ chính tập test. Thiết kế này chưa bao phủ nhiễu mức cảm biến (sensor noise), nén JPEG, nhòe chuyển động (motion blur), hay ảnh thực chụp dưới điều kiện thiếu sáng thật; kết quả không nên được suy rộng cho mọi điều kiện chụp.
+
+Khoảng cách miền và phạm vi của đánh giá few-shot. Đánh giá chỉ dùng bốn nhãn của bộ dữ liệu Mendeley Data có tương ứng trực tiếp với healthy, leaf_curl, leaf_spot và yellow_leaf; không đánh giá anthracnose và loại trừ hai nhãn nguồn mà mô hình không hỗ trợ. Trên tập truy vấn sạch 1.463 ảnh, với giao bằng không giữa tập hỗ trợ và tập truy vấn (xác nhận bằng băm), độ chính xác đạt 30,96% ở checkpoint gốc và 89,75% sau thích nghi few-shot. Cả hai checkpoint đều huấn luyện với seed 42, cùng kiến trúc, cùng siêu tham số cơ sở; nhật ký thực thi và tệp cấu hình đầy đủ của lần thích nghi few-shot chưa được lưu kèm, nên người đọc chưa kiểm chứng độc lập lại được cấu hình huấn luyện của checkpoint này. Vì chỉ dùng một bộ dữ liệu ngoài miền và một tập hỗ trợ cố định, cải thiện này chưa chứng minh giao thức few-shot tổng quát hóa được sang các nguồn dữ liệu khác hay các phương pháp chọn tập hỗ trợ khác.
+
+Phần cứng. Con số 20,24 ms/ảnh được đo trên CPU máy ảo Kaggle hạng máy chủ, không phải phần cứng biên. INT8 và FP16 trong lần chạy hiện tại giảm được dung lượng lưu trữ nhưng chưa cho thấy tăng tốc độ suy luận (xem thêm khảo sát mở rộng ở mục 4.8); việc đối chuẩn trên điện thoại hoặc máy tính nhúng với backend triển khai thật vẫn còn cần thiết.
+
+Ứng dụng web và phần diễn giải. Backend chưa xử lý riêng trường hợp tệp hỏng, chưa có xác thực và mỗi lúc chỉ chạy được một yêu cầu suy luận. Hai ngưỡng cảnh báo 0,60 và 0,45 chọn theo kinh nghiệm và bỏ sót 3 trong 4 ảnh sai trên tập test. Chất lượng đoạn diễn giải do Gemini sinh ra chưa được đánh giá.
+
+Từ các hạn chế trên, đồ án này đề xuất sáu hướng phát triển tiếp theo:
+
+1. Lặp lại thực nghiệm trên nhiều seed để các kết luận ablation ở Chương 4 có thể được xác nhận chắc chắn hơn thay vì dừng ở mức quan sát định hướng thiết kế từ một lần chạy.
+
+2. Chia lại dữ liệu theo từng mẫu lá, quả thay vì theo từng ảnh, để các ảnh chụp liên tiếp cùng một mẫu luôn nằm trong cùng một tập, rồi huấn luyện và đánh giá lại.
+
+3. Mở rộng stress test sang các suy giảm thu nhận ảnh thật: nhiễu mức cảm biến, nén JPEG, nhòe chuyển động, và ảnh chụp thật dưới điều kiện thiếu sáng, thay vì chỉ dựa trên suy giảm tổng hợp.
+
+4. Đo độ trễ và bộ nhớ trên phần cứng biên vật lý (điện thoại thông minh, board nhúng như Raspberry Pi hoặc Jetson Nano) với một backend lượng tử hóa triển khai thật, thay vì chỉ đo trên CPU/GPU máy chủ ảo.
+
+5. Mở rộng đánh giá chuyển miền sang nhiều bộ dữ liệu độc lập hơn và nhiều phương pháp chọn tập hỗ trợ few-shot khác nhau, đồng thời bổ sung ảnh nền tự nhiên (ngoài đồng ruộng) để định lượng đầy đủ hơn khoảng cách miền với điều kiện thu thập có kiểm soát của ChiliEdge-DS.
+
+6. Hoàn thiện ứng dụng: trả thông báo rõ ràng khi tệp hỏng, xử lý nhiều yêu cầu cùng lúc, hiệu chuẩn ngưỡng cảnh báo trên tập val và thử với người dùng thật. Phần diễn giải của Gemini cần được chuyên gia nông học chấm trên một tập ảnh cố định theo ba tiêu chí: khớp với nhãn và xác suất của mô hình, đúng về triệu chứng, và an toàn trong khuyến nghị xử lý.
+
+Đồ án đề xuất ChiliEdgeNet, một mô hình lai CNN-Transformer 671.173 tham số, đạt 98,93% độ chính xác (seed 42; trung bình 5 seed 98,93 ± 0,33% ở S2 và 98,93 ± 0,19% ở S1) trên bài toán nhận diện bệnh cây ớt và chạy ngoại tuyến trên CPU. So với kiến trúc nền tảng RTR_Lite_MobileNet [7], hai lợi ích cần được đọc khác nhau: khoản giảm khoảng 35% tham số là một phép đếm chính xác, còn qua 5 seed đối chứng [42, 1, 2, 3, 4], ChiliEdgeNet vượt RTR_Lite_MobileNet ở kịch bản baseline S1 (+0,59 ± 0,29 pp, p = 0,0109); ở kịch bản augmented S2 chưa thấy khác biệt có ý nghĩa, dù ChiliEdgeNet có độ lệch chuẩn thấp hơn (98,93 ± 0,33% so với 98,77 ± 0,45%).
+
+Về phương pháp, đồ án kiểm tra từng thành phần thiết kế bằng ablation huấn luyện lại từ đầu, kiểm định ghép cặp có hiệu chỉnh Holm và một đánh giá chuyển miền trên bộ dữ liệu độc lập. Có bốn kết quả chính:
+
+1. Trên ảnh sạch, kết nối tắt của MobileNetV2 có tác động lớn hơn khối Tiny Transformer. Vô hiệu hóa các kết nối tắt trong xương sống làm giảm 2,41 điểm phần trăm độ chính xác trên ảnh sạch, có ý nghĩa thống kê sau hiệu chỉnh Holm (pHolm = 0,0234). Ngược lại, trên ảnh sạch, việc bỏ khối Tiny Transformer không cho thấy thiệt hại đo được; ưu thế của khối này chỉ xuất hiện và đạt ý nghĩa thống kê ở mức suy giảm ánh sáng nghiêm trọng nhất (giảm sáng ×0,2: +3,75 điểm phần trăm, pHolm = 0,0105). Khối này có vẻ giúp giữ biểu diễn khi ảnh suy giảm mạnh hơn là tăng độ chính xác trên ảnh sạch.
+
+2. Ở lần chạy này, ba kỹ thuật tiết kiệm tham số từ LLM không làm giảm độ chính xác trên ảnh sạch. 2D-RoPE, GQA và RMSNorm lần lượt tiết kiệm 25.088, 16.384 và 384 tham số so với phương án tiêu chuẩn (PE học được, MHA, LayerNorm); trên ảnh sạch, cả ba biến thể tiêu chuẩn không vượt trội đáng kể so với ChiliEdgeNet, và McNemar không cho thấy ý nghĩa thống kê ở bất kỳ so sánh nào (mục 4.5).
+
+3. Hai khối kế thừa Triplet Attention và RES_Block không mang lại lợi ích đo được. Với thiết kế thêm lại kiểu 2×2, không phép so sánh nào liên quan đến Triplet Attention và RES_Block đạt ý nghĩa sau hiệu chỉnh Holm; kết quả ủng hộ việc loại bỏ cả hai khối để giảm độ phức tạp không cần thiết mà không mất độ chính xác đo được, dù không chứng minh các kiến trúc là tương đương.
+
+4. Một tập hỗ trợ nhỏ đủ để cải thiện mạnh kết quả chuyển miền. Trên tập truy vấn liên bộ dữ liệu 1.463 ảnh từ Bangladesh, độ chính xác tăng từ 30,96% lên 89,75% (+58,78 điểm phần trăm) sau khi thích nghi bằng 42 ảnh hỗ trợ, với 870 ảnh chuyển từ sai sang đúng và chỉ 10 ảnh theo chiều ngược lại (p = 1,83 × 10−242). Kết quả này mới có trên bốn lớp được ánh xạ và một bộ dữ liệu ngoài miền.
+
+Điểm cắt xương sống tại features[0:14] giữ được lưới đặc trưng 14×14 (196 token), nên bản đồ Attention Rollout ở Chương 5 mịn gấp bốn lần lưới 7×7; độ mịn này chưa được đối chiếu với vùng triệu chứng ground-truth. Trên năm ảnh minh họa, vùng phản hồi cao của ba kỹ thuật XAI nhìn chung trùng với lá, quả hoặc vùng bệnh. Trên toàn bộ 373 ảnh test, ChiliEdgeNet đạt 98,93% so với 78,55% của Gemini 3.1 Flash Lite chạy zero-shot. Độ trễ ở mức hệ thống thấp hơn khoảng 105 lần, dù đây là so sánh giữa hai cách triển khai (mục 5.2). Mục 4.7 và Chương 6 cho thấy mô hình tích hợp được vào một ứng dụng camera, với độ trễ trung vị dưới 30 ms trên CPU laptop. Các hướng phát triển ở mục 7.2 gồm xác nhận kết quả trên nhiều seed, thử với suy giảm thu nhận ảnh thật, đo trên phần cứng biên vật lý và mở rộng đánh giá chuyển miền.

@@ -1,0 +1,61 @@
+Chương này trình bày phương pháp đề xuất, gồm bộ dữ liệu ChiliEdge-DS do tác giả tự thu thập (mục 3.1), kiến trúc ChiliEdgeNet cùng lý do cho từng lựa chọn thiết kế (mục 3.2), và các độ đo dùng để đánh giá mô hình (mục 3.3).
+
+Toàn bộ công việc của đề tài đi theo quy trình sáu bước ở Hình 3.1: thu thập dữ liệu, tiền xử lý, thiết kế và huấn luyện mô hình, thực nghiệm và đánh giá, diễn giải mô hình bằng XAI, rồi xây dựng ứng dụng web. Kết quả thực nghiệm ở bước 4 có thể quay lại điều chỉnh thiết kế ở bước 3.
+
+ChiliEdge-DS gồm 2.461 ảnh lá và quả ớt thuộc năm lớp: anthracnose (thán thư), healthy (khỏe), leaf_curl (xoăn lá), leaf_spot (đốm lá), yellow_leaf (vàng lá), tự thu thập thực địa tại khu vực Củ Chi, Thành phố Hồ Chí Minh. Dữ liệu được chia một lần theo tỉ lệ xấp xỉ 65:20:15 thành các tập train/val/test gồm 1.597 / 491 / 373 ảnh (Bảng 3.1), và giữ nguyên xuyên suốt toàn bộ đồ án để kết quả phản ánh đúng khả năng tổng quát hóa trên dữ liệu chưa thấy.
+
+Ảnh được chụp trên phông nền trắng bằng camera điện thoại thông minh (không ghi lại model thiết bị cụ thể) để làm nổi bật vùng bệnh, ở độ phân giải gốc khoảng 12.000×9.000 pixel, được cắt quanh mẫu, đệm viền xám để giữ tỉ lệ và lưu dạng JPG ở kích thước 300×300 pixel, rồi resize về 224×224 khi đưa vào mô hình.
+
+Nhãn được gán thủ công dựa trên biểu hiện quan sát bằng mắt: anthracnose thể hiện các vết hoại tử sẫm màu trên bề mặt quả; healthy không có triệu chứng quan sát được rõ ràng; leaf_curl thể hiện lá bị cong hoặc xoắn; leaf_spot thể hiện các đốm tổn thương rời rạc trên bề mặt lá; yellow_leaf thể hiện lá úa vàng trên diện rộng. Đây là các nhãn dựa trên kiểu hình quan sát trực quan, không phải kết quả xác định tác nhân gây bệnh đã được xác nhận bằng xét nghiệm phòng thí nghiệm.
+
+Sau lần gán nhãn đầu, hai thành viên cùng rà soát lại các mẫu khó và các mẫu ở ranh giới giữa hai lớp, nhất là leaf_curl và yellow_leaf, đối chiếu với mô tả triệu chứng ở trên và thống nhất nhãn khi có ý kiến khác nhau. Hai người rà soát cùng nhau nên đồ án không có chỉ số đồng thuận giữa hai người gán nhãn độc lập, và quy trình này chưa có chuyên gia bệnh cây xác nhận.
+
+Ảnh trùng được kiểm tra ở hai mức trên cả 2.461 ảnh. Mức thứ nhất so mã băm SHA-256 của tệp và của dữ liệu pixel: không có cặp ảnh nào trùng hoàn toàn. Mức thứ hai tìm ảnh gần trùng bằng mã băm cảm quan dHash 256 bit. Với khoảng cách Hamming không quá 10 có 5 cặp nằm ở hai tập khác nhau, gồm 2 cặp test–train và 3 cặp val–train; đây là các ảnh chụp cùng một mẫu cách nhau từ vài giây đến hơn một phút. Khi nới ngưỡng lên 20, số cặp khác tập tăng lên 30 và liên quan tới 16 ảnh test, trong đó đã lẫn một số cặp chỉ giống nhau về hình dáng.
+
+Để xem các ảnh này ảnh hưởng tới kết quả bao nhiêu, checkpoint seed 42 (kịch bản augmented) được chấm lại sau khi bỏ chúng khỏi tập test. Độ chính xác là 98,92% (367/371) khi bỏ 2 ảnh ở ngưỡng 10 và 98,88% (353/357) khi bỏ 16 ảnh ở ngưỡng 20, so với 98,93% (369/373) trên toàn tập. Chênh lệch không đáng kể, nhưng phép thử này không thay thế được việc chia lại dữ liệu theo từng mẫu lá, quả; mục 7.1 nêu lại điểm này.
+
+Tỉ lệ giữa lớp lớn nhất và nhỏ nhất là 523/407 = 1,29 (bộ dữ liệu gần cân bằng), nên đồ án không áp dụng class weighting khi huấn luyện, và macro-F1 (mục 3.3) được báo cáo song song với độ chính xác để mỗi lớp đóng góp ngang nhau vào chỉ số tổng hợp, không bị lớp đa số chi phối. Nền trắng là một điều kiện thu thập có kiểm soát, khác với ảnh điện thoại chụp trực tiếp ngoài đồng ruộng với nền lá/đất phức tạp; mục 4.4 đánh giá một phần khoảng cách này thông qua các phép suy giảm áp ở thời điểm kiểm thử, mục 4.6 đánh giá thêm khả năng chuyển miền trên một bộ dữ liệu độc lập, và mục 7.1 nêu rõ phần chưa được đánh giá đầy đủ.
+
+ChiliEdge-DS được công bố công khai trên Google Drive [13].
+
+Triệu chứng xoăn lá và vàng lá trải khắp bề mặt lá, nên mô hình cần nắm được quan hệ giữa các vùng cách xa nhau. CNN làm tốt phần đặc trưng cục bộ (mục 1.2), còn tự chú ý xử lý tốt quan hệ tầm xa (mục 1.3). ChiliEdgeNet vì thế kết hợp một xương sống MobileNetV2 cắt ngắn với một khối Tiny Transformer (Hình 3.3). So với kiến trúc nền tảng [7], ChiliEdgeNet cũng loại bỏ Triplet Attention [28] và khối RES_Block kết hợp ECA với SE; mục 4.3 trình bày bằng chứng ablation cho lựa chọn này.
+
+Khối A mô tả luồng xử lý tổng thể: ảnh 224×224×3 qua xương sống MobileNetV2 đã cắt ngắn (features[0:14]), một tích chập 1×1, 196 token, khối Tiny Transformer, mean pooling và bộ phân loại, kèm kích thước tensor tại từng bước; khối B nêu chi tiết một khối Tiny Transformer, gồm RMSNorm, Grouped-Query Attention với 2D-RoPE trục (4 đầu truy vấn, 2 đầu khóa/giá trị) có kết nối tắt, và một MLP dùng GELU (tỉ lệ mở rộng 2,0) có kết nối tắt.
+
+ChiliEdgeNet dùng MobileNetV2 tiền huấn luyện trên ImageNet, giữ lại các lớp từ features[0] đến features[13]. Với ảnh vào 224×224, xương sống đã cắt cho ra bản đồ đặc trưng kích thước 96×14×14, tương ứng 196 vị trí không gian đưa vào khối Transformer như 196 token ảnh.
+
+Điểm cắt được đặt trước features[14] vì tầng này giảm bản đồ đặc trưng xuống 7×7, tức số token giảm từ 196 còn 49. Ở độ phân giải 7×7, các phép tích chập phía trước đã tích hợp thông tin trên gần như toàn bộ ảnh vào mỗi ô lưới, khiến khối Transformer phía sau gần như không còn quan hệ không gian thật sự nào để học thêm. Điểm cắt cut = 14 được chọn thông qua một phép quét sơ bộ trên các điểm cắt còn giữ được lưới 14×14, và còn mang lại lợi ích trực tiếp cho khả năng diễn giải: bản đồ Attention Rollout ở Chương 5 có 196 vị trí không gian, gấp bốn lần một lưới 7×7.
+
+Luồng xử lý của ChiliEdgeNet gồm các bước sau: ảnh đầu vào đi qua các khối tích chập đầu của MobileNetV2 (features[0:14]); một lớp tích chập 1×1 ánh xạ 96 kênh xuống 128 kênh; BatchNorm, GELU và dropout 0,1; làm phẳng bản đồ đặc trưng thành 196 token ảnh, mỗi token 128 chiều; khối Tiny Transformer; RMSNorm và lấy trung bình theo chiều token (mean pooling) để thu về một vector 128 chiều duy nhất; cuối cùng, dropout 0,2 rồi một lớp tuyến tính dự đoán năm lớp.
+
+Dù ba kỹ thuật dưới đây vay từ LLM, ChiliEdgeNet hoàn toàn là một mô hình thị giác và không chứa thành phần ngôn ngữ nào: không bộ mã hóa văn bản, không tokenizer, không trọng số ngôn ngữ tiền huấn luyện. Mô hình được huấn luyện end-to-end chỉ trên ảnh với hàm mất mát cross-entropy (mục 1.1), như một bộ phân loại thông thường.
+
+Khối Tiny Transformer dùng cấu trúc pre-norm: RMSNorm, tiếp theo là GQA kết hợp với 2D-RoPE trục và một kết nối tắt, tiếp theo là RMSNorm, một MLP dùng GELU, và một kết nối tắt thứ hai. Mô hình dùng số chiều nhúng 128, bốn đầu truy vấn, hai đầu khóa/giá trị, tỉ lệ mở rộng MLP bằng 2, và dropout 0,1.
+
+Ba kỹ thuật tiết kiệm tham số (lý thuyết tại mục 1.4) được áp dụng cụ thể như sau:
+
+• 2D-RoPE trục (mục 1.4.1) xoay vector truy vấn/khóa theo góc phụ thuộc tọa độ hàng/cột trên lưới 14×14, thay thế một bảng positional embedding học được, tiết kiệm 25.088 tham số (196×128).
+
+• GQA (mục 1.4.2) cho bốn đầu truy vấn chia sẻ hai đầu khóa/giá trị, tiết kiệm 16.384 tham số chú ý so với multi-head attention chuẩn bốn đầu khóa/giá trị riêng biệt.
+
+• RMSNorm (mục 1.4.3) bỏ phần trừ trung bình và tham số dịch của LayerNorm, tiết kiệm 384 tham số.
+
+Ba lựa chọn này cộng lại tiết kiệm 41.856 tham số, khoảng 6,2% số tham số của ChiliEdgeNet. Đây là các khác biệt cấu trúc chính xác về mặt đếm tham số; tác động của từng kỹ thuật lên độ chính xác được đo riêng bằng ablation huấn luyện lại từ đầu ở mục 4.5 (Chương 4), không được suy luận trực tiếp từ số tham số tiết kiệm được.
+
+Song song với việc cắt gọn tham số ở khối Transformer, ChiliEdgeNet không giữ lại hai khối kế thừa từ kiến trúc nền tảng [7]: Triplet Attention [28] và khối RES_Block kết hợp ECA với SE (mục 1.5), cả hai vốn đặt ngay sau lớp tích chập đầu của MobileNetV2. Ở giai đoạn đầu, quyết định này chỉ dựa trên một khảo sát sơ bộ. Mục 4.3 kiểm tra lại bằng thiết kế thêm lại kiểu 2×2 (cả hai khối, chỉ Triplet, chỉ RES_Block, không khối nào) kèm kiểm định McNemar có hiệu chỉnh Holm.
+
+Với cấu hình trên, ChiliEdgeNet có tổng cộng 671.173 tham số, ít hơn khoảng 35,0% so với kiến trúc nền tảng RTR_Lite_MobileNet [7] (1.032.568 tham số ở bản phục dựng năm lớp; bài gốc báo cáo 1.050.547 tham số), tương ứng dung lượng lưu trữ khoảng 2,7 MB ở định dạng FP32. Bảng 3.2 tổng hợp siêu tham số của khối Tiny Transformer.
+
+Đồ án dùng các độ đo sau, thống nhất xuyên suốt Chương 4:
+
+• Accuracy (độ chính xác top-1): tỉ lệ ảnh được dự đoán đúng trên tổng số N ảnh.
+
+• Precision, Recall và F1-score cho từng lớp, tính từ số dương tính thật (TP), dương tính giả (FP) và âm tính giả (FN):
+
+• Macro-F1: trung bình không trọng số của F1 từng lớp trên năm lớp, để mỗi lớp đóng góp ngang nhau bất kể kích thước.
+
+• Tổng số tham số (Total Parameters), đo bằng công cụ torchinfo.summary().
+
+• Khoảng tin cậy Wilson 95% (công thức tại mục 1.7.1) đi kèm mọi giá trị độ chính xác trên tập test 373 ảnh.
+
+• Kiểm định McNemar ghép cặp từng ảnh có hiệu chỉnh Holm (công thức tại mục 1.7.2–1.7.3) cho mọi so sánh giữa hai mô hình trên cùng tập ảnh.

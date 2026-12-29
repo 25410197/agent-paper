@@ -1,0 +1,51 @@
+Đối tượng nghiên cứu là ảnh lá và quả ớt thuộc năm lớp: anthracnose (thán thư), healthy (khỏe), leaf_curl (xoăn lá), leaf_spot (đốm lá), yellow_leaf (vàng lá).
+
+Bên cạnh dữ liệu ảnh, đề tài nghiên cứu kiến trúc lai CNN-Transformer ChiliEdgeNet, ba kỹ thuật XAI áp dụng trên kiến trúc này, và ứng dụng web chẩn đoán chạy ngoại tuyến.
+
+Đơn vị phân tích thay đổi theo từng phép đo. Độ chính xác và kiểm định McNemar tính trên từng ảnh. Precision, recall và F1 tính trên từng lớp bệnh rồi lấy trung bình. Độ trễ của ứng dụng tính trên từng lượt chẩn đoán, tức một yêu cầu /predict hoặc một lần bấm phím cách trong chương trình camera.
+
+Đề tài xét hai kịch bản sử dụng:
+
+• Người trồng ớt thấy lá hoặc quả có triệu chứng lạ, chụp ảnh bằng điện thoại rồi tải lên ứng dụng trên máy tính cá nhân. Ứng dụng trả về nhãn bệnh, xác suất và cảnh báo nếu mô hình chưa chắc chắn. Khi máy có mạng và có khóa API, người dùng đọc thêm phần diễn giải và đặt câu hỏi.
+
+• Cán bộ kỹ thuật dùng cùng ứng dụng để xem kỹ hơn một mẫu: so ba bản đồ XAI, kéo thanh trượt làm mờ hoặc làm tối ảnh để xem dự đoán có đổi hay không, rồi mới đưa ra nhận định của mình.
+
+Ứng dụng chạy trên máy tính cá nhân có CPU x86-64, không cần GPU rời. Khi đo trên laptop Core i7-13650HX, tiến trình backend dùng tối đa khoảng 2,3 GB RAM, nên máy cần tối thiểu 4 GB RAM và nên có 8 GB nếu chạy qua Docker. Trình duyệt cần là Chrome, Edge, Firefox hoặc Safari thuộc các phiên bản được Next.js 14 hỗ trợ. Chương trình demo camera cần thêm một webcam.
+
+• Về dữ liệu: ChiliEdge-DS gồm 2.461 ảnh JPG tự thu thập thực địa tại khu vực Củ Chi, Thành phố Hồ Chí Minh, lưu ở kích thước 300×300 pixel và đưa về 224×224 khi vào mô hình. Trong đó 2.054 ảnh lá (83,46%) thuộc bốn lớp healthy, leaf_curl, leaf_spot, yellow_leaf và 407 ảnh quả (16,54%) thuộc lớp anthracnose; số ảnh từng lớp ở Bảng 3.1. Ảnh được chụp trên phông nền trắng có kiểm soát, khác với ảnh điện thoại chụp trực tiếp ngoài đồng ruộng với nền lá/đất phức tạp. Khoảng cách miền này được đánh giá một phần thông qua benchmark suy giảm (mục 4.4) và một phần thông qua đánh giá thích nghi trên bộ dữ liệu độc lập từ Bangladesh (mục 4.6), nhưng chưa được đánh giá đầy đủ trên ảnh nền tự nhiên, một hạn chế được nêu rõ ở Chương 7. Nhãn được gán thủ công dựa trên biểu hiện hình thái quan sát bằng mắt (phenotype-based) và được hai thành viên rà soát lại (mục 3.1), không phải kết quả xác định tác nhân gây bệnh bằng xét nghiệm phòng thí nghiệm.
+
+• Về bộ dữ liệu Bangladesh [29]: bộ gốc có 1.856 ảnh lá thuộc sáu nhãn. Đề tài dùng 1.505 ảnh của bốn nhãn tương ứng với healthy, leaf_curl, leaf_spot và yellow_leaf, tách thành 42 ảnh hỗ trợ và 1.463 ảnh truy vấn; bộ này không có lớp thán thư.
+
+• Về mô hình: tập trung vào bài toán phân loại ảnh, không mở rộng sang phát hiện đối tượng hay phân vùng.
+
+• Về đánh giá: đối chứng chính giữa ChiliEdgeNet và kiến trúc nền tảng RTR_Lite_MobileNet được lặp lại trên 5 seed cố định [42, 1, 2, 3, 4] (mục 4.2, Bảng 4.3b); bảng so sánh 17 baseline và toàn bộ thí nghiệm ablation dựa trên một lần chạy (seed 42) kèm kiểm định thống kê ghép cặp có hiệu chỉnh Holm, giới hạn này được nêu ở Chương 7.
+
+• Về ứng dụng: web chạy trên máy tính cá nhân hoặc máy chủ nhỏ. Độ trễ chỉ đo trên CPU Intel Xeon 2,00 GHz của Kaggle và CPU laptop Core i7-13650HX; điện thoại và bo mạch nhúng nằm ngoài phạm vi. Nội dung do Gemini sinh ra chỉ để tham khảo.
+
+Đề tài kết hợp nghiên cứu lý thuyết và thực nghiệm định lượng:
+
+• Nghiên cứu lý thuyết: khảo sát cơ sở lý thuyết về CNN, MobileNetV2, Vision Transformer, các kỹ thuật tiết kiệm tham số trong LLM (2D-RoPE, GQA, RMSNorm), và các kỹ thuật XAI thuộc nhiều nhóm cơ chế khác nhau.
+
+• Nghiên cứu thực nghiệm: cài đặt và huấn luyện mô hình đề xuất cùng 17 baseline phục dựng từ 15 nghiên cứu liên quan, theo cùng một quy trình huấn luyện chung (cùng dữ liệu, cùng lần chia, cùng seed, cùng bộ độ đo). Mỗi baseline vẫn giữ thiết kế tái tạo riêng (kích thước ảnh vào, batch size, epoch, optimizer, cường độ tăng cường dữ liệu) theo đúng mô tả gốc của từng nghiên cứu.
+
+• Phương pháp kiểm định thống kê: dùng kiểm định McNemar ghép cặp từng ảnh để đánh giá ý nghĩa thống kê của chênh lệch giữa hai mô hình trên cùng tập test, khoảng tin cậy Wilson 95% để định lượng độ bất định của từng giá trị độ chính xác, và hiệu chỉnh Holm (Holm-Bonferroni) khi thực hiện nhiều phép kiểm định trên cùng một họ so sánh.
+
+• Phương pháp ablation: huấn luyện lại từ đầu (không phải knock-out tại thời điểm suy luận) cho từng biến thể kiến trúc, nhằm đo đúng đóng góp của từng thành phần thay vì mức độ phụ thuộc của mạng đã huấn luyện vào thành phần đó.
+
+• Phương pháp đánh giá chuyển miền: thích nghi có giám sát bằng một tập hỗ trợ nhỏ (few-shot supervised domain adaptation) trên một bộ dữ liệu bệnh cây ớt độc lập, kiểm soát rò rỉ dữ liệu bằng băm SHA-256 giữa tập hỗ trợ và tập truy vấn.
+
+• ChiliEdgeNet: mô hình lai CNN-Transformer chạy hoàn toàn ngoại tuyến trên CPU ở 20,24 ms/ảnh (2,7 MB), đạt 98,93% độ chính xác với 671.173 tham số, ít hơn khoảng 35% so với kiến trúc nền tảng RTR_Lite_MobileNet [7] (1.032.568 tham số) cùng quy trình seed 42.
+
+• Xây dựng và công bố ChiliEdge-DS, bộ dữ liệu bệnh ớt tự thu thập thực địa tại Củ Chi, Thành phố Hồ Chí Minh (5 lớp, 2.461 ảnh, chia sẵn cố định train/val/test).
+
+• Đánh giá độ bền có kiểm soát và đánh giá liên bộ dữ liệu: ablation huấn luyện lại từ đầu ở cấp khối và cấp từng kỹ thuật dưới điều kiện suy giảm tổng hợp, cùng đánh giá khả năng chuyển miền trên một tập truy vấn sạch gồm 1.463 ảnh thuộc bốn lớp từ bộ dữ liệu Mendeley Data: độ chính xác tăng từ 30,96% ở checkpoint gốc lên 89,75% sau thích nghi bằng chỉ 42 ảnh hỗ trợ, với tập hỗ trợ và tập truy vấn không giao nhau (xác nhận bằng băm SHA-256).
+
+• Diễn giải mô hình bằng ba kỹ thuật XAI thuộc ba nhóm cơ chế khác nhau (Occlusion Sensitivity, Attention Rollout, Gradient SHAP), cùng một đối chứng zero-shot với một mô hình đa phương thức tổng quát trên toàn bộ 373 ảnh test.
+
+• Tích hợp mô hình vào một ứng dụng camera laptop và đo độ trễ tiền xử lý cộng suy luận trên phần cứng CPU tiêu dùng, như một bằng chứng sơ bộ về khả năng tích hợp.
+
+Đề tài bàn giao sáu sản phẩm: bộ dữ liệu ChiliEdge-DS; mô hình ChiliEdgeNet gồm mã nguồn và trọng số; bộ kết quả thực nghiệm có kiểm định thống kê; phần diễn giải bằng XAI và đối chiếu với Gemini; ứng dụng web đóng gói Docker; chương trình demo camera kèm báo cáo và hướng dẫn cài đặt.
+
+Mỗi sản phẩm có tiêu chí nghiệm thu riêng. Mục 6.6 (Bảng 6.3) liệt kê các tiêu chí này cùng kết quả đã đạt. Riêng ứng dụng web phải dùng được khi không có khóa Gemini API: phần chẩn đoán và bản đồ XAI vẫn trả về đầy đủ, chỉ phần diễn giải và hỏi đáp bị ẩn.
+
+Phần còn lại của đồ án được tổ chức thành bảy chương, phần kết luận và tài liệu tham khảo. Chương 1 trình bày cơ sở lý thuyết về CNN, MobileNetV2, Vision Transformer, ba kỹ thuật tiết kiệm tham số vay mượn từ LLM, cơ chế Triplet Attention, các kỹ thuật XAI, và phương pháp kiểm định thống kê được dùng xuyên suốt đồ án. Chương 2 khảo sát các nghiên cứu liên quan và xác định khoảng trống nghiên cứu. Chương 3 trình bày phương pháp đề xuất: bộ dữ liệu ChiliEdge-DS và kiến trúc ChiliEdgeNet. Chương 4 trình bày thực nghiệm và kết quả: so sánh SOTA, ablation cấp khối và cấp kỹ thuật, benchmark suy giảm, đánh giá chuyển miền few-shot, đo độ trễ trên ứng dụng camera, và một khảo sát mở rộng về khả năng nén mô hình. Chương 5 diễn giải mô hình bằng XAI và đối chiếu với một mô hình đa phương thức tổng quát. Chương 6 giới thiệu ứng dụng web minh họa triển khai mô hình, kèm các biểu đồ use case, tuần tự, luồng dữ liệu và hoạt động, phần kiểm thử và bảng đối chiếu tiêu chí nghiệm thu. Chương 7 trình bày các hạn chế và hướng phát triển. Cuối cùng là phần Kết luận và Tài liệu tham khảo.
