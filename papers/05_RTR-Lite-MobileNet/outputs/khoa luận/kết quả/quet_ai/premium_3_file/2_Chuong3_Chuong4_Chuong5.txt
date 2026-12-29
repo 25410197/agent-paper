@@ -1,0 +1,169 @@
+Chương này trình bày phương pháp đề xuất, gồm bộ dữ liệu ChiliEdge-DS do tác giả tự thu thập (mục 3.1), kiến trúc ChiliEdgeNet cùng lý do cho từng lựa chọn thiết kế (mục 3.2), và các độ đo dùng để đánh giá mô hình (mục 3.3).
+
+Toàn bộ công việc của đề tài đi theo quy trình sáu bước ở Hình 3.1: thu thập dữ liệu, tiền xử lý, thiết kế và huấn luyện mô hình, thực nghiệm và đánh giá, diễn giải mô hình bằng XAI, rồi xây dựng ứng dụng web. Kết quả thực nghiệm ở bước 4 có thể quay lại điều chỉnh thiết kế ở bước 3.
+
+ChiliEdge-DS gồm 2.461 ảnh lá và quả ớt thuộc năm lớp: anthracnose (thán thư), healthy (khỏe), leaf_curl (xoăn lá), leaf_spot (đốm lá), yellow_leaf (vàng lá), tự thu thập thực địa tại khu vực Củ Chi, Thành phố Hồ Chí Minh. Dữ liệu được chia một lần theo tỉ lệ xấp xỉ 65:20:15 thành các tập train/val/test gồm 1.597 / 491 / 373 ảnh (Bảng 3.1), và giữ nguyên xuyên suốt toàn bộ đồ án để kết quả phản ánh đúng khả năng tổng quát hóa trên dữ liệu chưa thấy.
+
+Ảnh được chụp trên phông nền trắng bằng camera điện thoại thông minh (không ghi lại model thiết bị cụ thể) để làm nổi bật vùng bệnh, ở độ phân giải gốc khoảng 12.000×9.000 pixel, được cắt quanh mẫu, đệm viền xám để giữ tỉ lệ và lưu dạng JPG ở kích thước 300×300 pixel, rồi resize về 224×224 khi đưa vào mô hình.
+
+Nhãn được gán thủ công dựa trên biểu hiện quan sát bằng mắt: anthracnose thể hiện các vết hoại tử sẫm màu trên bề mặt quả; healthy không có triệu chứng quan sát được rõ ràng; leaf_curl thể hiện lá bị cong hoặc xoắn; leaf_spot thể hiện các đốm tổn thương rời rạc trên bề mặt lá; yellow_leaf thể hiện lá úa vàng trên diện rộng. Đây là các nhãn dựa trên kiểu hình quan sát trực quan, không phải kết quả xác định tác nhân gây bệnh đã được xác nhận bằng xét nghiệm phòng thí nghiệm.
+
+Sau lần gán nhãn đầu, hai thành viên cùng rà soát lại các mẫu khó và các mẫu ở ranh giới giữa hai lớp, nhất là leaf_curl và yellow_leaf, đối chiếu với mô tả triệu chứng ở trên và thống nhất nhãn khi có ý kiến khác nhau. Hai người rà soát cùng nhau nên đồ án không có chỉ số đồng thuận giữa hai người gán nhãn độc lập, và quy trình này chưa có chuyên gia bệnh cây xác nhận.
+
+Ảnh trùng được kiểm tra ở hai mức trên cả 2.461 ảnh. Mức thứ nhất so mã băm SHA-256 của tệp và của dữ liệu pixel: không có cặp ảnh nào trùng hoàn toàn. Mức thứ hai tìm ảnh gần trùng bằng mã băm cảm quan dHash 256 bit. Với khoảng cách Hamming không quá 10 có 5 cặp nằm ở hai tập khác nhau, gồm 2 cặp test–train và 3 cặp val–train; đây là các ảnh chụp cùng một mẫu cách nhau từ vài giây đến hơn một phút. Khi nới ngưỡng lên 20, số cặp khác tập tăng lên 30 và liên quan tới 16 ảnh test, trong đó đã lẫn một số cặp chỉ giống nhau về hình dáng.
+
+Để xem các ảnh này ảnh hưởng tới kết quả bao nhiêu, checkpoint seed 42 (kịch bản augmented) được chấm lại sau khi bỏ chúng khỏi tập test. Độ chính xác là 98,92% (367/371) khi bỏ 2 ảnh ở ngưỡng 10 và 98,88% (353/357) khi bỏ 16 ảnh ở ngưỡng 20, so với 98,93% (369/373) trên toàn tập. Chênh lệch không đáng kể, nhưng phép thử này không thay thế được việc chia lại dữ liệu theo từng mẫu lá, quả; mục 7.1 nêu lại điểm này.
+
+Tỉ lệ giữa lớp lớn nhất và nhỏ nhất là 523/407 = 1,29 (bộ dữ liệu gần cân bằng), nên đồ án không áp dụng class weighting khi huấn luyện, và macro-F1 (mục 3.3) được báo cáo song song với độ chính xác để mỗi lớp đóng góp ngang nhau vào chỉ số tổng hợp, không bị lớp đa số chi phối. Nền trắng là một điều kiện thu thập có kiểm soát, khác với ảnh điện thoại chụp trực tiếp ngoài đồng ruộng với nền lá/đất phức tạp; mục 4.4 đánh giá một phần khoảng cách này thông qua các phép suy giảm áp ở thời điểm kiểm thử, mục 4.6 đánh giá thêm khả năng chuyển miền trên một bộ dữ liệu độc lập, và mục 7.1 nêu rõ phần chưa được đánh giá đầy đủ.
+
+ChiliEdge-DS được công bố công khai trên Google Drive [13].
+
+Triệu chứng xoăn lá và vàng lá trải khắp bề mặt lá, nên mô hình cần nắm được quan hệ giữa các vùng cách xa nhau. CNN làm tốt phần đặc trưng cục bộ (mục 1.2), còn tự chú ý xử lý tốt quan hệ tầm xa (mục 1.3). ChiliEdgeNet vì thế kết hợp một xương sống MobileNetV2 cắt ngắn với một khối Tiny Transformer (Hình 3.3). So với kiến trúc nền tảng [7], ChiliEdgeNet cũng loại bỏ Triplet Attention [28] và khối RES_Block kết hợp ECA với SE; mục 4.3 trình bày bằng chứng ablation cho lựa chọn này.
+
+Khối A mô tả luồng xử lý tổng thể: ảnh 224×224×3 qua xương sống MobileNetV2 đã cắt ngắn (features[0:14]), một tích chập 1×1, 196 token, khối Tiny Transformer, mean pooling và bộ phân loại, kèm kích thước tensor tại từng bước; khối B nêu chi tiết một khối Tiny Transformer, gồm RMSNorm, Grouped-Query Attention với 2D-RoPE trục (4 đầu truy vấn, 2 đầu khóa/giá trị) có kết nối tắt, và một MLP dùng GELU (tỉ lệ mở rộng 2,0) có kết nối tắt.
+
+ChiliEdgeNet dùng MobileNetV2 tiền huấn luyện trên ImageNet, giữ lại các lớp từ features[0] đến features[13]. Với ảnh vào 224×224, xương sống đã cắt cho ra bản đồ đặc trưng kích thước 96×14×14, tương ứng 196 vị trí không gian đưa vào khối Transformer như 196 token ảnh.
+
+Điểm cắt được đặt trước features[14] vì tầng này giảm bản đồ đặc trưng xuống 7×7, tức số token giảm từ 196 còn 49. Ở độ phân giải 7×7, các phép tích chập phía trước đã tích hợp thông tin trên gần như toàn bộ ảnh vào mỗi ô lưới, khiến khối Transformer phía sau gần như không còn quan hệ không gian thật sự nào để học thêm. Điểm cắt cut = 14 được chọn thông qua một phép quét sơ bộ trên các điểm cắt còn giữ được lưới 14×14, và còn mang lại lợi ích trực tiếp cho khả năng diễn giải: bản đồ Attention Rollout ở Chương 5 có 196 vị trí không gian, gấp bốn lần một lưới 7×7.
+
+Luồng xử lý của ChiliEdgeNet gồm các bước sau: ảnh đầu vào đi qua các khối tích chập đầu của MobileNetV2 (features[0:14]); một lớp tích chập 1×1 ánh xạ 96 kênh xuống 128 kênh; BatchNorm, GELU và dropout 0,1; làm phẳng bản đồ đặc trưng thành 196 token ảnh, mỗi token 128 chiều; khối Tiny Transformer; RMSNorm và lấy trung bình theo chiều token (mean pooling) để thu về một vector 128 chiều duy nhất; cuối cùng, dropout 0,2 rồi một lớp tuyến tính dự đoán năm lớp.
+
+Dù ba kỹ thuật dưới đây vay từ LLM, ChiliEdgeNet hoàn toàn là một mô hình thị giác và không chứa thành phần ngôn ngữ nào: không bộ mã hóa văn bản, không tokenizer, không trọng số ngôn ngữ tiền huấn luyện. Mô hình được huấn luyện end-to-end chỉ trên ảnh với hàm mất mát cross-entropy (mục 1.1), như một bộ phân loại thông thường.
+
+Khối Tiny Transformer dùng cấu trúc pre-norm: RMSNorm, tiếp theo là GQA kết hợp với 2D-RoPE trục và một kết nối tắt, tiếp theo là RMSNorm, một MLP dùng GELU, và một kết nối tắt thứ hai. Mô hình dùng số chiều nhúng 128, bốn đầu truy vấn, hai đầu khóa/giá trị, tỉ lệ mở rộng MLP bằng 2, và dropout 0,1.
+
+Ba kỹ thuật tiết kiệm tham số (lý thuyết tại mục 1.4) được áp dụng cụ thể như sau:
+
+• 2D-RoPE trục (mục 1.4.1) xoay vector truy vấn/khóa theo góc phụ thuộc tọa độ hàng/cột trên lưới 14×14, thay thế một bảng positional embedding học được, tiết kiệm 25.088 tham số (196×128).
+
+• GQA (mục 1.4.2) cho bốn đầu truy vấn chia sẻ hai đầu khóa/giá trị, tiết kiệm 16.384 tham số chú ý so với multi-head attention chuẩn bốn đầu khóa/giá trị riêng biệt.
+
+• RMSNorm (mục 1.4.3) bỏ phần trừ trung bình và tham số dịch của LayerNorm, tiết kiệm 384 tham số.
+
+Ba lựa chọn này cộng lại tiết kiệm 41.856 tham số, khoảng 6,2% số tham số của ChiliEdgeNet. Đây là các khác biệt cấu trúc chính xác về mặt đếm tham số; tác động của từng kỹ thuật lên độ chính xác được đo riêng bằng ablation huấn luyện lại từ đầu ở mục 4.5 (Chương 4), không được suy luận trực tiếp từ số tham số tiết kiệm được.
+
+Song song với việc cắt gọn tham số ở khối Transformer, ChiliEdgeNet không giữ lại hai khối kế thừa từ kiến trúc nền tảng [7]: Triplet Attention [28] và khối RES_Block kết hợp ECA với SE (mục 1.5), cả hai vốn đặt ngay sau lớp tích chập đầu của MobileNetV2. Ở giai đoạn đầu, quyết định này chỉ dựa trên một khảo sát sơ bộ. Mục 4.3 kiểm tra lại bằng thiết kế thêm lại kiểu 2×2 (cả hai khối, chỉ Triplet, chỉ RES_Block, không khối nào) kèm kiểm định McNemar có hiệu chỉnh Holm.
+
+Với cấu hình trên, ChiliEdgeNet có tổng cộng 671.173 tham số, ít hơn khoảng 35,0% so với kiến trúc nền tảng RTR_Lite_MobileNet [7] (1.032.568 tham số ở bản phục dựng năm lớp; bài gốc báo cáo 1.050.547 tham số), tương ứng dung lượng lưu trữ khoảng 2,7 MB ở định dạng FP32. Bảng 3.2 tổng hợp siêu tham số của khối Tiny Transformer.
+
+Đồ án dùng các độ đo sau, thống nhất xuyên suốt Chương 4:
+
+• Accuracy (độ chính xác top-1): tỉ lệ ảnh được dự đoán đúng trên tổng số N ảnh.
+
+• Precision, Recall và F1-score cho từng lớp, tính từ số dương tính thật (TP), dương tính giả (FP) và âm tính giả (FN):
+
+• Macro-F1: trung bình không trọng số của F1 từng lớp trên năm lớp, để mỗi lớp đóng góp ngang nhau bất kể kích thước.
+
+• Tổng số tham số (Total Parameters), đo bằng công cụ torchinfo.summary().
+
+• Khoảng tin cậy Wilson 95% (công thức tại mục 1.7.1) đi kèm mọi giá trị độ chính xác trên tập test 373 ảnh.
+
+• Kiểm định McNemar ghép cặp từng ảnh có hiệu chỉnh Holm (công thức tại mục 1.7.2–1.7.3) cho mọi so sánh giữa hai mô hình trên cùng tập ảnh.
+
+Mọi thí nghiệm trong chương dùng cùng một lần chia dữ liệu và seed 42. Các so sánh chính đi kèm khoảng tin cậy Wilson và kiểm định McNemar có hiệu chỉnh Holm (mục 1.7).
+
+Thí nghiệm chạy trên Kaggle với GPU NVIDIA Tesla T4; mã phục dựng dùng PyTorch hoặc TensorFlow tùy theo kiến trúc gốc của từng nghiên cứu. Mỗi baseline được đánh giá theo hai kịch bản: kịch bản baseline không áp dụng tăng cường dữ liệu, và kịch bản augmented áp dụng các kỹ thuật tăng cường ở Bảng 4.1. Tập val và tập test không bao giờ được tăng cường ở cả hai kịch bản; với các mô hình huấn luyện theo epoch, checkpoint có tiêu chí validation tốt nhất luôn được nạp lại trước khi đánh giá trên tập test.
+
+Khung đánh giá chung. Cả 17 baseline đều dùng chung bộ dữ liệu ChiliEdge-DS, cùng lần chia train/val/test cố định, cùng seed 42, và cùng bộ độ đo độ chính xác/macro-F1/số tham số. Cả hai kịch bản đều được đánh giá trên cùng tập test không tăng cường. Các thiết lập phụ thuộc kiến trúc (kích thước ảnh vào, batch size, số epoch, optimizer, cường độ tăng cường dữ liệu) theo đúng thiết kế phục dựng riêng của từng mô hình. Phép so sánh vì vậy được kiểm soát về dữ liệu, lần chia và độ đo, nhưng không dùng một công thức huấn luyện đồng nhất tuyệt đối cho mọi kiến trúc.
+
+Hai trường hợp lựa chọn baseline chịu ảnh hưởng bởi kết quả test: RTR_Lite_MobileNet [7] được chọn làm baseline chính, và cấu hình InceptionV3 + SVM được chọn làm đại diện cho nghiên cứu của Sujatha và cộng sự [35]. Vì hai lựa chọn này dựa trên kết quả test, mục 4.2 xem chúng là phân tích khám phá, không phải đánh giá test độc lập. Bảng 4.2 tóm tắt các thay đổi đáng kể khi thích nghi bốn kiến trúc baseline có cấu trúc đầu ra khác biệt sang bài toán năm lớp.
+
+Số lần chạy và cách kiểm định. Kết quả của 17 baseline ở Bảng 4.3 và toàn bộ các biến thể ablation là một lần chạy (seed 42), kèm kiểm định McNemar để đánh giá chênh lệch giữa hai mô hình theo từng ảnh trên cùng 373 ảnh test. Các bảng ghi cặp số đếm b/c và giá trị p theo ký hiệu ở mục 1.7.2. Kiểm định McNemar không thay thế việc đánh giá phương sai qua nhiều seed; riêng phép đối chứng trực tiếp giữa ChiliEdgeNet và kiến trúc nền tảng RTR_Lite_MobileNet [7] đã được lặp lại bổ sung trên 5 seed [42, 1, 2, 3, 4] ở mục 4.2 (Bảng 4.3b). Trong đồ án này, McNemar được áp dụng cho các so sánh giữa ChiliEdgeNet và các biến thể ablation trên cùng 373 ảnh test (Bảng 4.5–4.8), và cho phép so sánh ghép cặp giữa hai checkpoint trên cùng 1.463 ảnh truy vấn liên bộ dữ liệu (Bảng 4.10); kiểm định này không được dùng để xếp hạng toàn bộ 17 baseline ở Bảng 4.3.
+
+Kiến trúc nền tảng RTR_Lite_MobileNet [7] ở Bảng 4.3 cũng được phục dựng với seed 42 (khớp seed và cùng quy trình với 16 baseline còn lại), sau đó được chạy đối chứng bổ sung cùng ChiliEdgeNet qua 5 seed [42, 1, 2, 3, 4] ở Bảng 4.3b.
+
+Cách đo độ trễ suy luận. Độ trễ CPU của ChiliEdgeNet là 20,24 ms/ảnh, tương đương 49,41 ảnh/giây, đo trên CPU Intel Xeon 2,00 GHz với 4 lõi logic trên một máy ảo Kaggle. Thiết lập đo dùng PyTorch FP32, batch size 1, với 10 vòng làm nóng và 50 vòng đo. Con số 49,41 ảnh/giây là thông lượng suy luận quy đổi từ một benchmark máy chủ đơn ảnh, không phải FPS của một ứng dụng camera. Trên cùng môi trường, GPU Tesla T4 đạt 5,46 ms/ảnh ở batch size 1 và 0,82 ms/ảnh ở batch size 32. CPU sử dụng là một CPU x86 hạng máy chủ, không phải phần cứng biên; các kết quả này vì vậy chỉ phản ánh chi phí suy luận trong môi trường thực nghiệm hiện tại.
+
+Ở seed 42, ChiliEdgeNet đạt 97,86% ở kịch bản baseline và 98,93% ở kịch bản augmented; macro-F1 tương ứng là 0,9790 và 0,9897. Tổng cộng 17 baseline từ 15 nghiên cứu gần đây được phục dựng và đánh giá dưới cùng khung thực nghiệm, trình bày đầy đủ ở Bảng 4.3. Vì mỗi baseline chỉ chạy một lần và không được tinh chỉnh riêng cho ChiliEdge-DS, bảng này phản ánh kết quả dưới cùng dữ liệu, cùng lần chia, cùng độ đo, không phải một xếp hạng tuyệt đối giữa các kiến trúc.
+
+(Mỗi mô hình là một lần chạy seed 42 dưới cùng khung đánh giá; chênh lệch dưới khoảng 1 điểm phần trăm tương ứng chỉ 1–4 ảnh trên 373.)
+
+So sánh với kiến trúc nền tảng. Ở lần chạy seed 42 (Bảng 4.3), ChiliEdgeNet đạt 98,93% ở kịch bản augmented, cao hơn RTR_Lite_MobileNet [7] (98,12%) 0,80 điểm phần trăm, tương đương 3 ảnh trên 373 ảnh test. ChiliEdgeNet dùng 671.173 tham số so với 1.032.568 tham số của RTR_Lite_MobileNet, giảm khoảng 35%. Trong cùng một lần chạy seed 42 đó, hai khoảng tin cậy Wilson 95% chồng lấn nhau nên chênh lệch độ chính xác cần được diễn giải thận trọng; khoản giảm tham số thì không phụ thuộc vào tập test.
+
+Đối chứng độ ổn định qua 5 seed với kiến trúc nền tảng. Để kiểm chứng độ ổn định ngoài một lần chạy seed 42, hai mô hình được huấn luyện lại độc lập trên cùng tập chia cố định qua 5 seed [42, 1, 2, 3, 4] cho cả hai kịch bản S1 (không tăng cường) và S2 (có tăng cường). Trong phiên chạy đối chứng mới trên Kaggle, ChiliEdgeNet giữ nguyên mức trung bình 98,93%, còn bản phục dựng RTR_Lite_MobileNet [7] ở seed 42 đạt 98,66% (cao hơn mức 98,12% ở Bảng 4.3 do khác phiên bản môi trường thực thi). Bảng 4.3b tổng hợp trung bình, độ lệch chuẩn (ddof = 1) và kiểm định t ghép cặp trên 5 seed.
+
+Ở kịch bản S1, ChiliEdgeNet vượt RTR_Lite_MobileNet trên cả 5/5 seed (+0,59 ± 0,29 điểm phần trăm; paired t-test t = 4,491, p = 0,0109). Ở kịch bản S2, chưa thấy khác biệt có ý nghĩa về độ chính xác trung bình (t = 0,647, p = 0,5529), nhưng ChiliEdgeNet có độ lệch chuẩn thấp hơn (0,33% so với 0,45%) và ít hơn 35% tham số.
+
+Phân tích lỗi. Ở kịch bản augmented, ChiliEdgeNet dự đoán sai một ảnh leaf_spot thành healthy và ba ảnh yellow_leaf thành leaf_curl (Hình 4.1). Độ chính xác 98,93% có khoảng tin cậy Wilson 95% là [97,28%; 99,58%]. Các lỗi còn lại tập trung ở ranh giới giữa triệu chứng úa vàng và xoăn lá, hai triệu chứng dễ nhầm lẫn ngay cả khi quan sát bằng mắt người.
+
+Mọi biến thể được huấn luyện lại từ đầu với seed 42, cùng dữ liệu, cùng công thức huấn luyện (Bảng 4.1) và cùng 30 epoch; dòng "hiện tại" chính là mô hình đề xuất huấn luyện trong cùng quy trình. Mô hình hiện tại không chứa Triplet Attention lẫn RES_Block. Vì độ chính xác trên ảnh sạch đã gần bão hòa, vai trò của khối Tiny Transformer còn được khảo sát thêm bằng một stress test đa mức trên ảnh suy giảm tổng hợp ở mục 4.4.
+
+Hai phép cắt trực tiếp lần lượt loại bỏ khối Tiny Transformer và vô hiệu hóa toàn bộ kết nối tắt của các khối InvertedResidual trong xương sống. Với Triplet Attention và RES_Block, đồ án dùng thiết kế thêm lại kiểu 2×2: cả hai cùng có mặt, chỉ Triplet, chỉ RES_Block, và không khối nào (mô hình hiện tại).
+
+(Delta dương nghĩa là mô hình hiện tại tốt hơn; pHolm hiệu chỉnh cho hai phép so sánh định trước.)
+
+Trên ảnh sạch, biến thể không có Tiny Transformer đạt cao hơn đúng một ảnh, nên lần chạy này không cho thấy lợi ích của khối này (Bảng 4.4). Ngược lại, vô hiệu hóa các kết nối tắt làm giảm chín ảnh dự đoán đúng ròng, và chênh lệch vẫn có ý nghĩa sau hiệu chỉnh Holm (Bảng 4.5). Kết quả này ủng hộ việc giữ các kết nối tắt của MobileNetV2. Đây cũng là kết quả ablation rõ nhất trong Chương 4.
+
+(Giá trị p đã hiệu chỉnh Holm cho ba phép so sánh trên ảnh sạch.)
+
+Không phép so sánh nào trong Bảng 4.6 đạt ý nghĩa thống kê sau hiệu chỉnh Holm. Ở lần chạy này, riêng RES_Block cho độ chính xác bằng mô hình hiện tại, trong khi Triplet Attention cho thấy xu hướng giảm hiệu năng. Các kết quả này ủng hộ việc loại bỏ cả hai khối để tránh độ phức tạp không cần thiết, nhưng không chứng minh hai kiến trúc là tương đương.
+
+Stress test dùng cùng 373 ảnh test và hai checkpoint seed 42: ChiliEdgeNet đầy đủ và một biến thể huấn luyện lại sau khi bỏ khối Tiny Transformer. Nhòe Gaussian được sinh bằng cv2.GaussianBlur (sigmaX=0) ở các kernel 3, 5, 7 và 9; giảm sáng được sinh bằng cách nhân toàn bộ cường độ pixel với hệ số 0,8, 0,6, 0,4 và 0,2. Tám điều kiện được cố định trước khi chấm điểm; ảnh sạch chỉ là điểm tham chiếu, không thuộc họ tám phép kiểm định. Kiểm định McNemar chính xác có hiệu chỉnh Holm được áp dụng trên cả tám điều kiện suy giảm cùng lúc. Kết quả của hai checkpoint ở từng mức suy giảm được tổng hợp ở Bảng 4.7 và Hình 4.2.
+
+(Delta dương nghĩa là mô hình có Tiny Transformer tốt hơn.)
+
+Trên ảnh sạch và các mức suy giảm nhẹ, khối Tiny Transformer chưa cho thấy khác biệt rõ ràng. Từ kernel 5 trở đi, ưu thế dưới điều kiện nhòe tăng dần theo mức suy giảm (Hình 4.2), nhưng từng phép so sánh riêng lẻ không đạt ý nghĩa sau hiệu chỉnh Holm. Ở hệ số giảm sáng 0,2, mô hình đầy đủ đạt 97,05%, cao hơn 3,75 điểm phần trăm, giảm số lỗi từ 25 xuống 11 ảnh (phép so sánh duy nhất còn ý nghĩa sau hiệu chỉnh Holm, pHolm = 0,0105). Với một lần chạy seed 42, kết quả này gợi ý khối Tiny Transformer giúp giữ độ chính xác khi ảnh suy giảm nặng, chưa đủ để khẳng định lợi thế ổn định trên ảnh sạch. Lợi ích này đi kèm chi phí 115.328 tham số bổ sung so với biến thể không có Transformer.
+
+Mỗi biến thể thay đúng một kỹ thuật trong khối Tiny Transformer bằng phương án tiêu chuẩn tương ứng, giữ nguyên các thành phần còn lại.
+
+Trên ảnh sạch (Bảng 4.8), PE học được và MHA cho đúng cùng tập ảnh đúng/sai với ChiliEdgeNet; LayerNorm thấp hơn hai ảnh, nhưng McNemar không cho thấy ý nghĩa thống kê (p = 0,5). Dữ liệu một lần chạy này chưa cho thấy ba lựa chọn (2D-RoPE, GQA và RMSNorm) vượt trội về độ chính xác. Về cấu trúc tham số, ba kỹ thuật lần lượt tiết kiệm 25.088, 16.384 và 384 tham số so với phương án tiêu chuẩn, tổng cộng 41.856 tham số nếu dùng đồng thời cả ba phương án tiêu chuẩn thay thế; biến thể thay cả ba cùng lúc chưa được huấn luyện riêng để kiểm chứng.
+
+Các stress test ở mục 4.4 chỉ tổng hợp nhòe và giảm sáng từ chính ảnh ChiliEdge-DS, nên chưa nắm bắt đầy đủ khoảng cách miền thu nhận ảnh (acquisition domain gap). Đồ án vì vậy bổ sung một đánh giá trên bộ dữ liệu Chili Plant Leaf Disease and Growth Stage Dataset thu thập tại Bangladesh, phiên bản 1, công bố trên Mendeley Data theo giấy phép CC BY 4.0 [29]. Ảnh nguồn được thu thập tại một khu vườn ở Charpolisha, Jamalpur (Bangladesh) từ tháng 10/2024 đến tháng 2/2025; phần ảnh lá bệnh gồm 1.856 ảnh thuộc sáu nhãn nguồn. Động cơ của thí nghiệm giống các nghiên cứu ở mục 2.7.
+
+Chỉ bốn nhãn có tương ứng trực tiếp với không gian nhãn của ChiliEdgeNet được sử dụng: Healthy Leaf → healthy, Curl Virus → leaf_curl, Cercospora Leaf Spot → leaf_spot, Nutrition Deficiency → yellow_leaf. Hai nhãn Bacterial Spot (156 ảnh) và White spot (195 ảnh) bị loại vì mô hình không có lớp đích tương ứng. Bộ dữ liệu nguồn không có lớp anthracnose, nên không có hàng ground-truth cho lớp này; tuy vậy checkpoint vẫn giữ nguyên cả năm đầu ra đã huấn luyện, và mọi dự đoán nghiêng về anthracnose vẫn được tính là sai, cột dự đoán này vẫn được giữ trong ma trận nhầm lẫn.
+
+Thiết lập few-shot. Tập hỗ trợ gồm 42 ảnh lấy nguyên trạng từ Nirob và cộng sự [29]: 8 healthy, 9 leaf_curl, 16 leaf_spot, 9 yellow_leaf (Bảng 4.9). Các ảnh hỗ trợ được thêm vào tập huấn luyện của ChiliEdge-DS để tạo một checkpoint thích nghi riêng; tập val/test trong miền của ChiliEdge-DS giữ nguyên không đổi. Đây là thích nghi miền có giám sát bằng một tập hỗ trợ nhỏ, không phải học meta theo từng episode (episodic meta-learning). Số lượng ảnh hỗ trợ khác nhau giữa các lớp, nên đây cũng không phải một thiết lập N-way K-shot cân bằng.
+
+Để kiểm soát rò rỉ dữ liệu, tập hỗ trợ và tập truy vấn được theo dõi bằng băm SHA-256 thay vì chỉ dựa vào tên file. Tập truy vấn được định nghĩa là phần bù của 42 ảnh hỗ trợ trong tổng số 1.505 ảnh thuộc bốn lớp, và kết quả kiểm tra cho thấy hai tập không có ảnh chung. Checkpoint few-shot được huấn luyện với seed 42.
+
+Để hỗ trợ tái lập độc lập, tập truy vấn sạch 1.463 ảnh được công bố dưới tên Chili Leaf Disease Cross-Dataset Query Set, Kaggle phiên bản 2 [11], và 42 ảnh hỗ trợ được công bố dưới tên Chili Leaf Disease Few-Shot, Kaggle phiên bản 1 [12]. Cả hai gói đều là tập con dẫn xuất từ bộ dữ liệu Mendeley Data gốc và không thay thế yêu cầu trích dẫn bộ dữ liệu nguồn [29].
+
+Kết quả trên tập truy vấn sạch. Cả hai checkpoint được đánh giá trên cùng tập truy vấn sạch 1.463 ảnh (Bảng 4.10). Checkpoint gốc dùng seed 42 (đã xác minh SHA-256); checkpoint sau thích nghi few-shot cũng dùng seed 42 (đã xác minh SHA-256). Ảnh được resize về 224×224 pixel và chuẩn hóa theo thống kê ImageNet. Precision, recall và F1 trung bình vĩ mô chỉ tính trung bình trên bốn lớp có ground-truth; các dự đoán nghiêng về anthracnose vẫn làm giảm độ chính xác.
+
+Ở checkpoint gốc, leaf_curl có recall 1,0000 nhưng precision chỉ 0,3013, trong khi yellow_leaf có recall bằng không (Hình 4.3); mô hình gần như "đổ dồn" mọi dự đoán về leaf_curl khi gặp ảnh ngoài miền huấn luyện. Sau thích nghi few-shot, F1 của healthy, leaf_curl, leaf_spot và yellow_leaf lần lượt đạt 0,9168, 0,9619, 0,7557 và 0,8633 (Hình 4.4). So sánh theo từng ảnh cho thấy 443 ảnh được cả hai checkpoint dự đoán đúng, 140 ảnh cả hai đều sai, 870 ảnh chuyển từ sai ở checkpoint gốc sang đúng sau few-shot, và chỉ 10 ảnh theo chiều ngược lại. Kiểm định McNemar chính xác hai phía cho p = 1,83 × 10−242. Đây là một phép so sánh ghép cặp đơn lẻ trên một bộ dữ liệu ngoài miền, không thuộc họ kiểm định Holm của phần ablation.
+
+ChiliEdgeNet được tích hợp vào một ứng dụng camera laptop, nơi người dùng đặt một chiếc lá vào một vùng quan tâm (Region of Interest, ROI) và kích hoạt dự đoán trên từng khung hình. Thí nghiệm này chỉ đánh giá độ trễ tiền xử lý cộng suy luận, như một bằng chứng sơ bộ về khả năng tích hợp; nó không dùng khung hình camera để ước lượng độ chính xác trong điều kiện thực địa.
+
+Phiên đo gồm 62 lượt dự đoán, chạy ở batch size 1 trên CPU Intel Core i7-13650HX thế hệ 13. Phép đo gồm tiền xử lý, suy luận, softmax và chọn lớp top-1; giao thức chi tiết ở mục 6.4.2. Bảng 4.11 tổng hợp các thống kê độ trễ của phiên đo này.
+
+Trung vị 29,70 ms và bách phân vị 95 là 46,49 ms cho thấy phần tiền xử lý cộng suy luận phản hồi nhanh trên CPU laptop mà không cần GPU. Kết quả này chỉ đến từ một phiên đo trên một máy và chưa tính toàn bộ chi phí từ lúc chụp đến lúc hiển thị. Máy thử cũng không phải phần cứng biên chuyên dụng, nên đây mới là bằng chứng sơ bộ về khả năng tích hợp. Độ chính xác trong phiên này không được báo cáo vì dữ liệu gán nhãn không cân bằng và có nhiều khung hình lặp của cùng một lá.
+
+Mô hình đề xuất đã rất nhẹ (671.173 tham số, khoảng 2,7 MB trọng số ở FP32; tệp checkpoint trên đĩa 2,838 MB) so với kiến trúc nền tảng và toàn bộ nhóm SOTA phục dựng (Bảng 4.3). Mục này kiểm chứng bằng thực nghiệm liệu có thể nén thêm nữa cho mục tiêu triển khai thiết bị biên hay không, bằng hai kỹ thuật nén chuẩn: cắt tỉa (pruning) và lượng tử hóa (quantization).
+
+Cắt tỉa không cấu trúc (unstructured pruning). Áp dụng cắt tỉa toàn cục theo độ lớn trọng số (global magnitude pruning, chuẩn L1) ở ba mức thưa 20%, 40% và 60%, mỗi mức tinh chỉnh lại (fine-tune) trước khi đánh giá. Bảng 4.12 trình bày số tham số khác không và độ chính xác ở từng mức thưa.
+
+Ở mức 40%, độ chính xác giữ nguyên so với mô hình gốc; ở 60%, mô hình bắt đầu mất độ chính xác đo được. Tuy nhiên cắt tỉa không cấu trúc chỉ đưa các trọng số bị cắt về giá trị 0, không thay đổi cách lưu trữ tensor, nên dung lượng file trên đĩa không giảm (Bảng 4.13: mọi biến thể cắt tỉa vẫn khoảng 2,838 MB, bằng bản gốc). Muốn thực sự giảm dung lượng từ cắt tỉa cần định dạng lưu trữ thưa chuyên dụng hoặc cắt tỉa có cấu trúc (loại bỏ nguyên kênh/khối), nằm ngoài phạm vi khảo sát này.
+
+Lượng tử hóa động INT8 và FP16. Đo thêm lượng tử hóa động sau huấn luyện (dynamic post-training quantization) xuống INT8 cho các lớp Linear, và chuyển toàn bộ mô hình sang FP16 chạy trên GPU.
+
+Không kỹ thuật nào cải thiện đáng kể so với FP32 gốc trên phần cứng máy chủ ảo đã thử, ngoại trừ dung lượng của FP16. Cắt tỉa không cấu trúc không làm giảm dung lượng tệp, dù độ thưa "trên giấy" trông ấn tượng. INT8 động giảm khoảng 12% dung lượng (2,838 → 2,494 MB) nhưng chậm hơn FP32 trên CPU của phép đo này (22,13 ms so với 21,37 ms), có thể vì mô hình đã đủ nhỏ nên chi phí chuyển đổi kiểu dữ liệu động lúc suy luận vượt quá lợi ích tiết kiệm băng thông bộ nhớ. FP16 nhỏ nhất (1,462 MB, giảm 48,5% so với FP32) nhưng chỉ đo được trên GPU (trong phép thử này, PyTorch trên CPU không chạy FP16 hiệu quả cho kiến trúc này) và độ trễ GPU cũng nhỉnh hơn FP32.
+
+Accuracy và F1-macro giữ nguyên tuyệt đối qua mọi biến thể ở độ thưa 40% trở xuống; cắt tỉa/lượng tử hóa ở mức vừa phải không đánh đổi độ chính xác trên bộ dữ liệu này, nhưng cũng không mang lại lợi ích tốc độ hay dung lượng rõ rệt ngoài FP16. Với 671.173 tham số, mô hình chạy được trực tiếp bằng FP32 trên phần cứng đã thử. Muốn biết nén sâu hơn có lợi hay không, cần đo trên phần cứng biên vật lý có nhân tính toán INT8/FP16 chuyên dụng (ARM NEON, NPU di động), như hướng phát triển ở mục 7.2. Hình 4.5 tổng hợp trực quan các phương án nén nói trên.
+
+Các kết quả định lượng trong chương này cho biết mô hình đạt được gì trên dữ liệu thử nghiệm. Chương 5 tiếp theo xem xét mô hình dựa vào những vùng nào của ảnh để đưa ra quyết định, thông qua ba kỹ thuật XAI và một đối chiếu với mô hình đa phương thức tổng quát.
+
+Chương này xem xét các quyết định của ChiliEdgeNet từ góc độ diễn giải. Mục 5.1 dùng ba kỹ thuật XAI thuộc ba nhóm cơ chế khác nhau để kiểm tra mô hình tập trung vào vùng nào của ảnh; mục 5.2 đối chiếu mô hình với Gemini 3.1 Flash Lite, một mô hình đa phương thức tổng quát chạy ở chế độ zero-shot.
+
+Các phân tích trong chương này dùng checkpoint gốc của ChiliEdgeNet, checkpoint được huấn luyện chỉ trên ChiliEdge-DS và dùng để tạo ra kết quả trong miền ở Bảng 4.3 (kịch bản augmented, seed 42). Checkpoint sau thích nghi few-shot dùng cho thí nghiệm chuyển miền ở mục 4.6 là một mô hình thích nghi riêng, không được dùng để tạo các kết quả diễn giải dưới đây.
+
+Như đã lập luận ở mục 1.6, độ chính xác cao chưa đủ để tin cậy một mô hình, đặc biệt khi phần lớn ảnh trong ChiliEdge-DS đều chụp trên nền trắng có kiểm soát, một manh mối giả tiềm tàng mà mô hình có thể bám vào thay vì đặc trưng bệnh thật sự. Đồ án áp dụng ba kỹ thuật XAI bổ trợ lẫn nhau trên checkpoint gốc, mỗi kỹ thuật dùng một ảnh đại diện cho mỗi lớp trong năm lớp:
+
+• Occlusion Sensitivity che lần lượt từng vùng 32×32 pixel rồi đo mức thay đổi đầu ra, cho thấy độ nhạy ở cấp vùng ảnh (Hình 5.1).
+
+• Gradient SHAP (phương pháp Expected Gradients [8]) ước lượng đóng góp từng pixel từ gradient, tính với 20 mẫu và hai tensor baseline hằng số (0 và 1) trong không gian đầu vào đã chuẩn hóa, cho phân bố đóng góp ở cấp pixel trên bề mặt đối tượng (Hình 5.2).
+
+• Attention Rollout tổng hợp dòng chú ý qua khối Transformer trên toàn bộ lưới 14×14; vì kiến trúc dùng mean pooling và không có token CLS, bản đồ Rollout được tạo bằng cách lấy trung bình dòng chú ý trên 196 token, phản ánh cách lan truyền chú ý nội tại của khối Transformer (Hình 5.3).
+
+Hàng trên là ảnh gốc, hàng dưới là bản đồ độ nhạy Occlusion Sensitivity chồng lên; vùng sáng là nơi che đi làm thay đổi nhiều nhất đầu ra của mô hình, kỹ thuật này coi mô hình như hộp đen.
+
+Hàng trên là ảnh gốc, hàng dưới là độ lớn đóng góp theo pixel của Gradient SHAP chồng lên.
+
+Bản đồ được tổng hợp trên lưới 14×14 theo cách mô tả ở mục 5.1.
+
+Ba bản đồ mang lại ba góc nhìn khác nhau: Occlusion cho thấy độ nhạy ở cấp vùng, Gradient SHAP cho phân bố đóng góp ở cấp pixel trên bề mặt đối tượng, còn Attention Rollout phản ánh sự lan truyền chú ý nội tại của Transformer. Trên năm ảnh minh họa, các vùng phản hồi cao nhìn chung giao với vùng lá/quả hoặc vùng bệnh, dù mức độ tập trung khác nhau giữa các kỹ thuật và giữa các lớp. Vì đánh giá chỉ dùng một ảnh cho mỗi lớp và không có phân vùng triệu chứng ground-truth để đối chiếu, đây là một khảo sát định tính mang tính khám phá; kết quả này chưa đủ để kết luận mô hình đã học đúng đặc trưng bệnh lý.
+
+Đồ án dùng mô hình đa phương thức tổng quát Gemini 3.1 Flash Lite, mã định danh API gemini-3.1-flash-lite, truy cập ngày 8/7/2026 [10], với cấu hình sinh mặc định, để phân loại trực tiếp ảnh gốc ở chế độ zero-shot. Mô hình được yêu cầu, bằng tiếng Việt, phân loại mỗi ảnh vào đúng một trong năm nhãn của ChiliEdge-DS; trường predicted_class được chấm điểm trực tiếp so với năm chuỗi nhãn này, không dịch từ đồng nghĩa hay ánh xạ hậu kiểm. Cả 373 lượt gọi API đều trả về kết quả hợp lệ, không có trường hợp bị loại. Đây là một đối chứng tham khảo thứ cấp, không phải đóng góp chính của đồ án: Gemini không được tinh chỉnh trên ChiliEdge-DS, trong khi ChiliEdgeNet là một bộ phân loại chuyên biệt được huấn luyện có giám sát cho đúng năm lớp.
+
+Như tóm tắt ở Bảng 5.1, Gemini đạt 78,55% độ chính xác, còn ChiliEdgeNet đạt 98,93% trên cùng 373 ảnh test, khớp với Bảng 4.3. Trong ba ảnh yellow_leaf mà ChiliEdgeNet dự đoán sai thành leaf_curl (mục 4.2), Gemini phân loại đúng cả ba thành yellow_leaf.
+
+Về độ trễ. Con số khoảng 105 lần có được khi đặt 20,24 ms suy luận cục bộ cạnh 2.123 ms trung vị thời gian khứ hồi khi gọi API. Thời gian khứ hồi gồm cả độ trễ mạng, hàng đợi và cách nhà cung cấp gộp lô phía máy chủ. Vì vậy con số này phản ánh hai cách triển khai khác nhau, chưa nói lên tốc độ tính toán của hai kiến trúc. Khoảng cách độ chính xác cũng cần đọc tương tự: Gemini chạy zero-shot, còn ChiliEdgeNet được huấn luyện có giám sát cho đúng bài toán này. Endpoint thương mại có thể thay đổi theo thời gian, nên kết quả chỉ tái lập được với đúng mã mô hình, câu lệnh gợi ý và ngày truy cập đã nêu.
