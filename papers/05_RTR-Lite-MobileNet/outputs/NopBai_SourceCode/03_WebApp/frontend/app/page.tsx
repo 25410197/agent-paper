@@ -24,6 +24,7 @@ type PredictResponse = {
   probs: Record<string, number>;
   ranking: { label: string; prob: number }[];
   input_shown?: string;
+  infer_ms?: number;
   rollout?: string;
   shap?: string;
   occ?: string;
@@ -100,7 +101,10 @@ export default function Page() {
     const fd = new FormData();
     fd.append('file', file);
     const res = await fetch(`${API_URL}/predict?${q}`, { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      throw new Error(typeof body?.detail === 'string' ? body.detail : `HTTP ${res.status}`);
+    }
     return (await res.json()) as PredictResponse;
   }
 
@@ -236,11 +240,10 @@ export default function Page() {
 
       {/* Model card */}
       {info && (
-        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { k: 'Tham số', v: fmtParams(info.params) },
             { k: 'Accuracy (test)', v: `${(info.test_accuracy * 100).toFixed(2)}%` },
-            { k: 'Tốc độ', v: `${info.latency_ms} ms` },
             { k: 'Số lớp', v: String(info.num_classes) },
             { k: 'Thiết bị', v: info.device.toUpperCase() },
           ].map((s) => (
@@ -267,11 +270,14 @@ export default function Page() {
           dragActive ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-white'
         }`}
       >
-        <p className="mb-3 text-slate-600">Kéo-thả ảnh lá cây vào đây, hoặc</p>
+        <p className="mb-3 text-slate-600">Kéo-thả ảnh lá hoặc quả ớt vào đây, hoặc</p>
         <label className="cursor-pointer rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white shadow hover:bg-emerald-700">
           Chọn ảnh
           <input type="file" accept="image/*" onChange={onFileInput} className="hidden" />
         </label>
+        <p className="mt-3 text-xs text-slate-500">
+          Chỉ dùng cho ảnh lá hoặc quả ớt.
+        </p>
       </div>
 
       {/* Sample gallery */}
@@ -328,6 +334,9 @@ export default function Page() {
             <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-100">
               <div className="h-full rounded-full transition-all" style={{ width: `${conf * 100}%`, background: confColor }} />
             </div>
+            {typeof result.infer_ms === 'number' && (
+              <p className="mt-2 text-xs text-slate-400">Thời gian suy luận: {result.infer_ms.toFixed(1)} ms</p>
+            )}
             {result.ood ? (
               <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
                 🚫 Độ tin cậy rất thấp — ảnh có thể <b>không phải lá ớt</b> hoặc ngoài phạm vi 5 lớp.

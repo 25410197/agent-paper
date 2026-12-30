@@ -15,12 +15,18 @@ Review văn bản tiếng Việt trong một file bằng skill `humanizer-vi`, x
   ```
 - Chấp nhận đường dẫn tuyệt đối hoặc tương đối so với thư mục gốc project. File là văn bản (`.md`, `.txt`, ...). Nếu là `.docx` hoặc `.pdf`, trích văn bản ra thư mục scratchpad trước rồi review bản trích đó (với PDF dùng `pdftotext -layout`).
 
+**Bước 1b — Quét cơ học** (file `.docx`, `.md`, `.txt`)
+
+Chạy `python .claude/scripts/scan_van_phong.py "<file>" --text "<scratchpad>/van_ban.txt"`. Script chỉ đọc file nguồn, in ra ký tự đặc biệt, câu quá dài, cụm từ lặp, câu gần giống nhau giữa các mục, và ghi phần chữ ra `van_ban.txt` để đọc ở Bước 2. Kết quả là ứng viên: đọc lại ngữ cảnh rồi mới đưa vào review. PDF thì trích chữ ra `.txt` trước rồi chạy script trên file đó. Script lỗi thì ghi rõ trong phần Phạm vi và tự đếm khi đọc.
+
+Nếu `papers/reviews/` có review cũ của cùng tài liệu, đọc bản gần nhất để đối chiếu.
+
 **Bước 2 — Đọc và áp dụng skill**
 
 1. Gọi skill `humanizer-vi` (qua Skill tool) để nạp quy tắc.
 2. Đọc TOÀN BỘ file từ đĩa; file dài thì đọc từng đoạn đến khi phủ hết.
 3. Chạy bước "Đánh dấu" của skill trên toàn văn bản, mạnh trước. Bỏ qua khối code, code nội dòng, lệnh, đường dẫn, YAML, công thức, bảng số liệu, trích dẫn. Giữ nguyên thuật ngữ tiếng Anh chuyên ngành.
-4. Áp dụng mục "Khi nào không sửa": một mẫu yếu đứng một mình thì không báo; mẫu mạnh (§1 đến §5, §25) báo ngay khi gặp một lần.
+4. Áp dụng mục "Khi nào không sửa": một mẫu yếu đứng một mình thì không báo; mẫu mạnh (§1 đến §5, §25, nhóm "báo ngay" của §31) báo ngay khi gặp một lần.
 
 **Bước 3 — Xác định file đầu ra**
 
@@ -54,6 +60,12 @@ Sắp xếp mạnh trước. Mỗi ý gồm:
 - **Trích nguyên văn:** > "<câu gốc>"
 - **Vấn đề:** <1 câu vì sao nghe như AI/dịch máy>
 - **Gợi ý viết lại:** > "<bản đề xuất, giữ nguyên mọi số liệu, tên, trích dẫn>"
+
+## Ký tự đặc biệt
+<bảng: loại, số lần, vị trí, nên sửa hay giữ. Không có thì ghi "Không có">
+
+## So với lần review trước
+<ý đã sửa, ý còn lại, ý mới. Bỏ mục này nếu chưa có review cũ>
 
 ## Dấu hiệu cấp đoạn / cấp tài liệu
 <các lỗi cần nhìn ở quy mô lớn: câu chốt lặp sau mỗi mục, mục "Thách thức và triển vọng" rập khuôn, ba ý song song lặp lại, đổi ngôi xưng giữa chừng... Bỏ mục này nếu không có>

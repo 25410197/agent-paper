@@ -14,7 +14,7 @@ import torchvision.transforms as T
 from dotenv import load_dotenv
 from PIL import Image
 from pydantic import BaseModel
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
@@ -112,14 +112,22 @@ async def predict(file: UploadFile = File(...),
     Tắt XAI (rollout/shap/occ=false) để chạy nhanh khi kéo thanh nhiễu.
     """
     raw = await file.read()
-    img = Image.open(io.BytesIO(raw)).convert('RGB').resize((IMG_SIZE, IMG_SIZE))
+    try:
+        img = Image.open(io.BytesIO(raw)).convert('RGB').resize((IMG_SIZE, IMG_SIZE))
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        # Tệp không phải ảnh, ảnh hỏng hoặc bị cắt cụt -> lỗi của đầu vào, không phải của server.
+        raise HTTPException(
+            status_code=400,
+            detail='Không đọc được ảnh. Tệp có thể bị hỏng hoặc không phải tệp ảnh, hãy chọn ảnh khác.')
     if has_corruption(blur, dark, noise):
         img = apply_corruption(img, blur, dark, noise)
     x = _tf(img).unsqueeze(0).to(DEVICE)
     rgb = np.array(img).astype('float32') / 255.0
 
+    t0 = time.perf_counter()
     with torch.no_grad():
         probs = torch.softmax(model(x), 1)[0].cpu().numpy()
+    infer_ms = round((time.perf_counter() - t0) * 1000, 2)   # suy luận thật trên đúng ảnh vừa gửi lên
     order = probs.argsort()[::-1]
     top_idx = int(order[0])
     top_p = float(probs[top_idx])
@@ -134,6 +142,7 @@ async def predict(file: UploadFile = File(...),
         'probs': {CLASS_NAMES[i]: round(float(probs[i]), 4) for i in range(len(CLASS_NAMES))},
         'ranking': [{'label': CLASS_NAMES[int(i)], 'prob': round(float(probs[int(i)]), 4)} for i in order],
         'input_shown': overlay_to_base64(np.array(img)),    # ảnh model thực sự thấy
+        'infer_ms': infer_ms,                                # độ trễ suy luận của đúng lượt gọi này
     }
 
     maps = []
