@@ -92,6 +92,6 @@ Ngoài ra đã thêm mục tiêu tổng quát và mục tiêu 7 (ứng dụng we
 - [ ] Đánh giá chất lượng diễn giải của Gemini, hoặc giữ là hạn chế.
 - [ ] Sửa lỗi `/predict` trả mã 500 khi nhận tệp hỏng, rồi cập nhật Bảng 6.2, 6.3 và mục 6.5, 7.1, 7.2.
 - [ ] Chạy thử `docker compose up` (chưa kiểm tra trong đợt sửa này).
-- [ ] Đối chiếu đề cương với báo cáo: đề cương ghi các baseline dùng cùng kích thước ảnh và hàm mất mát, báo cáo ghi mỗi mô hình giữ thiết lập riêng.
+- [x] Đối chiếu đề cương với báo cáo: đã đồng bộ Mục 1.1, 4.1, đầu Chương 4, Mục 4.2 (giải thích lệch S1/S2 và augmentation) trên cả hai bản báo cáo Word và mục Nội dung 4 / Bảng 2 của Đề cương chi tiết (30/12/2026).
 - [ ] Tự chạy lại các script trong `kiem_chung/` trước khi bảo vệ.
 - [ ] Xuất lại PDF và cập nhật `_DUNG_TRONG_BAI/1_ban_nop/`.
