@@ -23,6 +23,7 @@ load_dotenv()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from model import load_model, CLASS_NAMES, IMG_SIZE, MEAN, STD
+from model.ood import OODDetector, predict_with_features
 from xai import (
     attention_rollout, gradient_shap, occlusion, consensus_map,
     overlay_to_base64, describe_focus_region,
@@ -37,6 +38,7 @@ DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 TEST_ACCURACY = 0.9893
 
 model = load_model(CKPT, num_classes=len(CLASS_NAMES), device=DEVICE)
+ood_detector = OODDetector()   # thống kê gắn với best_model.pth; đổi checkpoint thì chạy lại model/tao_ood_stats.py
 print(f'[API] model loaded on {DEVICE} | ckpt={CKPT} | classes={CLASS_NAMES}')
 
 _tf = T.Compose([T.Resize((IMG_SIZE, IMG_SIZE)), T.ToTensor(), T.Normalize(MEAN, STD)])
@@ -125,9 +127,10 @@ async def predict(file: UploadFile = File(...),
     rgb = np.array(img).astype('float32') / 255.0
 
     t0 = time.perf_counter()
-    with torch.no_grad():
-        probs = torch.softmax(model(x), 1)[0].cpu().numpy()
+    logits, feats = predict_with_features(model, x)
+    probs = torch.softmax(logits, 1)[0].cpu().numpy()
     infer_ms = round((time.perf_counter() - t0) * 1000, 2)   # suy luận thật trên đúng ảnh vừa gửi lên
+    ood_score = ood_detector.score(feats.cpu().numpy().astype('float64'))
     order = probs.argsort()[::-1]
     top_idx = int(order[0])
     top_p = float(probs[top_idx])
@@ -138,7 +141,9 @@ async def predict(file: UploadFile = File(...),
         'confidence': round(top_p, 4),
         'margin': round(margin, 4),
         'uncertain': bool(margin < 0.15 or top_p < 0.6),   # model còn phân vân
-        'ood': bool(top_p < 0.45),                          # có thể không phải lá ớt
+        'ood': bool(ood_score > ood_detector.threshold),    # đặc trưng nằm xa cả 5 lớp đã học
+        'ood_score': round(ood_score, 1),
+        'ood_threshold': round(ood_detector.threshold, 1),
         'probs': {CLASS_NAMES[i]: round(float(probs[i]), 4) for i in range(len(CLASS_NAMES))},
         'ranking': [{'label': CLASS_NAMES[int(i)], 'prob': round(float(probs[int(i)]), 4)} for i in order],
         'input_shown': overlay_to_base64(np.array(img)),    # ảnh model thực sự thấy

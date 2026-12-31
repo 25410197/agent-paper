@@ -26,11 +26,11 @@ File gốc của từng hình trong đồ án, đặt tên theo số hình.
 | 4.4 | `results/cross check them data/cross_dataset_local_cm.png` | fig8 |
 | 4.5 | `results/notebook_c3/c14_compression_summary.png` | |
 | 5.1 – 5.3 | `results/notebook_c2/xai_occlusion.png`, `xai_shap.png`, `xai_attn_rollout.png` | fig4, fig5, fig6 |
-| 6.1 | Chỉ có file PowerPoint gốc: `khoa luận/kết quả/Hinh_7_1_Kien_truc_ung_dung.pptx` | |
-| 6.2 | `khoa luận/đề cướng/results/so_do/Hinh1_KienTrucTongThe.png` (trích từ docx) | |
-| 6.3 – 6.5 | `khoa luận/kết quả/so_do_drawio/` (kèm file `.drawio` để sửa) | |
+| 6.1 | `khoa luận/kết quả/Hinh_7_1_Kien_truc_ung_dung.pptx`; bản PNG đã chỉnh nhãn ngày 31/12/2026, file PowerPoint chưa sửa theo | |
+| 6.2 | `khoa luận/đề cướng/results/so_do/Hinh1_KienTrucTongThe.png` (trích từ docx), đã chỉnh chữ ngày 31/12/2026 | |
+| 6.3 – 6.5 | `khoa luận/kết quả/so_do_drawio/` (kèm file `.drawio` để sửa); PNG Hình 6.5 đã chỉnh ngày 31/12/2026, file `.drawio` chưa sửa theo | |
 | 6.6 | `khoa luận/đề cướng/results/so_do/Hinh5_SoDoHoatDong.png` (trích từ docx) | |
-| 6.7 – 6.11 | `slide_assets/web1.png` … `web5_chat.png` | |
+| 6.7 – 6.11 | `slide_assets/web1.png` … `web5_chat.png`; Hình 6.7 chụp lại từ web ngày 31/12/2026 | |
 
 Logo trang bìa lấy từ file Word bài mẫu (`khoa luận/bài mẫu/`), không chép vào đây.
 
@@ -45,6 +45,8 @@ Số liệu (csv/npz/jsonl) đứng sau các bảng và con số trong bài. **X
   Gốc: `results/Cross check default/`, `results/cross check them data/`, `results/cross_dataset_manifests_v2/`, tạo bởi `CrossDataset_Local.ipynb`.
 
 - `demo_camera/`: phiên demo camera ngày 3/8/2026 (62 lượt), nguồn của Bảng 4.11 và 6.1. Gốc: `edge_demo/logs/`.
+- `danh_gia_dien_giai_gemini/`: điểm chấm 25 (+4) đoạn diễn giải của Gemini, nguồn của số liệu ở mục 6.3.
+- `thu_ood/`: kết quả từng ảnh của phép thử cờ cảnh báo ảnh lạ, kèm script đo, nguồn của số liệu ở mục 6.1.2 và 7.1.
 - `so_sanh_gemini/`: kết quả chạy Gemini 3.1 Flash Lite trên ảnh test, nguồn của Bảng 5.1. Gốc: `xai/gemini_iou/`.
 
 Không chép checkpoint ablation/pruning trong `results/notebook_c3/` (40 MB), vì kết quả của chúng đã có trong csv/npz.
@@ -56,4 +58,4 @@ Có thêm 3 notebook trong `01_Model_DeXuat/notebooks/` (ngày 21/11/2026 cũng 
 File `.env` chứa API key Gemini không có trong thư mục này, chỉ có `.env.example`.
 
 ## 6_tai_lieu_ho_tro/
-`BangKiemTra_TaiLieuThamKhao.xlsx`: bảng kiểm tra 44 tài liệu tham khảo.
+`BangKiemTra_TaiLieuThamKhao.xlsx`: bảng kiểm tra 46 tài liệu tham khảo.

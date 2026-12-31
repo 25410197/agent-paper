@@ -339,7 +339,7 @@ export default function Page() {
             )}
             {result.ood ? (
               <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-                🚫 Độ tin cậy rất thấp — ảnh có thể <b>không phải lá ớt</b> hoặc ngoài phạm vi 5 lớp.
+                🚫 Ảnh khác nhiều so với ảnh mô hình đã học: có thể <b>không phải lá hoặc quả ớt</b>, hoặc ảnh quá mờ, quá tối. Không nên dùng kết quả này.
               </p>
             ) : result.uncertain ? (
               <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">

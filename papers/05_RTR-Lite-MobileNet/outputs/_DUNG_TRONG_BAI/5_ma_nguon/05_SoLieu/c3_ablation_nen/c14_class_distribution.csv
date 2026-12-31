@@ -1,0 +1,7 @@
+,train,val,test,total
+anthracnose,264,81,62,407
+healthy,334,102,78,514
+leaf_curl,328,104,82,514
+leaf_spot,326,101,76,503
+yellow_leaf,345,103,75,523
+TONG,1597,491,373,2461

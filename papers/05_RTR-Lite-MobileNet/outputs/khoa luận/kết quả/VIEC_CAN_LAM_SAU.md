@@ -5,30 +5,31 @@ Danh sách này thay cho mục "Việc còn lại" trong `DA_SUA_THEO_NHAN_XET_C
 
 ## Bắt buộc trước khi nộp
 
-- [ ] Xuất lại PDF từ file Word. PDF hiện tại là bản cũ, chưa có các sửa đổi ngày 30/12.
-- [ ] Chép Word và PDF mới vào `outputs/_DUNG_TRONG_BAI/1_ban_nop/`.
+- [x] Xuất lại PDF từ file Word. Đã xuất ngày 31/12, 101 trang.
+- [x] Chép Word và PDF mới vào `outputs/_DUNG_TRONG_BAI/1_ban_nop/`.
 - [ ] Commit các thay đổi (Word, code web, notebook đo độ trễ).
 
 ## Nên làm
 
-- [ ] Hình 6.1 (tr. 55): đường nét đứt cắt qua chữ.
-- [ ] Hình 6.2 (tr. 56): chữ tràn khỏi ô ChiliEdgeNet.
-- [ ] Hình 6.5 (tr. 63): mũi tên giữa D2 và 6.0 bị nhãn che.
-- [ ] Tr. 65: câu "giao diện cảnh báo thay vì đưa ra kết quả sai lệch một cách im lặng" chưa đúng với ảnh lạ. Thử 3 ảnh lá xoài, cả 3 đều không bị cảnh báo. Hiện quyết định để nguyên, web đã ghi "Chỉ dùng cho ảnh lá hoặc quả ớt."
-- [ ] Tr. 60: câu "chỉ cần một lệnh docker compose up" chỉ đúng khi đã có tệp `backend/.env` (khóa Gemini để trống được).
+- [ ] Mục 6.1.5 (tr. 60): câu "chỉ cần một lệnh docker compose up" chỉ đúng khi đã có tệp `backend/.env` (khóa Gemini để trống được).
 
 ## Làm nếu còn thời gian
 
-- [ ] **Chấm diễn giải của Gemini.** Lấy 25 ảnh test (mỗi lớp 5), sinh 25 đoạn, hai người chấm riêng 0/1/2 theo ba tiêu chí ở mục 7.2: khớp với mô hình, đúng triệu chứng, khuyến nghị an toàn. Không có chuyên gia thì ghi rõ "nhóm tự chấm, đối chiếu tài liệu". Xong thì sửa mục 6.1.4, 6.3, 7.1, 7.2.
-- [ ] **Đo cảnh báo ảnh lạ (OOD).** Gom 50–100 ảnh không phải ớt (lá cây khác, đồ vật, đất, có cả nền trắng), đếm số ảnh bị gắn cờ `ood`. Trên 373 ảnh test ớt, cờ này bật ở 1 ảnh. Xong thì sửa mục 6.1.2, 7.1.
-- [ ] Chụp lại Hình 6.7 để có dòng nhắc mới trên web.
+- [ ] Hai thành viên đọc lại vài đoạn trong `Cham_dien_giai_Gemini.xlsx` để tự tin khi bị hỏi.
 
 ## Trả lời khi bảo vệ
 
-- **Vì sao chưa đánh giá Gemini?** Chẩn đoán do ChiliEdgeNet làm hoàn toàn; Gemini chỉ diễn đạt lại kết quả và có thể tắt đi.
-- **Đưa ảnh không phải ớt vào thì sao?** Ứng dụng chỉ dùng cho lá và quả ớt, có ghi trên giao diện. Cảnh báo dựa vào ngưỡng xác suất nên chưa nhận ra hết ảnh lạ.
+- **Gemini diễn giải có đúng không?** Đã chấm sơ bộ 25 đoạn bằng một mô hình khác hãng (Claude Opus 5.6), thang 0–2: khớp mô hình 1,60; triệu chứng 1,76; khuyến nghị 1,68. Lỗi chính: tả thán thư là bệnh trên lá, suy diễn quá mức từ XAI. Chưa có chuyên gia nông học. Chẩn đoán do ChiliEdgeNet làm hoàn toàn, Gemini có thể tắt đi.
+- **Đưa ảnh không phải ớt vào thì sao?** Web so đặc trưng của ảnh với ảnh ớt đã học (khoảng cách Mahalanobis) và cảnh báo nếu quá xa. Ngưỡng là bách phân vị 99 trên tập val, không dùng tập test. Bắt được 949/1.000 ảnh lá vải, báo nhầm 3/373 ảnh ớt. Chưa bắt hết: khi ảnh có viền xám giống ảnh huấn luyện thì còn 72,3%.
 - **Vì sao có hai số 20,24 ms và khoảng 25,6 ms?** Đo trên hai máy Kaggle khác nhau (Xeon 2,00 GHz và 2,20 GHz), môi trường cũng khác. Không ghép p95 của máy này với trung bình của máy kia.
 - **Đã thử với người dùng thật chưa?** Chưa; đồ án kiểm thử chức năng và API, phần này là hướng phát triển.
+
+## Đã xong ngày 31/12/2026
+
+- [x] Cờ `ood` mới trong web (`model/ood.py`, `ood_stats.npz`, `tao_ood_stats.py`), chép vào cả hai thư mục mã nguồn. Đổi checkpoint thì phải chạy lại `tao_ood_stats.py`.
+- [x] Word: mục 6.1.2, 6.2.4, 6.3, 7.1, 7.2, Bảng 6.2, bảng viết tắt; thêm tài liệu [23], [31] và đánh số lại.
+- [x] Thay Hình 6.1, 6.2, 6.5, 6.7; sửa số trang trong mục lục và các danh mục.
+- [x] Chấm sơ bộ đoạn diễn giải của Gemini, thêm vào mục 6.3, sửa 6.1.4, 7.1, 7.2.
 
 ## Đã xong ngày 30/12/2026
 

@@ -1,0 +1,9 @@
+run_id,class_label,precision,recall,f1,support
+base_seed42_current,healthy,1.00000000,0.05777778,0.10924370,450
+base_seed42_current,leaf_curl,0.30131004,1.00000000,0.46308725,414
+base_seed42_current,leaf_spot,0.43333333,0.07926829,0.13402062,164
+base_seed42_current,yellow_leaf,0.00000000,0.00000000,0.00000000,435
+fewshot_seed42_current_misnamed_file,healthy,0.88114754,0.95555556,0.91684435,450
+fewshot_seed42_current_misnamed_file,leaf_curl,0.94835681,0.97584541,0.96190476,414
+fewshot_seed42_current_misnamed_file,leaf_spot,0.81118881,0.70731707,0.75570033,164
+fewshot_seed42_current_misnamed_file,yellow_leaf,0.89408867,0.83448276,0.86325803,435

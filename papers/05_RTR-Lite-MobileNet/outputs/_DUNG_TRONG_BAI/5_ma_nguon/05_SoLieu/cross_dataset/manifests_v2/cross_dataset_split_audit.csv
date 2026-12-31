@@ -1,0 +1,8 @@
+﻿check,status,expected,actual,details
+support_count,PASS,42,42,
+intended_query_count,PASS,1463,1463,Generated as the four-class source complement of support by SHA-256
+intended_support_query_hash_overlap,PASS,0,0,
+current_test_count,PASS,1463,1463,D:\ds\test; verified against query manifest by SHA-256
+current_test_support_hash_overlap,PASS,0,0,
+expected_query_missing_from_current_test,PASS,0,0,
+unexpected_hashes_in_current_test,PASS,0,0,

@@ -1,6 +1,6 @@
 # Bảng nào trong đồ án lấy số liệu từ file nào
 
-Đối chiếu với `1_ban_nop/25410197_25410316_Tô Minh Hải_Nguyễn Hoài Tiến.docx` (cập nhật ngày 06/12/2026). Đường dẫn tính từ thư mục này.
+Đối chiếu với `1_ban_nop/25410197_25410316_Tô Minh Hải_Nguyễn Hoài Tiến.docx` (cập nhật ngày 31/12/2026). Đường dẫn tính từ thư mục này.
 
 | Bảng | Nội dung | File số liệu |
 |---|---|---|
@@ -22,6 +22,9 @@
 | 4.13 | So sánh các phương án nén | `c3_ablation_nen/c14_compression_summary.csv` (xem lưu ý 1) |
 | 5.1 | ChiliEdgeNet so với Gemini | 20,24 ms: `c2_danh_gia_xai/c14_latency_cpu_vs_gpu.csv`; Gemini: `so_sanh_gemini/full_test_progress__gemini-3.1-flash-lite.jsonl` (xem lưu ý 2) |
 | 6.1 | Tổng hợp phiên demo camera | Như Bảng 4.11 |
+| Mục 4.1 | p95 độ trễ trên Kaggle (27,35–27,74 ms) | Đo bằng `5_ma_nguon/01_Model_DeXuat/notebooks/Do_do_tre_CPU_p95.ipynb`, chạy trên Kaggle; notebook chưa lưu kèm kết quả chạy |
+| 6.2, mục 6.1.2, 7.1 | Cờ ood và uncertain | `thu_ood/ket_qua_ood.csv` (từng ảnh), tạo bởi `thu_ood/do_ood.py` |
+| Mục 6.3 | Chấm đoạn diễn giải của Gemini | `danh_gia_dien_giai_gemini/Cham_dien_giai_Gemini.xlsx` |
 
 ## Lưu ý khi đối chiếu
 

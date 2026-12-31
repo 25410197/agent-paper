@@ -1,0 +1,6 @@
+﻿mapped_label,source_count,support_count,expected_query_count,current_test_count,current_support_overlap_count,current_test_status
+healthy,458,8,450,450,0,PASS
+leaf_curl,423,9,414,414,0,PASS
+leaf_spot,180,16,164,164,0,PASS
+yellow_leaf,444,9,435,435,0,PASS
+TOTAL,1505,42,1463,1463,0,PASS
