@@ -17,6 +17,13 @@ bài. File gốc không bị xoá hay di chuyển, vẫn còn nguyên ở vị t
   CrossDataset_Local.ipynb). Thư mục `model/` chứa các checkpoint qua nhiều
   seed (seed42, seed52, seed123) dùng cho đánh giá độ ổn định/ablation.
 
+  Ngày 31/12/2026 các notebook trong `model đề xuất/` được đổi tên:
+  - `cay-ot-1.ipynb` → `ChiliEdgeNet_1_Train.ipynb`
+  - `cay-ot-1_multiseed.ipynb` → `ChiliEdgeNet_1b_Train_5Seed.ipynb`
+  - `cay-ot-2.ipynb` → `ChiliEdgeNet_2_Eval_XAI.ipynb`
+  - `cay-ot-3.ipynb` → `ChiliEdgeNet_3_Ablation_Compress.ipynb`
+  - `CrossDataset_Local.ipynb` → `ChiliEdgeNet_4_CrossDataset_Local.ipynb`
+
 - **02_Demo_Camera/** — Demo nhận diện thời gian thực qua webcam laptop
   (`realtime_webcam_demo.py`), checkpoint dùng cho demo, log các phiên chạy
   thử (`logs/`).

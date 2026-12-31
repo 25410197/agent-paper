@@ -40,9 +40,9 @@ Số liệu (csv/npz/jsonl) đứng sau các bảng và con số trong bài. **X
 - `c1_huan_luyen/`: kết quả S1/S2 (671.173 tham số, 98,93%). Gốc: `results/notebook_c1/`, tạo bởi `C14_1_Train.ipynb`.
 - `c2_danh_gia_xai/`: benchmark, phân bố lớp, mức suy giảm. Gốc: `results/notebook_c2/`, tạo bởi `C14_2_Eval_XAI.ipynb`.
 - `c3_ablation_nen/`: ablation, McNemar, kỹ thuật thay thế, nén/pruning. Gốc: `results/notebook_c3/`, tạo bởi `C14_3_Ablation_Compress.ipynb`.
-- `stress_test/`: Hình 4.2. Gốc: `results/stress/`, tạo bởi `cay-ot-3.ipynb`.
+- `stress_test/`: Hình 4.2. Gốc: `results/stress/`, tạo bởi `ChiliEdgeNet_3_Ablation_Compress.ipynb` (tên cũ `cay-ot-3.ipynb`).
 - `cross_dataset/`: kết quả trước thích nghi (30,96%) và sau few-shot (89,75%), cùng manifest v2.
-  Gốc: `results/Cross check default/`, `results/cross check them data/`, `results/cross_dataset_manifests_v2/`, tạo bởi `CrossDataset_Local.ipynb`.
+  Gốc: `results/Cross check default/`, `results/cross check them data/`, `results/cross_dataset_manifests_v2/`, tạo bởi `ChiliEdgeNet_4_CrossDataset_Local.ipynb` (tên cũ `CrossDataset_Local.ipynb`).
 
 - `demo_camera/`: phiên demo camera ngày 3/8/2026 (62 lượt), nguồn của Bảng 4.11 và 6.1. Gốc: `edge_demo/logs/`.
 - `danh_gia_dien_giai_gemini/`: điểm chấm 25 (+4) đoạn diễn giải của Gemini, nguồn của số liệu ở mục 6.3.
