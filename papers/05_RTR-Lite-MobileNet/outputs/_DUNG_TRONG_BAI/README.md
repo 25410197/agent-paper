@@ -21,7 +21,7 @@ File gốc của từng hình trong đồ án, đặt tên theo số hình.
 | 3.2 | `results/notebook_c2/c14_class_distribution.png` | |
 | 3.3 | `build_conference/en/latex/ChiliEdgeNet/figs/fig1_new.png` | fig1_new |
 | 4.1 | `results/notebook_c1/c14_cm_s2.png` | fig2 |
-| 4.2 | `results/stress/c14_tf_stress_curves.png` | fig3 |
+| 4.2 | vẽ lại ngày 01/01/2027 từ `4_so_lieu_do_an/stress_test/` (6 phép suy giảm nặng) | |
 | 4.3 | `results/Cross check default/cross_dataset_local_cm.png` | fig7 |
 | 4.4 | `results/cross check them data/cross_dataset_local_cm.png` | fig8 |
 | 4.5 | `results/notebook_c3/c14_compression_summary.png` | |

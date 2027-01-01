@@ -1,27 +1,27 @@
 # Việc cần chạy lại trên Kaggle
 
-Ghi ngày 31/12/2026. Notebook nằm trong `5_ma_nguon/01_Model_DeXuat/`. Kết quả bỏ vào `KET_QUA_CHAY_LAI/`.
+Ghi ngày 31/12/2026. Notebook nằm trong `5_ma_nguon/01_Model_DeXuat/`. Đã chạy xong ngày 01/01/2027, kết quả đã chuyển vào `5_ma_nguon/05_SoLieu/`.
 
 **Làm chung cho cả 4 file:** New Notebook → File → Import Notebook → Add Input → GPU T4, Internet On →
 **Save Version → Save & Run All**. Có thể bấm chạy rồi tắt máy. Import lại file trong máy, đừng dùng bản cũ trên Kaggle.
 
 ## Bắt buộc
 
-### [ ] 1. Ablation + stress test + nén mô hình
+### [x] 1. Ablation + stress test + nén mô hình
 - File: `model đề xuất/ChiliEdgeNet_3_Ablation_Compress.ipynb`
 - Input: `chiliedge-ds` và `checkpoint` (bộ đã tạo từ `chiliedge-ckpt-seed42.zip`)
 - Kiểm tra: dòng `clean` ra **98.93 / 99.20**; log **không** có `train lai 30 epoch`
 - Tải về `1_ablation/`: mọi file `.csv`, `.png`, `.npz` và notebook đã có output
 - Dùng cho: mục 4.4, Bảng 4.12, 4.13
 
-### [ ] 2. RTR_Lite_MobileNet (có train, lâu nhất)
+### [x] 2. RTR_Lite_MobileNet (có train, lâu nhất)
 - File: `notebooks/RTR_Lite_MobileNet_Experiment.ipynb`
 - Input: `chiliedge-ds`
 - Tải về `2_RTR/`: `results_summary.xlsx`, `best_model_s1.pth`, `best_model_s2.pth` và notebook đã có output
 - Số cũ trong bài: S1 97,32%, S2 98,12%. Ra số khác là bình thường, **cứ lấy số mới, đừng chạy lại nhiều lần cho khớp**
 - Dùng cho: Bảng 4.3, mục 4.2, mục 7.1
 
-### [ ] 3. Độ trễ p95 (không train)
+### [x] 3. Độ trễ p95 (không train)
 - File: `notebooks/Do_do_tre_CPU_p95.ipynb`
 - Input: không cần
 - Tải về `3_p95/`: notebook đã có output
@@ -29,7 +29,7 @@ Ghi ngày 31/12/2026. Notebook nằm trong `5_ma_nguon/01_Model_DeXuat/`. Kết 
 
 ## Nên làm nếu còn thời gian
 
-### [ ] 4. Đánh giá + XAI (không train)
+### [x] 4. Đánh giá + XAI (không train)
 - File: `model đề xuất/ChiliEdgeNet_2_Eval_XAI.ipynb`
 - Input: `chiliedge-ds`, `checkpoint`, và **thêm** `c14_s1_seed42.pth` (trong `model đề xuất/model/`, bộ `checkpoint` chưa có file này)
 - Kiểm tra: ảnh sạch S1 **97,86%**, S2 **98,93%**
@@ -55,7 +55,7 @@ Ghi ngày 31/12/2026. Notebook nằm trong `5_ma_nguon/01_Model_DeXuat/`. Kết 
 - [ ] Checkpoint demo camera `c14_s2_seed44.pth` có vẻ đã train kèm ảnh few-shot: cần đối chiếu với phần demo trong bài
 
 ## Nhắn Claude khi xong
-> Tôi chạy xong rồi, kết quả ở `_DUNG_TRONG_BAI/KET_QUA_CHAY_LAI`, đọc `VIEC_CAN_CHAY_LAI.md` rồi đối chiếu và cập nhật báo cáo Word, PDF.
+> Tôi chạy xong rồi, kết quả ở `_DUNG_TRONG_BAI/5_ma_nguon/05_SoLieu`, đọc `VIEC_CAN_CHAY_LAI.md` rồi đối chiếu và cập nhật báo cáo Word, PDF.
 
 Claude sẽ: đối chiếu số mới với bài; sửa Bảng 4.3, 4.12, 4.13; viết lại mục 4.4, chuyển Bảng 4.7 cũ xuống phụ lục;
 sửa các câu kết luận liên quan; cập nhật `BANG_SO_LIEU.md`; xuất lại PDF.

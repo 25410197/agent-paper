@@ -1,0 +1,29 @@
+Chương này tổng hợp các giới hạn của đồ án, từ dữ liệu, phương pháp đánh giá đến phần cứng dùng để đo độ trễ (mục 7.1), và các hướng phát triển tương ứng (mục 7.2).
+
+Năng lực phân giải thống kê của tập test. Với 373 ảnh, một ảnh trị giá 0,27 điểm phần trăm, và mô hình đề xuất sai trên 4 ảnh. Chênh lệch 0,27 điểm phần trăm (1 ảnh) ở kịch bản augmented so với kiến trúc nền tảng [7] ở Bảng 4.3 nằm trong dải nhiễu của một lần chia dữ liệu duy nhất: khoảng tin cậy Wilson 95% của ChiliEdgeNet [97,28; 99,58] chồng lấn với khoảng [96,90; 99,43] của kiến trúc nền tảng. Phép đối chứng bổ sung qua 5 seed [42, 1, 2, 3, 4] (Bảng 4.3b) xác nhận độ ổn định của ChiliEdgeNet (98,93 ± 0,33% ở S2 và 98,93 ± 0,19% ở S1), nhưng RTR_Lite_MobileNet [7] được chọn làm baseline chính sau khi xem xét kết quả test của cả nhóm baseline nên phép so sánh này mang tính khám phá, không phải một đánh giá test độc lập. Muốn xếp hạng dứt khoát, cần chọn baseline qua validation rồi đánh giá test một lần duy nhất, chạy nhiều seed, và/hoặc dùng kiểm định McNemar trực tiếp giữa hai tập dự đoán.
+
+Số lần chạy và năng lực thống kê. Ngoài phép đối chứng 5 seed giữa ChiliEdgeNet và RTR_Lite_MobileNet ở mục 4.2 (Bảng 4.3b), toàn bộ phần ablation và 16 baseline còn lại vẫn đến từ một lần chạy seed 42. Các kết quả còn ý nghĩa sau hiệu chỉnh Holm gồm tác động của kết nối tắt trên ảnh sạch (mục 4.3) và ưu thế của khối Tiny Transformer khi ảnh bị nhòe hoặc thiếu sáng nặng (mục 4.4). Các chênh lệch còn lại, kể cả ba phép so sánh Triplet/RES_Block, mới dừng ở mức xu hướng và cần được xác nhận qua nhiều lần chạy.
+
+Ảnh gần trùng giữa các tập. Bộ dữ liệu không có ảnh trùng hoàn toàn, nhưng có những mẫu lá, quả được chụp nhiều lần liên tiếp và các ảnh đó rơi vào hai tập khác nhau (mục 3.1). Bỏ các ảnh test liên quan chỉ làm độ chính xác đổi từ 98,93% xuống 98,88%. Mô hình vẫn được huấn luyện trên tập train gốc, nên kết quả hiện tại có thể còn hơi lạc quan.
+
+Phạm vi của stress test. Các phép suy giảm đều là ảnh tổng hợp từ chính tập test, không phải ảnh chụp thật trong điều kiện rung tay hay thiếu sáng. Mức suy giảm nặng được chọn sau khi khảo sát mức nhẹ hầu như không cho thấy khác biệt, và ba phép ở vòng hai được thêm sau khi đã xem kết quả vòng đầu, nên phần này mang tính thăm dò. Trong khảo sát ban đầu, khối Tiny Transformer làm giảm độ chính xác ở nhiễu Gauss và che khuất. Kết quả không nên được suy rộng cho mọi điều kiện chụp.
+
+Khoảng cách miền và phạm vi của đánh giá few-shot. Đánh giá chỉ dùng bốn nhãn của bộ dữ liệu Mendeley Data có tương ứng trực tiếp với healthy, leaf_curl, leaf_spot và yellow_leaf; không đánh giá anthracnose và loại trừ hai nhãn nguồn mà mô hình không hỗ trợ. Trên tập truy vấn sạch 1.463 ảnh, với giao bằng không giữa tập hỗ trợ và tập truy vấn (xác nhận bằng băm), độ chính xác đạt 30,96% ở checkpoint gốc và 89,75% sau thích nghi few-shot. Cả hai checkpoint đều huấn luyện với seed 42, cùng kiến trúc, cùng siêu tham số cơ sở; nhật ký thực thi và tệp cấu hình đầy đủ của lần thích nghi few-shot chưa được lưu kèm, nên người đọc chưa thể kiểm chứng độc lập cấu hình huấn luyện của checkpoint này. Vì chỉ dùng một bộ dữ liệu ngoài miền và một tập hỗ trợ cố định, cải thiện này chưa chứng minh giao thức few-shot tổng quát hóa được sang các nguồn dữ liệu khác hay các phương pháp chọn tập hỗ trợ khác.
+
+Phần cứng. Con số 20,24 ms/ảnh được đo trên CPU máy ảo Kaggle hạng máy chủ, không phải phần cứng biên. INT8 và FP16 trong lần chạy hiện tại giảm được dung lượng lưu trữ nhưng chưa cho thấy tăng tốc độ suy luận (xem thêm khảo sát mở rộng ở mục 4.8); mô hình vẫn cần được đối chuẩn trên điện thoại hoặc máy tính nhúng với backend triển khai thật.
+
+Ứng dụng web và phần diễn giải. Backend chưa có xác thực và mỗi lúc chỉ chạy được một yêu cầu suy luận. Hai ngưỡng của cờ uncertain (0,60 và 0,15) chọn theo kinh nghiệm, và hai cờ cảnh báo vẫn bỏ sót 2 trong 4 ảnh sai trên tập test. Cờ ood mới được thử trên một loài cây khác là vải, và cũng dễ bật với ảnh ớt bị mờ mạnh (303/373 ảnh test khi làm mờ Gaussian bán kính 3). Đoạn diễn giải do Gemini sinh ra mới được một mô hình ngôn ngữ khác chấm trên 25 ảnh (mục 6.3), chưa có chuyên gia nông học kiểm tra; đoạn văn thường suy diễn quá mức từ bản đồ XAI và chưa nhận được hai cờ cảnh báo của backend.
+
+Từ các hạn chế trên, đồ án này đề xuất sáu hướng phát triển tiếp theo:
+
+1. Lặp lại thực nghiệm trên nhiều seed để xác nhận các kết luận ablation ở Chương 4, hiện mới dựa trên một lần chạy.
+
+2. Chia lại dữ liệu theo từng mẫu lá, quả thay vì theo từng ảnh, để các ảnh chụp liên tiếp cùng một mẫu luôn nằm trong cùng một tập, rồi huấn luyện và đánh giá lại.
+
+3. Mở rộng stress test từ suy giảm tổng hợp sang ảnh chụp thật dưới điều kiện thiếu sáng, rung tay và nhiễu cảm biến.
+
+4. Đo độ trễ và bộ nhớ trên phần cứng biên vật lý (điện thoại thông minh, board nhúng như Raspberry Pi hoặc Jetson Nano) với một backend lượng tử hóa triển khai thật.
+
+5. Mở rộng đánh giá chuyển miền sang nhiều bộ dữ liệu độc lập hơn và nhiều phương pháp chọn tập hỗ trợ few-shot khác nhau, đồng thời bổ sung ảnh nền tự nhiên (ngoài đồng ruộng) để định lượng đầy đủ hơn khoảng cách miền với điều kiện thu thập có kiểm soát của ChiliEdge-DS.
+
+6. Hoàn thiện ứng dụng: xử lý nhiều yêu cầu cùng lúc, hiệu chuẩn ngưỡng của cờ uncertain trên tập val, thử cờ ood trên nhiều loài cây và vật thể khác, và thử với người dùng thật. Với phần diễn giải của Gemini, cần sửa câu lệnh gợi ý (nêu rõ cây ớt và bệnh trên quả, gửi kèm hai cờ cảnh báo, không suy ra vết bệnh từ vùng XAI), rồi để chuyên gia nông học chấm lại theo ba tiêu chí ở mục 6.3.

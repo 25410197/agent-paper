@@ -1,0 +1,25 @@
+Chương này xem xét các quyết định của ChiliEdgeNet từ góc độ diễn giải. Mục 5.1 dùng ba kỹ thuật XAI thuộc ba nhóm cơ chế khác nhau để kiểm tra mô hình tập trung vào vùng nào của ảnh; mục 5.2 đối chiếu mô hình với Gemini 3.1 Flash Lite, một mô hình đa phương thức tổng quát chạy ở chế độ zero-shot.
+
+Các phân tích trong chương này dùng checkpoint gốc của ChiliEdgeNet, checkpoint được huấn luyện chỉ trên ChiliEdge-DS và dùng để tạo ra kết quả trong miền ở Bảng 4.3 (kịch bản augmented, seed 42). Checkpoint sau thích nghi few-shot dùng cho thí nghiệm chuyển miền ở mục 4.6 là một mô hình thích nghi riêng, không được dùng để tạo các kết quả diễn giải dưới đây.
+
+Phần lớn ảnh trong ChiliEdge-DS chụp trên nền trắng có kiểm soát, nên mô hình có thể bám vào manh mối giả này thay vì đặc trưng bệnh thật sự (mục 1.6). Để kiểm tra, đồ án áp dụng ba kỹ thuật XAI trên checkpoint gốc, mỗi kỹ thuật dùng một ảnh đại diện cho mỗi lớp trong năm lớp:
+
+• Occlusion Sensitivity che lần lượt từng vùng 32×32 pixel rồi đo mức thay đổi đầu ra, cho thấy độ nhạy ở cấp vùng ảnh (Hình 5.1).
+
+• Gradient SHAP (phương pháp Expected Gradients [8]) ước lượng đóng góp từng pixel từ gradient, tính với 20 mẫu và hai tensor baseline hằng số (0 và 1) trong không gian đầu vào đã chuẩn hóa, cho phân bố đóng góp ở cấp pixel trên bề mặt đối tượng (Hình 5.2).
+
+• Attention Rollout tổng hợp dòng chú ý qua khối Transformer trên toàn bộ lưới 14×14; vì kiến trúc dùng mean pooling và không có token CLS, bản đồ Rollout được tạo bằng cách lấy trung bình dòng chú ý trên 196 token, phản ánh cách lan truyền chú ý nội tại của khối Transformer (Hình 5.3).
+
+Hàng trên là ảnh gốc, hàng dưới là bản đồ độ nhạy Occlusion Sensitivity chồng lên; vùng sáng là nơi che đi làm thay đổi nhiều nhất đầu ra của mô hình, kỹ thuật này coi mô hình như hộp đen.
+
+Hàng trên là ảnh gốc, hàng dưới là độ lớn đóng góp theo pixel của Gradient SHAP chồng lên.
+
+Bản đồ được tổng hợp trên lưới 14×14 theo cách mô tả ở mục 5.1.
+
+Trên năm ảnh minh họa, các vùng phản hồi cao nhìn chung giao với vùng lá/quả hoặc vùng bệnh, dù mức độ tập trung khác nhau giữa các kỹ thuật và giữa các lớp. Vì đánh giá chỉ dùng một ảnh cho mỗi lớp và không có phân vùng triệu chứng ground-truth để đối chiếu, đây là một khảo sát định tính mang tính khám phá; kết quả này chưa đủ để kết luận mô hình đã học đúng đặc trưng bệnh lý.
+
+Đồ án dùng mô hình đa phương thức tổng quát Gemini 3.1 Flash Lite, mã định danh API gemini-3.1-flash-lite, truy cập ngày 8/7/2026 [10], với cấu hình sinh mặc định, để phân loại trực tiếp ảnh gốc ở chế độ zero-shot. Mô hình được yêu cầu, bằng tiếng Việt, phân loại mỗi ảnh vào đúng một trong năm nhãn của ChiliEdge-DS; trường predicted_class được chấm điểm trực tiếp so với năm chuỗi nhãn này, không dịch từ đồng nghĩa hay ánh xạ hậu kiểm. Cả 373 lượt gọi API đều trả về kết quả hợp lệ, không có trường hợp bị loại. Đây là một đối chứng tham khảo thứ cấp, không phải đóng góp chính của đồ án: Gemini không được tinh chỉnh trên ChiliEdge-DS, trong khi ChiliEdgeNet là một bộ phân loại chuyên biệt được huấn luyện có giám sát cho đúng năm lớp.
+
+Theo Bảng 5.1, Gemini đạt 78,55% độ chính xác, còn ChiliEdgeNet đạt 98,93% trên cùng 373 ảnh test, khớp với Bảng 4.3. Trong ba ảnh yellow_leaf mà ChiliEdgeNet dự đoán sai thành leaf_curl (mục 4.2), Gemini phân loại đúng cả ba thành yellow_leaf.
+
+Về độ trễ. Con số khoảng 105 lần có được khi đặt 20,24 ms suy luận cục bộ cạnh 2.123 ms trung vị thời gian khứ hồi khi gọi API. Thời gian khứ hồi gồm cả độ trễ mạng, hàng đợi và cách nhà cung cấp gộp lô phía máy chủ. Vì vậy con số này phản ánh hai cách triển khai khác nhau, chưa nói lên tốc độ tính toán của hai kiến trúc. Khoảng cách độ chính xác cũng cần đọc tương tự: Gemini chạy zero-shot, còn ChiliEdgeNet được huấn luyện có giám sát cho đúng bài toán này. Endpoint thương mại có thể thay đổi theo thời gian, nên kết quả chỉ tái lập được với đúng mã mô hình, câu lệnh gợi ý và ngày truy cập đã nêu.

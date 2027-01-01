@@ -1,6 +1,6 @@
 ﻿mo_hinh,acc_baseline_%,acc_augmented_%,f1_macro_aug,tham_so,file_nguon,ghi_chu
 ChiliEdgeNet (đề xuất),97.86,98.93,0.9897,671173,c1_huan_luyen/c14_results.csv,
-RTR_Lite_MobileNet [7],,,,,KHÔNG CÓ FILE,"Notebook RTR_Lite_MobileNet_Experiment.ipynb đã xóa output; số trong bài (97,32 / 98,12 / 0,9821 / 1.032.568) không còn file gốc"
+RTR_Lite_MobileNet [7],98.66,98.66,0.9871,1032568,baseline/05_RTR_Lite_MobileNet_results_summary.xlsx,Chạy lại ngày 01/01/2027; thay số cũ 97.32 / 98.12 không còn file gốc
 GrapeLeafNet [22],91.15,97.59,0.9769,5308035,baseline/13_GrapeLeafNet_results_summary.xlsx,"dòng ""GrapeLeafNet (Karthik et al. (2024) - IEEE Access)"""
 PMVT-XS [23],82.31,96.25,0.9644,2367515,baseline/06_PMVT-XS_results_summary.xlsx,"dòng ""PMVT_XS"""
 ResNet-50 [27],95.98,95.71,0.9586,23597957,baseline/11_AlexNet-ResNet50-EfficientNetB0_results_summary.xlsx,"dòng ""ResNet-50 (Mishra et al. (2026) - Scientific Reports)"""
