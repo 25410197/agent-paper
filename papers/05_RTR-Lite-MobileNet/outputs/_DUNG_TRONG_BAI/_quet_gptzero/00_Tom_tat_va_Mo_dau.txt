@@ -1,6 +1,6 @@
-Chẩn đoán bệnh ở cây trồng là nhu cầu cần thiết. Các thiết bị hạn chế tài nguyên cần một mô hình vừa chính xác vừa nhẹ. Đồ án đề xuất mô hình ChiliEdgeNet, một kiến trúc lai CNN-Transformer được tạo ra bằng cách cắt ngắn MobileNetV2 và tích hợp một khối Tiny Transformer. Nhóm thu thập một bộ dữ liệu ChiliEdge-DS, gồm có 2.461 ảnh lá và quả ớt thuộc năm lớp, một lớp khỏe và bốn lớp bệnh. Mô hình đề xuất đạt 98,93% độ chính xác với 671.173 tham số, ít hơn khoảng 35% so với kiến trúc nền tảng. Mô hình có dung lượng 2,7 MB và độ trễ suy luận 20,24 ms/ảnh trên CPU máy chủ. Khi thử nghiệm với các điều kiện suy giảm, mô hình đầy đủ cao hơn biến thể không có khối Transformer 15,28 điểm phần trăm với nhòe chuyển động và 10,19 điểm phần trăm với nhòe Gauss, dù lợi ích này không có ở mọi loại suy giảm. Khi thử nghiệm trên 1.463 ảnh sạch thuộc bốn lớp, lấy từ bộ dữ liệu Mendeley Data, độ chính xác tăng từ 30,96% lên 89,75%, sau khi thích nghi bằng 42 ảnh. Các kết quả này cho thấy ChiliEdgeNet là một ứng viên tiềm năng có thể chạy được trên các thiết bị ngoại tuyến trên phần cứng tài nguyên hạn chế.
+Chẩn đoán bệnh ở cây trồng là nhu cầu cần thiết. Các thiết bị hạn chế tài nguyên cần một mô hình vừa chính xác vừa nhẹ. Đồ án đề xuất mô hình có tên gọi là ChiliEdgeNet, một kiến trúc lai CNN-Transformer tạo ra bằng cách cắt ngắn MobileNetV2 và tích hợp một khối Tiny Transformer. Nhóm thu thập một bộ dữ liệu ChiliEdge-DS, gồm có 2.461 ảnh lá và quả ớt thuộc năm lớp, một lớp khỏe và bốn lớp bệnh. Mô hình đề xuất đạt 98,93% độ chính xác với 671.173 tham số, ít hơn khoảng 35% so với kiến trúc nền tảng. Mô hình có dung lượng 2,7 MB và độ trễ suy luận 20,24 ms/ảnh trên CPU máy chủ. Khi thử nghiệm với các điều kiện suy giảm, mô hình đầy đủ cao hơn biến thể không có khối Transformer 15,28 điểm phần trăm với nhòe chuyển động và 10,19 điểm phần trăm với nhòe Gauss, dù lợi ích này không có ở mọi loại suy giảm. Khi thử nghiệm trên 1.463 ảnh sạch thuộc bốn lớp, lấy từ bộ dữ liệu Mendeley Data, độ chính xác tăng từ 30,96% lên 89,75%, sau khi thích nghi bằng 42 ảnh. Các kết quả này cho thấy ChiliEdgeNet là một ứng viên tiềm năng có thể chạy được trên các thiết bị ngoại tuyến trên phần cứng tài nguyên hạn chế.
 
-Để biết mỗi phần đóng góp bao nhiêu vào độ chính xác, nhóm có tiến hành bỏ hoặc thêm lại từng phần. Mỗi lần như vậy đều huấn luyện lại từ đầu để lấy kết quả. Kết quả dự đoán trên từng ảnh của mỗi biến thể được so sánh với mô hình đầy đủ, dùng phương pháp kiểm định McNemar để xem mức chênh lệch có đạt mức ý nghĩa thống kê hay không. Nhóm cũng tiến hành đánh giá mô hình khi ảnh bị nhòe, thiếu sáng hoặc nén, khả năng thích nghi trên một bộ dữ liệu độc lập, và dùng ba kỹ thuật XAI thuộc ba nhóm cơ chế khác nhau để xem mô hình dựa vào vùng nào của ảnh để đưa ra dự đoán. Mô hình được tích hợp vào ứng dụng web có thể chạy trên máy cá nhân, có thể đưa ra chẩn đoán khi không có mạng và hiển thị nhãn bệnh.
+Để biết mỗi phần đóng góp bao nhiêu vào độ chính xác, nhóm có tiến hành bỏ hoặc thêm lại từng phần. Mỗi lần như vậy đều huấn luyện lại từ đầu để lấy kết quả. Kết quả dự đoán trên từng ảnh của mỗi biến thể được so sánh với mô hình đầy đủ, dùng phương pháp kiểm định McNemar để xem mức chênh lệch có đạt mức ý nghĩa thống kê hay không. Nhóm cũng tiến hành đánh giá mô hình với ảnh ở điều kiện suy giảm như bị nhòe, thiếu ánh sáng hoặc nén cũng như khả năng thích nghi trên một bộ dữ liệu độc lập. Dùng ba kỹ thuật XAI thuộc ba nhóm cơ chế khác nhau để xem mô hình dựa vào vùng nào của ảnh để đưa ra dự đoán. Mô hình được tích hợp vào ứng dụng web có thể chạy trên máy cá nhân, có thể đưa ra chẩn đoán khi không có mạng và hiển thị nhãn bệnh.
 
 Cây ớt được trồng phổ biến ở nhiều vùng nông nghiệp Việt Nam, mang lại nhiều giá trị kinh tế cao và là nguồn thu nhập chính của nhiều nông dân. Nhưng cây dễ mắc các bệnh như thán thư, xoăn lá, đốm lá và vàng lá. Có nhiều biểu hiện đến lúc phát hiện ra có thể đã quá muộn, mùa màng có thể thất thu. Nếu phát hiện trễ có thể mất trắng cả vụ, ảnh hưởng không nhỏ đến kinh tế của người nông dân.
 
@@ -8,72 +8,78 @@ Cây ớt được trồng phổ biến ở nhiều vùng nông nghiệp Việt 
 
 Mạng nơ-ron tích chập (CNN) đã chứng minh được khả năng cho kết quả tốt trong phân loại bệnh cây trồng từ ảnh trong các nghiên cứu liên quan [28], [37]. Mỗi lớp tích chập chỉ xét đến một vùng nhỏ của ảnh, phù hợp để đưa ra các dấu hiệu cục bộ như đốm lá. Với những biểu hiện như xoăn lá và vàng lá, triệu chứng trải dài trên khắp bề mặt lá, nên mô hình cần có một cái nhìn tổng quát những vùng xa nhau trên bề mặt. Vision Transformer có thể đảm nhận tốt vai trò này nhờ cơ chế tự chú ý (self-attention), nhưng các cấu hình tiêu chuẩn tốn nhiều tính toán hơn CNN nhẹ. Vì vậy, đề tài sử dụng một CNN nhẹ để trích đặc trưng, rồi bổ sung thêm một khối Transformer nhỏ phía sau.
 
-Các công trình khảo sát ở Chương 2 dùng bộ dữ liệu và quy trình huấn luyện khác nhau, nên khó so sánh trực tiếp. Có bài phân tích từng thành phần của mô hình, có bài đo độ bền với ảnh suy giảm, có bài xét khả năng chuyển sang dữ liệu khác. Đề tài thực hiện cả ba phân tích này cho một mô hình lai CNN-Transformer đủ nhẹ để chạy trên CPU. Độ chính xác cao trên ảnh nền trắng chưa bảo đảm mô hình chạy tốt trong điều kiện khác, nên nhóm tiến hành đánh giá thêm trên một bộ dữ liệu ớt độc lập từ Bangladesh.
+Các nghiên cứu được trình bày trong Chương 2 khác nhau về bộ dữ liệu cũng như cách thức huấn luyện các mô hình. Vì vậy nên kết quả giữa các nghiên cứu chưa thể đối chiếu một cách hoàn toàn tương đồng. Có bài phân tích từng thành phần của mô hình, một số bài đo độ bền với ảnh với các điều kiện suy giảm, một số khác thì phân tích khả năng dự đoán khi chuyển sang miền dữ liệu khác. Đề tài của nhóm thực hiện cả ba phân tích này cho một mô hình lai giữa CNN-Transformer vừa đủ nhẹ để chạy trên CPU. Độ chính xác cao trên ảnh nền trắng do nhóm tự thu thập chưa bảo đảm mô hình chạy tốt trong điều kiện ảnh khác nhau, nên nhóm tiến hành đánh giá khả năng thích nghi thêm trên một bộ dữ liệu ớt độc lập từ Bangladesh.
 
 Trên cùng cây ớt, hai công trình gần với đề tài nhất là của Kanaparthi và Ilango [21] và của Odounfa cùng cộng sự [32]. Công trình đầu tiên phát hiện bệnh và sâu hại trên lá bằng họ YOLO, công trình thứ hai so sánh 13 mô hình học sâu trên ảnh lá thu tại Benin.
 
 Thay vì chỉ xét riêng một bộ phận, nhóm phân loại bệnh trên cả lá và quả ở cây ớt. Mô hình gọn nhẹ dưới 700 nghìn tham số và đo được độ trễ ngay cả trên CPU. Ngoài độ chính xác nhóm còn đánh giá mô hình dựa trên chuyển miền và khả năng thích nghi đến đâu. Kèm theo sử dụng XAI để diễn giải dự đoán. Và đóng gói sản phẩm cuối cùng thành một ứng dụng web có khả năng chạy cục bộ. Mô hình đề xuất có tên ChiliEdgeNet, được phát triển từ kiến trúc RTR_Lite_MobileNet [7], vốn dựa trên MobileNetV2 [35].
 
-Đề tài nhằm xây dựng một ứng dụng web nhận diện bệnh trên lá và quả ớt, dùng mô hình học sâu nhẹ chạy được trên CPU. Các mục tiêu cụ thể gồm:
+Đề tài của nhóm nhằm mục đích xây dựng một ứng dụng web có khả năng nhận diện bệnh trên lá và quả ở cây ớt, để giới thiệu một mô hình gọn nhẹ có khả năng chạy trên CPU. Các mục tiêu bao gồm:
 
-Thu thập bộ dữ liệu ảnh bệnh ở cây ớt (ChiliEdge-DS), để dùng cho huấn luyện và đánh giá mô hình.
+Thu thập bộ dữ liệu ảnh về các bệnh ở cây ớt với tên gọi là ChiliEdge-DS, dùng cho huấn luyện và đánh giá mô hình.
 
-Đề xuất một mô hình lai giữa CNN-Transformer dưới 700 nghìn tham số để phân loại năm lớp, đạt các ngưỡng về độ chính xác và độ trễ nêu ở Bảng 0.1.
+Giới thiệu một mô hình lai gọn nhẹ giữa CNN-Transformer dưới 700 nghìn tham số để phân loại năm lớp nhãn được thu thập, đáp ứng được các tiêu chí về độ chính xác và độ trễ liệt kê ở Bảng 0.1.
 
 Sử dụng các kỹ thuật 2D-RoPE, GQA và RMSNorm vay mượn từ mô hình ngôn ngữ lớn (LLM), để đưa vào khối Transformer thị giác, rồi đo xem tác động của từng kỹ thuật.
 
 Phục dựng lại các mô hình SOTA để so sánh, và thử nghiệm mô hình đề xuất trên các điều kiện suy giảm.
 
-Đánh giá khả năng chuyển miền của mô hình bằng thích nghi few-shot trên một bộ dữ liệu bệnh cây ớt độc lập.
+Đánh giá khả năng chuyển miền của mô hình trên một bộ dữ liệu bệnh cây ớt độc lập và sử dụng phương pháp few-shot để đánh giá khả năng thích nghi.
 
 Diễn giải khả năng dự đoán của mô hình bằng các kỹ thuật XAI thuộc ba cơ chế khác nhau.
 
 Xây dựng ứng dụng web để hiển thị kết quả chẩn đoán, bản đồ XAI, phần kiểm tra độ bền và phần diễn giải tiếng Việt, được đóng gói bằng Docker và chẩn đoán được khi không có mạng.
 
-Đối tượng nghiên cứu là ảnh lá và quả ớt thuộc năm lớp khác nhau: thán thư (anthracnose), khỏe (healthy), xoăn lá (leaf_curl), đốm lá (leaf_spot) và vàng lá (yellow_leaf). Bên cạnh dữ liệu ảnh, đề tài nghiên cứu kiến trúc ChiliEdgeNet, các kỹ thuật XAI áp dụng trên kiến trúc này và ứng dụng web chẩn đoán. Kết quả được tính trên từng ảnh, từng lớp hoặc từng lượt chẩn đoán, tùy phép đo.
+Đối tượng nghiên cứu là ảnh lá và quả ớt thuộc năm lớp khác nhau: thán thư (anthracnose), khỏe (healthy), xoăn lá (leaf_curl), đốm lá (leaf_spot) và vàng lá (yellow_leaf). Bên cạnh dữ liệu ảnh, đề tài nghiên cứu kiến trúc ChiliEdgeNet, các kỹ thuật XAI áp dụng trên kiến trúc này và ứng dụng web chẩn đoán. Kết quả được lấy bằng cách tính trên từng ảnh, từng lớp hoặc từng lượt chẩn đoán, tùy phép đo mà nhóm đã thực hiện.
 
 Người dùng ứng dụng được chia làm 2 nhóm:
 
-Người nông dân trồng ớt: chụp ảnh lá hoặc quả có triệu chứng bệnh, rồi đưa ảnh lên ứng dụng web. Ứng dụng trả về nhãn bệnh, xác suất dự đoán bao nhiêu phần trăm và cảnh báo nếu như mô hình chưa chắc chắn về kết quả. Khi máy có mạng và có khóa API, người dùng có thể đọc thêm phần diễn giải bằng văn bản và đặt câu hỏi.
+Người nông dân trồng ớt: chụp ảnh lá hoặc quả có triệu chứng bệnh, rồi đưa ảnh lên ứng dụng web. Ứng dụng sẽ trả về nhãn bệnh, xác suất dự đoán bao nhiêu phần trăm và cảnh báo nếu như mô hình chưa chắc chắn về kết quả. Khi máy có mạng và có khóa API, người dùng có thể đọc thêm phần diễn giải bằng văn bản và đặt câu hỏi chi tiết hơn về bệnh.
 
 Cán bộ kỹ thuật: dùng ứng dụng để xem kỹ hơn khi phát hiện mẫu bệnh, có thể xem bản đồ XAI để biết mô hình dựa vào vùng nào của ảnh để đưa ra dự đoán bệnh, kéo thanh trượt và thay đổi các điều kiện suy giảm để xem mô hình có dự đoán tốt hay không, rồi mới đưa ra nhận định của mình.
 
 Ứng dụng có thể chạy trên máy tính cá nhân có CPU x86-64 và một trình duyệt phổ biến mà không cần có GPU rời. Máy cần tối thiểu 4GB RAM, và 8GB nếu chạy ứng dụng thông qua Docker (mục 6.1.5).
 
-Về dữ liệu: ChiliEdge-DS gồm 2.461 ảnh tự thu thập tại khu vực Củ Chi, Thành phố Hồ Chí Minh, trong đó gồm bốn lớp là ảnh lá và lớp thán thư là ảnh quả. Ảnh được chụp trên phông nền trắng có kiểm soát, khác với ảnh chụp trực tiếp ngoài đồng ruộng có nền phức tạp. Ảnh nền tự nhiên chưa được đánh giá đầy đủ (Chương 7). Nhãn do nhóm tự gán theo triệu chứng nhìn thấy, chưa qua xét nghiệm tác nhân gây bệnh.
+Về dữ liệu: ChiliEdge-DS gồm có 2.461 ảnh do nhóm tự thu thập tại khu vực Củ Chi, Thành phố Hồ Chí Minh, trong đó gồm bốn lớp là ảnh lá và lớp thán thư là ảnh quả. Ảnh được chụp trên nền trắng. Nhãn do nhóm tự gán nhãn dựa theo triệu chứng nhìn thấy.
 
 Về bộ dữ liệu Bangladesh [30]: dùng bốn lớp tương ứng với các triệu chứng bệnh của ChiliEdge-DS; bộ dữ liệu này không có lớp thán thư (mục 4.6).
 
 Về mô hình: đề tài chỉ làm phân loại ảnh, chưa xét đến phát hiện đối tượng hay phân vùng.
 
-Về đánh giá: nhóm tiến hành so sánh chính giữa ChiliEdgeNet và RTR_Lite_MobileNet trên 5 seed. Các baseline khác và phần ablation mới chạy một lần với seed 42 (xem Chương 7).
+Về đánh giá: nhóm tiến hành thực hiện so sánh giữa ChiliEdgeNet và RTR_Lite_MobileNet trên 5 seed khác nhau. Các baseline phục dựng khác và phần ablation chạy một lần với seed 42.
 
-Về ứng dụng: web chạy được trên máy tính cá nhân hoặc máy chủ nhỏ. Nhóm đo độ trễ trên hai loại CPU Intel Xeon của Kaggle (2,00 GHz và 2,20 GHz) và một laptop Core i7-13650HX, chưa thử trên điện thoại hay bo mạch nhúng. Phần nội dung do Gemini sinh ra chỉ mang tính tham khảo.
+Về ứng dụng: xây dựng một web có thể chạy được trên máy tính cá nhân hoặc máy chủ nhỏ. Nhóm đo độ trễ trên hai loại CPU Intel Xeon của Kaggle (2,00 GHz và 2,20 GHz) và laptop với CPU Core i7-13650HX. Phần nội dung do Gemini sinh ra để mô tả triệu chứng bệnh là một chức năng bổ sung mang tính tham khảo.
 
-Đề tài kết hợp nghiên cứu lý thuyết và thực nghiệm định lượng:
+Đề tài được nhóm thực hiện bằng cách tìm hiểu cơ sở lý thuyết và tiến hành các thực nghiệm để đánh giá:
 
-Nghiên cứu lý thuyết: tìm hiểu các kiến trúc và kỹ thuật dùng trong mô hình, đồng thời khảo sát các nghiên cứu gần đây về phân loại bệnh cây trồng.
+Nghiên cứu cơ sở lý thuyết: tìm hiểu các kiến trúc và các kỹ thuật có liên quan dùng trong mô hình, đồng thời tham khảo những nghiên cứu đã được công bố gần đây về phân loại bệnh ở trên cây trồng.
 
-Nghiên cứu thực nghiệm: nhóm phục dựng lại 17 baseline từ 15 nghiên cứu rồi huấn luyện cùng mô hình đề xuất, tất cả dùng chung dữ liệu, cách chia, seed. Riêng siêu tham số thì baseline nào theo bài gốc của baseline đó (mục 4.1).
+Nghiên cứu thực nghiệm: nhóm tiến hành phục dựng lại 17 baseline từ 15 nghiên cứu rồi huấn luyện cùng mô hình đề xuất, tất cả dùng chung dữ liệu, cách chia, seed. Riêng tham số để phục dựng cho từng baseline thì dựa theo thông số của bài báo gốc (mục 4.1).
 
-Ablation: mỗi biến thể đều được huấn luyện lại từ đầu. Nếu chỉ tắt một thành phần lúc suy luận, các phần còn lại vẫn mang trọng số đã học cùng nó, nên khó biết thành phần đó thực sự đóng góp bao nhiêu.
+Ablation: mỗi biến thể của mô hình đề xuất đều được huấn luyện lại từ đầu để đánh giá mỗi thành phần có đóng góp bao nhiêu cho mô hình.
 
-Kiểm định thống kê: hai mô hình được so trên cùng tập ảnh bằng McNemar, có hiệu chỉnh Holm khi kiểm định nhiều giả thuyết cùng lúc. Độ chính xác được báo cáo kèm khoảng tin cậy Wilson 95% (mục 1.7).
+Kiểm định thống kê: hai mô hình được so trên cùng tập ảnh bằng kiểm định McNemar, kết hợp với hiệu chỉnh Holm khi có nhiều phép kiểm định. Độ chính xác được báo cáo kèm khoảng tin cậy Wilson 95% (mục 1.7).
 
-Đánh giá chuyển miền: thích nghi mô hình bằng một tập hỗ trợ nhỏ từ bộ dữ liệu độc lập, kiểm tra bằng hàm mã băm SHA-256 để tập hỗ trợ và tập truy vấn không trùng ảnh.
+Đánh giá chuyển miền: bằng cách bổ sung một tập ảnh nhỏ từ nguồn dữ liệu độc lập để mô hình thích nghi, dùng mã băm SHA-256 để kiểm tra và loại trừ ảnh trùng.
 
-Mô hình ChiliEdgeNet: đạt 98,93% độ chính xác (seed 42) với 671.173 tham số, ít hơn khoảng 35% so với kiến trúc nền tảng RTR_Lite_MobileNet [7]. Mô hình nặng 2,7 MB và thời gian suy luận mất 20,24 ms/ảnh trên CPU máy chủ.
+ChiliEdgeNet đạt độ chính xác 98,93% trên seed 42 với 671.173 tham số, giảm khoảng 35% so với mô hình nền tảng RTR_Lite_MobileNet [7]. Mô hình nặng 2,7 MB và thời gian suy luận mất 20,24 ms/ảnh trên CPU máy chủ.
 
 Bộ dữ liệu ChiliEdge-DS: về bệnh trên lá và quả của cây ớt, được chia sẵn train/val/test và công bố ở trên Kaggle [13].
 
-Bộ đánh giá nhiều mặt cho mô hình: ablation ở cấp khối và cấp từng kỹ thuật, thử vai trò của khối Tiny Transformer khi ảnh với các điều kiện suy giảm, và đánh giá chuyển miền. Trên 1.463 ảnh từ Bangladesh, độ chính xác tăng từ 30,96% lên 89,75% sau khi thích nghi bằng 42 ảnh hỗ trợ.
+Mô hình được đánh giá qua các thực nghiệm ablation, khả năng đưa ra chẩn đoán khi ảnh trên các điều kiện suy giảm và chuyển miền. Trên bộ dữ liệu từ Bangladesh gồm có 1.463 ảnh, độ chính xác tăng từ 30,96% lên 89,75% sau khi bổ sung để mô hình thích nghi với 42 ảnh hỗ trợ.
 
-Diễn giải mô hình: nhóm dùng Occlusion Sensitivity, Gradient SHAP và Attention Rollout, lần lượt dựa trên che ảnh, gradient và attention. Ngoài ra, nhóm cho Gemini chạy zero-shot trên cả 373 ảnh test để đối chiếu.
+Sử dụng các phương pháp XAI như Occlusion Sensitivity, Gradient SHAP và Attention Rollout để phân tích cách mà mô hình đưa ra dự đoán thông qua vùng nào của ảnh, gradient, và cơ chế attention. Nhóm cũng tiến hành thử nghiệm zero-shot ở trên Gemini trên 373 ảnh test để so sánh kết quả.
 
-Ứng dụng web: chạy trên máy tính cá nhân, có sẵn mô hình, bản đồ XAI và phần kiểm tra độ bền. Nhóm viết thêm một chương trình demo camera để đo độ trễ trên CPU laptop.
+Ứng dụng web có thể chạy trên máy tính cá nhân, có sẵn mô hình đề xuất, bản đồ XAI và chức năng kiểm tra độ bền trên các điều kiện suy giảm. Nhóm viết thêm một chương trình demo camera để đo thời gian xử lý trên CPU của laptop.
 
-Sản phẩm bàn giao được liệt kê ở Bảng 0.1, cùng với mã nguồn, trọng số mô hình và hướng dẫn cài đặt. Mức độ đạt từng tiêu chí xem ở mục 6.6 (Bảng 6.3).
+Các sản phẩm hoàn thành được trình bày ở Bảng 0.1, gồm có mã nguồn, trọng số mô hình và hướng dẫn cài đặt. Mức độ đạt từng tiêu chí xem ở mục 6.6 (Bảng 6.3).
 
-Nhóm có hai sinh viên. Tô Minh Hải làm phần dữ liệu, mô hình, thực nghiệm và diễn giải mô hình. Nguyễn Hoài Tiến làm phần phân tích thiết kế hệ thống, ứng dụng web, demo camera, đóng gói và kiểm thử, cùng với đo độ trễ và khảo sát nén mô hình. Cả hai cùng khảo sát tài liệu, viết báo cáo và chuẩn bị bảo vệ.
+Nhóm có hai sinh viên thực hiện và được phân công như sau:
 
-Sau phần mở đầu, đồ án có bảy chương và phần kết luận. Cơ sở lý thuyết nằm ở Chương 1, các nghiên cứu liên quan và khoảng trống nghiên cứu ở Chương 2. Chương 3 mô tả bộ dữ liệu ChiliEdge-DS và kiến trúc ChiliEdgeNet. Toàn bộ thực nghiệm được gom vào Chương 4: so sánh với SOTA, ablation, độ bền, chuyển miền, độ trễ và nén mô hình. Chương 5 dùng XAI để diễn giải mô hình và đối chiếu với Gemini. Chương 6 đi từ thiết kế đến kiểm thử và nghiệm thu ứng dụng web. Hạn chế và hướng phát triển để ở Chương 7.
+Tô Minh Hải: phân công làm phần dữ liệu, xây dựng và huấn luyện mô hình đề xuất, tiến hành thực nghiệm và diễn giải mô hình sử dụng XAI.
+
+Nguyễn Hoài Tiến: được phân công làm phần phân tích thiết kế hệ thống, phát triển ứng dụng web, và chương trình demo camera, đóng gói và kiểm thử ứng dụng, cùng với đo độ trễ suy luận và khảo sát các phương pháp nén mô hình.
+
+Cả hai cùng khảo sát tài liệu, viết báo cáo và chuẩn bị bảo vệ.
+
+Ngoài phần mở đầu và kết luận, đồ án gồm có bảy chương. Chương 1 trình bày cơ sở lý thuyết. Chương 2 tổng hợp các nghiên cứu liên quan và xác định khoảng trống nghiên cứu. Chương 3 giới thiệu bộ dữ liệu ChiliEdge-DS và kiến trúc đề xuất ChiliEdgeNet. Các kết quả thực nghiệm được gom vào Chương 4 bao gồm so sánh với SOTA, ablation, đánh giá độ bền, chuyển miền, độ trễ và nén mô hình. Chương 5 phân tích mô hình bằng các phương pháp XAI và so sánh kết quả với Gemini. Chương 6 đi từ thiết kế đến kiểm thử và nghiệm thu ứng dụng web. Hạn chế và hướng phát triển để ở Chương 7.
